@@ -306,7 +306,8 @@ def build(repo, ref, out, extra_private=(), private_refs=(), parent=None):
         oid = git(out, "hash-object", "-w", "--no-filters", "--stdin", env=env, data=data)
         git(out, "update-index", "--add", "--cacheinfo", f"{modes[path]},{oid.decode().strip()},{path}", env=env)
     message = UPDATE_MESSAGE if parent else MESSAGE
-    git(out, "commit", "-q", "-F", "-", env=env, data=message.encode())
+    empty = ["--allow-empty"] if parent else []
+    git(out, "commit", "-q", *empty, "-F", "-", env=env, data=message.encode())
     commit = git(out, "rev-parse", "HEAD", env=env).decode().strip()
     manifest = [
         (p, len(d), hashlib.sha256(d).hexdigest()) for p, d in sorted(files.items())
