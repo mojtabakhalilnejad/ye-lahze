@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "home-snowy-tv",
+  "chapter": "home",
+  "order": 1,
+  "mechanic": "combine",
+  "title": "تلویزیون برفکی",
+  "prompt": "کارتون شروع شد! تلویزیون رو درست کن.",
+  "objects": [
+    {
+      "id": "tv",
+      "layer": 1,
+      "rect": {
+        "x": 0.3,
+        "y": 0.38,
+        "w": 0.42,
+        "h": 0.34
+      },
+      "initial": "snow",
+      "states": {
+        "snow": {
+          "sprite": "tv-snow",
+          "label": "تلویزیون لامپی، صفحه برفکی است"
+        },
+        "slapped": {
+          "sprite": "tv-snow-tilted",
+          "label": "تلویزیون کمی کج شده، صفحه هنوز برفکی است"
+        },
+        "clear": {
+          "sprite": "tv-cartoon",
+          "label": "تلویزیون، یک کارتون خیالی پخش می‌شود"
+        }
+      }
+    },
+    {
+      "id": "aerial",
+      "layer": 1,
+      "rect": {
+        "x": 0.55,
+        "y": 0.02,
+        "w": 0.3,
+        "h": 0.2
+      },
+      "initial": "left",
+      "states": {
+        "left": {
+          "sprite": "aerial-left",
+          "label": "آنتن پشت‌بام رو به چپ"
+        },
+        "right": {
+          "sprite": "aerial-right",
+          "label": "آنتن پشت‌بام رو به راست"
+        }
+      }
+    },
+    {
+      "id": "socket",
+      "layer": 1,
+      "rect": {
+        "x": 0.76,
+        "y": 0.45,
+        "w": 0.18,
+        "h": 0.14
+      },
+      "initial": "empty",
+      "states": {
+        "empty": {
+          "sprite": "socket-empty",
+          "label": "سوکت آنتن کنار تلویزیون، خالی"
+        },
+        "plugged": {
+          "sprite": "socket-plugged",
+          "label": "سوکت آنتن با سیم وصل‌شده"
+        }
+      }
+    },
+    {
+      "id": "cable",
+      "layer": 2,
+      "rect": {
+        "x": 0.7,
+        "y": 0.76,
+        "w": 0.24,
+        "h": 0.14
+      },
+      "initial": "loose",
+      "states": {
+        "loose": {
+          "sprite": "cable-loose",
+          "label": "سر سیم آنتن روی زمین افتاده"
+        },
+        "plugged": {
+          "sprite": "cable-plugged",
+          "label": "سیم آنتن به سوکت وصل است",
+          "rect": {
+            "x": 0.76,
+            "y": 0.45,
+            "w": 0.18,
+            "h": 0.14
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "slap-tv",
+      "gesture": "tap",
+      "object": "tv",
+      "label": "زدن روی تلویزیون",
+      "set": {
+        "tv": "slapped"
+      },
+      "feedback": "تلویزیون: آخ! مگه من چی گفتم؟"
+    },
+    {
+      "id": "aerial-right",
+      "gesture": "rotate",
+      "object": "aerial",
+      "label": "چرخاندن آنتن به راست",
+      "when": {
+        "object": "aerial",
+        "state": "left"
+      },
+      "set": {
+        "aerial": "right"
+      },
+      "feedback": "کلاغ روی آنتن: خوب شد؟ ... نشد!"
+    },
+    {
+      "id": "aerial-left",
+      "gesture": "rotate",
+      "object": "aerial",
+      "label": "چرخاندن آنتن به چپ",
+      "when": {
+        "object": "aerial",
+        "state": "right"
+      },
+      "set": {
+        "aerial": "left"
+      },
+      "feedback": "کلاغ روی آنتن: حالا چی؟ ... نه!"
+    },
+    {
+      "id": "plug-cable",
+      "gesture": "drag",
+      "object": "cable",
+      "target": "socket",
+      "label": "بردن سیم به سوکت",
+      "set": {
+        "cable": "plugged",
+        "socket": "plugged",
+        "tv": "clear"
+      }
+    }
+  ],
+  "win": {
+    "object": "tv",
+    "state": "clear"
+  },
+  "hints": [
+    "هر چی آنتن رو می‌چرخونی هیچی عوض نمی‌شه. شاید اصلاً به تلویزیون نمی‌رسه!",
+    "دنبال سر سیم آنتن روی زمین بگرد و بذارش توی سوکت کنار تلویزیون."
+  ],
+  "why": "سیم آنتن از سوکت جدا شده بود؛ تا وصل نباشه، نه چرخوندن آنتن فایده داره نه زدن روی تلویزیون.",
+  "joke": "کارتون همون لحظه تموم شد. حالا نوبت اخباره!",
+  "solution": [
+    "plug-cable"
+  ]
+}

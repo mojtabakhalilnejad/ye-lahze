@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "home-close-the-shir",
+  "chapter": "home",
+  "order": 6,
+  "mechanic": "language",
+  "title": "شیر رو ببند",
+  "prompt": "شیر داره چکه می‌کنه. ببندش!",
+  "objects": [
+    {
+      "id": "tap",
+      "layer": 1,
+      "rect": {
+        "x": 0.08,
+        "y": 0.15,
+        "w": 0.24,
+        "h": 0.22
+      },
+      "initial": "closed",
+      "states": {
+        "closed": {
+          "sprite": "tap-dry",
+          "label": "شیر آب، سینک زیرش خشک است"
+        }
+      }
+    },
+    {
+      "id": "lion",
+      "layer": 1,
+      "rect": {
+        "x": 0.68,
+        "y": 0.12,
+        "w": 0.26,
+        "h": 0.24
+      },
+      "initial": "sitting",
+      "states": {
+        "sitting": {
+          "sprite": "lion-toy",
+          "label": "عروسک شیر جنگل روی طاقچه"
+        }
+      }
+    },
+    {
+      "id": "milk",
+      "layer": 1,
+      "rect": {
+        "x": 0.36,
+        "y": 0.46,
+        "w": 0.28,
+        "h": 0.26
+      },
+      "initial": "leaking",
+      "states": {
+        "leaking": {
+          "sprite": "milk-leaking",
+          "label": "پاکت شیر مثلثی، گوشه‌اش باز است و قطره سفید می‌ریزد"
+        },
+        "clipped": {
+          "sprite": "milk-clipped",
+          "label": "پاکت شیر با گیره بسته شده"
+        }
+      }
+    },
+    {
+      "id": "puddle",
+      "layer": 0,
+      "rect": {
+        "x": 0.34,
+        "y": 0.72,
+        "w": 0.32,
+        "h": 0.08
+      },
+      "initial": "growing",
+      "states": {
+        "growing": {
+          "sprite": "puddle-white",
+          "label": "لکه سفید زیر پاکت"
+        },
+        "still": {
+          "sprite": "puddle-white-smiling",
+          "label": "لکه سفید، دیگر بزرگ نمی‌شود"
+        }
+      }
+    },
+    {
+      "id": "clip",
+      "layer": 2,
+      "rect": {
+        "x": 0.08,
+        "y": 0.78,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "free",
+      "states": {
+        "free": {
+          "sprite": "clip",
+          "label": "گیره لباس روی میز"
+        },
+        "used": {
+          "hidden": true
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "turn-tap",
+      "gesture": "rotate",
+      "object": "tap",
+      "label": "پیچاندن شیر آب",
+      "feedback": "شیر آب: من که خشکِ خشکم!"
+    },
+    {
+      "id": "clip-tap",
+      "gesture": "drag",
+      "object": "clip",
+      "target": "tap",
+      "label": "بردن گیره به شیر آب",
+      "feedback": "شیر آب: گیره برای چی؟ من که چکه نمی‌کنم."
+    },
+    {
+      "id": "clip-lion",
+      "gesture": "drag",
+      "object": "clip",
+      "target": "lion",
+      "label": "بردن گیره به شیر عروسکی",
+      "feedback": "شیر جنگل: با دماغ من شوخی نکن!"
+    },
+    {
+      "id": "clip-milk",
+      "gesture": "drag",
+      "object": "clip",
+      "target": "milk",
+      "label": "بردن گیره به پاکت شیر",
+      "set": {
+        "clip": "used",
+        "milk": "clipped",
+        "puddle": "still"
+      }
+    }
+  ],
+  "win": {
+    "object": "milk",
+    "state": "clipped"
+  },
+  "hints": [
+    "توی فارسی چند جور «شیر» داریم. زیر کدومشون خیس شده؟",
+    "لکه روی میز سفیده! با گیره، گوشه پاکت رو ببند."
+  ],
+  "why": "لکه سفید بود، نه بی‌رنگ؛ پس شیری که چکه می‌کرد شیرِ خوردنی بود، نه شیر آب.",
+  "joke": "شیر جنگل: خیالم راحت شد، فکر کردم با منید!",
+  "solution": [
+    "clip-milk"
+  ]
+}
