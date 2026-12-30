@@ -31,7 +31,7 @@ art(R_ + "icebox-item")(lambda w, h: rect(3, 22, w - 6, h - 28, TURQ, r=8) + rec
 def load(w, h, fill, label):
     """The same load seen lying on the rack: low and wide, with its tag."""
     x, bw = 8, w - 16
-    b = rect(x, 3, bw, h - 6, fill, r=14) + rect(w / 2 - 30, h / 2 - 11, 60, 22, CARD, r=5, sw=2) + text(w / 2, h / 2 + 6, label, 14)
+    b = rect(x, 3, bw, h - 6, fill, r=14) + rect(w / 2 - 42, h / 2 - 11, 84, 22, CARD, r=5, sw=2) + text(w / 2, h / 2 + 6, label, 14)
     return b + face(w * .2, h / 2, .7, "happy")
 
 
@@ -105,7 +105,7 @@ def handset(w, h):
     return path(f"M14 {cy+8}q0 -22 18 -18h{w-64}q18 -4 18 18v10h-24v-12h-{w-76}v12H14z", BRICK)
 
 
-art(H_ + "handset-hanging")(lambda w, h: handset(w, h) + text(w / 2, h - 5, "بوق... بوق...", 13))
+art(H_ + "handset-hanging")(lambda w, h: handset(w, h) + rect(w / 2 - 38, h - 17, 76, 16, CARD, r=8, sw=1.5) + text(w / 2, h - 5, "بوق... بوق...", 13))
 art(H_ + "handset-onhook")(handset)
 art(H_ + "handset-lifted")(lambda w, h: handset(w, h) + path(f"M{w-8} 14q8 10 0 22", stroke=JADE, sw=3))
 

@@ -97,8 +97,8 @@ art(F + "clock-table")(clock)
 art(F + "shelf-wood")(lambda w, h: rect(3, h - 30, w - 6, 10, WOOD, r=3) + line(14, h - 20, 12, h - 2, WOOD_D, 6) + line(w - 14, h - 20, w - 12, h - 2, WOOD_D, 6))
 art(F + "mum-here")(lambda w, h: person(w / 2, h - 3, 82, PINK, "happy", hair="#2E2A26"))
 art(F + "uncle-here")(lambda w, h: person(w / 2, h - 3, 90, JADE, "grin", extra=mustache(w / 2, h - 90 + 21, .6)))
-art(F + "aunt-here")(lambda w, h: person(w / 2, h - 3, 92, ORANGE, "happy", arms="open"))
-art(F + "grandpa-here")(lambda w, h: person(w / 2, h - 3, 100, GREY_D, "happy", hair=GREY, extra=mustache(w / 2, h - 100 + 23, .7)) + path(f"M{w-6} {h-4}V{h-52}q0 -8 -9 -5", sw=4))
+art(F + "aunt-here")(lambda w, h: person(w / 2 + 6, h - 3, 92, ORANGE, "happy"))
+art(F + "grandpa-here")(lambda w, h: person(w / 2 - 6, h - 3, 100, GREY_D, "happy", hair=GREY, extra=mustache(w / 2 - 6, h - 100 + 23, .7)) + path(f"M{w-14} {h-4}V{h-52}q0 -8 -9 -5", sw=4))
 art(F + "tea-away")(lambda w, h: ell(w / 2, h - 14, 36, 11, GREY) + "".join(path(f"M{x-7} 18h14l-2 22h-10z", BRICK, sw=2) for x in (22, 39, 56)))
 
 O = "party-sofreh-"
