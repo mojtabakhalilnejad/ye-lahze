@@ -65,6 +65,7 @@ app/pubspec.yaml
 app/test/app_test.dart
 app/test/gestures_test.dart
 app/test/handles_test.dart
+app/test/layout_test.dart
 app/test/parity_test.dart
 app/test/support.dart
 

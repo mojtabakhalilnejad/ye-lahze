@@ -11,7 +11,7 @@ python3 tools/public_snapshot/snapshot.py --ref <reviewed commit> --out /tmp/eng
 
 The scan is a safety net, not a proof: a paraphrased answer or a code comment in new words passes it. Read the diff of the snapshot before publishing.
 
-Private level files kept outside the paths in `PRIVATE` must be added there or passed with `--private`.
+Private level files kept outside the paths in `PRIVATE` must be added there or passed with `--private`. Levels that live on another branch are compared with `--private-ref <commit>`; always pass the newest level commit before publishing.
 
 ## Publishing, only after review and the owner's approval
 

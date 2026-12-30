@@ -251,10 +251,22 @@ def collect(repo, ref, extra_private=(), pins=None):
     return files, private
 
 
-def build(repo, ref, out, extra_private=()):
+def private_from(repo, ref):
+    """content/ and docs/ of another private commit, e.g. the level branch."""
+    return {
+        f"{ref}:{p}": blob(repo, ref, p)
+        for p in tree(repo, ref)
+        if p.startswith(("content/", "docs/"))
+        and p != "docs/STAGE_CONTRACT.md"
+    }
+
+
+def build(repo, ref, out, extra_private=(), private_refs=()):
     ref = git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
     pins = {}
     files, private = collect(repo, ref, extra_private, pins)
+    for other in private_refs:
+        private.update(private_from(repo, other))
     problems = scan(files, secrets_of(private), pins)
     if problems:
         raise Refused("scan failed:\n  " + "\n  ".join(problems))
@@ -297,9 +309,12 @@ def main():
     ap.add_argument("--ref", default="HEAD")
     ap.add_argument("--out", required=True)
     ap.add_argument("--private", action="append", default=[], help="extra private path")
+    ap.add_argument(
+        "--private-ref", action="append", default=[], help="also compare with this commit"
+    )
     a = ap.parse_args()
     try:
-        ref, commit, manifest = build(a.repo, a.ref, a.out, a.private)
+        ref, commit, manifest = build(a.repo, a.ref, a.out, a.private, a.private_ref)
     except Refused as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 1
