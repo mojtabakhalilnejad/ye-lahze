@@ -25,8 +25,10 @@ A pack is `pack.json` (chapter and mechanic ids), `sprites.json` and `stages/*.j
 
 `lib/src/rules.dart` is the only definition of an allowed move. Only the stage's own actions are accepted. An action is available while the stage is not won, its object (and target) are visible, and its `when` holds. A touch goes to the highest visible layer.
 
+`rotate` and `scale` also get a 48dp handle, placed by `handlesIn` on the first free corner of the object (bottom left, bottom right, top left, top right).
+
 ## What the validator checks
 
-Strict parsing with size limits; references resolve; the stage can be solved and has no dead end; every action can happen; no two actions answer the same touch; every touch target keeps a free 48dp square on a 320x400dp scene.
+Strict parsing with size limits; references resolve; the stage can be solved and has no dead end; every action can happen; no two actions answer the same touch; every touch target keeps a free 48dp square on a 320x400dp scene; every handle has a free corner.
 
 It cannot check that a stage is fun or that its clues are fair.

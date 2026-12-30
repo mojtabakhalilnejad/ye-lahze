@@ -7,7 +7,7 @@ python3 -m unittest discover -s tools/public_snapshot -v   # needs dart for the 
 python3 tools/public_snapshot/snapshot.py --ref <reviewed commit> --out /tmp/engine
 ```
 
-`allowlist.txt` is the whole list of published files. The script refuses to build when a file under `lib/`, `bin/`, `test/` or `example/` is missing from it, when a private source it compares against is gone, or when the scan finds private text, ids, tokens, private links or binaries.
+`allowlist.txt` is the whole list of published files. The script refuses to build when a file under `packages/stage_contract/` or `app/` is missing from it, when a private source it compares against is gone, or when the scan finds private text, ids, tokens, private links or a binary whose sha256 is not pinned in `allowlist.txt`.
 
 The scan is a safety net, not a proof: a paraphrased answer or a code comment in new words passes it. Read the diff of the snapshot before publishing.
 

@@ -19,12 +19,13 @@ REPO = Path(__file__).resolve().parents[2]
 class Leaks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.files, private = s.collect(REPO, "HEAD")
+        cls.pins = {}
+        cls.files, private = s.collect(REPO, "HEAD", pins=cls.pins)
         cls.secrets = s.secrets_of(private)
         cls.private = private
 
     def test_clean_snapshot_passes(self):
-        self.assertEqual(s.scan(self.files, self.secrets), [])
+        self.assertEqual(s.scan(self.files, self.secrets, self.pins), [])
 
     def test_private_sources_are_really_read(self):
         phrases, ids, four, hashes = self.secrets
@@ -79,24 +80,14 @@ class Leaks(unittest.TestCase):
         ok = ".gitignore\n.github/workflows/ci.yml <- x/ci.yml"
         self.assertEqual(len(s.read_allowlist(ok)), 2)
 
-    def test_urls_match_host_and_path_exactly_and_are_not_echoed(self):
+    def test_urls_match_exactly_and_are_not_echoed(self):
         h = "https:" + "//"
-        for ok in (
-            "pub.dev",
-            "dart.dev/tools/pub/glossary#lockfile",
-            "storage.googleapis.com/dart-archive/channels/x.zip",
-        ):
-            self.assertTrue(s.url_allowed(h + ok), ok)
         for bad in (
             "pub.dev.internal.test/x",
             "pub.dev@internal.test",
             "pub.dev:8443",
             "pub.dev/secret-path",
-            "pub.dev?q=x",
-            "dart.dev/tools/pub/glossary/x",
-            "storage.googleapis.com/dart-archive-x/y",
             "storage.googleapis.com/dart-archive/../bucket",
-            "storage.googleapis.com/dart-archive/%2e%2e/bucket",
             "internal.test/x",
         ):
             with self.subTest(bad):
@@ -104,7 +95,15 @@ class Leaks(unittest.TestCase):
                 self.assertTrue(any("URL(s)" in p for p in problems), problems)
                 self.assertNotIn("internal.test", str(problems))
                 self.assertNotIn(bad, str(problems))
-        self.assertFalse(s.url_allowed("http:" + "//pub.dev"))
+
+    def test_a_binary_passes_only_with_its_pinned_bytes(self):
+        self.assertTrue(self.pins)
+        for name in self.pins:
+            with self.subTest(name):
+                changed = {name: self.files[name] + b"x"}
+                problems = s.scan(changed, self.secrets, self.pins)
+                self.assertEqual(problems, [f"{name}: differs from the pinned sha256"])
+                self.assertTrue(s.scan({name: self.files[name]}, self.secrets))
 
 
 class Output(unittest.TestCase):

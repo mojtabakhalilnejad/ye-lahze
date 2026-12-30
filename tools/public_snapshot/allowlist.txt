@@ -22,8 +22,55 @@ packages/stage_contract/example/sprites.json
 packages/stage_contract/example/stages/demo-layers.json
 packages/stage_contract/example/stages/demo-shapes.json
 
+# The app prototype, synthetic demo stages only. A binary needs its sha256.
+app/.gitignore
+app/analysis_options.yaml
+app/android/.gitignore
+app/android/app/build.gradle.kts
+app/android/app/src/debug/AndroidManifest.xml
+app/android/app/src/main/AndroidManifest.xml
+app/android/app/src/main/kotlin/ir/yelahze/yelahze_app/MainActivity.kt
+app/android/app/src/main/res/drawable-v21/launch_background.xml
+app/android/app/src/main/res/drawable/launch_background.xml
+app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png sha256=6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef
+app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png sha256=c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81
+app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png sha256=e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa
+app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png sha256=4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540
+app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png sha256=3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180
+app/android/app/src/main/res/values-night/styles.xml
+app/android/app/src/main/res/values/styles.xml
+app/android/app/src/profile/AndroidManifest.xml
+app/android/build.gradle.kts
+app/android/gradle.properties
+app/android/gradle/wrapper/gradle-wrapper.properties
+app/android/settings.gradle.kts
+app/assets/demo/demo-layers.json
+app/assets/demo/demo-shapes.json
+app/assets/demo/pack.json
+app/assets/fonts/OFL.txt
+app/assets/fonts/Vazirmatn-Bold.ttf sha256=f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723
+app/assets/fonts/Vazirmatn-Regular.ttf sha256=b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56
+app/lib/main.dart
+app/lib/src/game_screen.dart
+app/lib/src/gestures.dart
+app/lib/src/handles.dart
+app/lib/src/home_screen.dart
+app/lib/src/pack.dart
+app/lib/src/progress.dart
+app/lib/src/scene_view.dart
+app/lib/src/sprites.dart
+app/lib/src/theme.dart
+app/pubspec.lock
+app/pubspec.yaml
+app/test/app_test.dart
+app/test/gestures_test.dart
+app/test/handles_test.dart
+app/test/parity_test.dart
+app/test/support.dart
+
 # Written for the public copy: docs and CI
 README.md <- tools/public_snapshot/overlay/README.md
 .gitignore <- tools/public_snapshot/overlay/gitignore
 .github/workflows/ci.yml <- tools/public_snapshot/overlay/.github/workflows/ci.yml
 docs/STAGE_CONTRACT.md <- tools/public_snapshot/overlay/docs/STAGE_CONTRACT.md
+app/README.md <- tools/public_snapshot/overlay/app/README.md

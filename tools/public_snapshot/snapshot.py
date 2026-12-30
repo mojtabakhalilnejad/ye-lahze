@@ -17,7 +17,6 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
 
 ALLOWLIST = "tools/public_snapshot/allowlist.txt"
 # Private material the snapshot is compared against. A path that ends in "/"
@@ -42,24 +41,26 @@ FORBIDDEN = {
     "private repository name": r"mojtabakhalilnejad/ye-lahze(?!-engine)",
     "pull request link": r"/pull/\d+",
 }
-def url_allowed(url):
-    """Exact scheme, host and path. No user, port, query or dot segments."""
-    try:
-        u = urlsplit(url)
-    except ValueError:
-        return False
-    if u.scheme != "https" or u.query or "%" in url or "\\" in url:
-        return False
-    if u.netloc == "pub.dev":
-        return u.path in ("", "/") and not u.fragment
-    if u.netloc == "dart.dev":  # pub writes this one into the lockfile
-        return u.path == "/tools/pub/glossary" and u.fragment == "lockfile"
-    return (
-        u.netloc == "storage.googleapis.com"
-        and u.path.startswith("/dart-archive/")
-        and posixpath.normpath(u.path) == u.path
-        and not u.fragment
-    )
+# Whole URLs, compared exactly. Each one was read in the file that holds it.
+URLS = {
+    "https://pub.dev",
+    "https://dart.dev/tools/pub/glossary#lockfile",
+    "https://dart.dev/tools#ides-and-editors",
+    "https://dart.dev/lints.",
+    "https://dart.dev/guides/language/analysis-options",
+    "https://flutter.dev/to/reference-keystore",
+    "https://flutter.dev/to/review-gradle-config.",
+    "https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions",
+    "https://developer.android.com/training/package-visibility",
+    "https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.",
+    "http://schemas.android.com/apk/res/android",
+    "https://github.com/rastikerdar/vazirmatn",
+    "http://scripts.sil.org/OFL",
+    "https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.4/sdk/dartsdk-linux-x64-release.zip",
+    "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz",
+}
+# Engine and app files that are deliberately left out.
+SKIPPED = ("app/.metadata", "app/README.md", "app/tool/")
 
 
 class Refused(Exception):
@@ -88,13 +89,17 @@ def blob(repo, ref, path):
     return git(repo, "cat-file", "blob", f"{ref}:{path}")
 
 
-def read_allowlist(text):
+def read_allowlist(text, pins=None):
+    """dest -> source. `pins` collects dest -> sha256 of the binary files."""
     entries = {}
     for line in text.splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
+        line, _, pin = line.partition(" sha256=")
         dest, _, src = (p.strip() for p in line.partition("<-"))
+        if pin and pins is not None:
+            pins[dest] = pin.strip()
         src = src or dest
         for p in (dest, src):
             if not plain_path(p):
@@ -173,13 +178,17 @@ def secrets_of(files):
     return phrases, ids, four, hashes
 
 
-def scan(files, secrets):
+def scan(files, secrets, pins=None):
     """Returns a list of problems; empty means clean."""
     phrases, ids, four, hashes = secrets
     problems = []
     for path, data in sorted(files.items()):
         if hashlib.sha256(data).hexdigest() in hashes:
             problems.append(f"{path}: is identical to a private file")
+        if path in (pins or {}):  # A reviewed binary: these exact bytes only.
+            if hashlib.sha256(data).hexdigest() != pins[path]:
+                problems.append(f"{path}: differs from the pinned sha256")
+            continue
         try:
             text = data.decode("utf-8")
         except UnicodeDecodeError:
@@ -191,7 +200,7 @@ def scan(files, secrets):
             if re.search(pattern, text):
                 problems.append(f"{path}: contains a {name}")
         urls = re.findall(r"(?i)https?://[^\s\"'<>)`]+", text)
-        bad = sum(not url_allowed(u) for u in urls)
+        bad = sum(u not in URLS for u in urls)
         if bad:  # The URL itself may be private, so it is not repeated.
             problems.append(f"{path}: {bad} URL(s) not on the allowed list")
         w = words(text)
@@ -212,19 +221,24 @@ def scan(files, secrets):
     return problems
 
 
-def collect(repo, ref, extra_private=()):
+def collect(repo, ref, extra_private=(), pins=None):
     listing = tree(repo, ref)
     if ALLOWLIST not in listing:
         raise Refused(f"{ALLOWLIST} is not in {ref}")
     files = {}
-    for dest, src in read_allowlist(blob(repo, ref, ALLOWLIST).decode()).items():
+    listed = read_allowlist(blob(repo, ref, ALLOWLIST).decode(), pins)
+    for dest, src in listed.items():
         if listing.get(src) != "100644":
             raise Refused(f"{src}: missing, or not a plain file (mode {listing.get(src)})")
         files[dest] = blob(repo, ref, src)
-    # New engine code must be reviewed into the allowlist, not dropped silently.
+    # New code must be reviewed into the allowlist, not dropped silently.
     for path in listing:
-        if re.match(r"packages/stage_contract/(lib|bin|test|example)/", path) and path not in files:
-            raise Refused(f"{path}: engine file that the allowlist does not mention")
+        if (
+            path.startswith(("packages/stage_contract/", "app/"))
+            and not path.startswith(SKIPPED)
+            and path not in files
+        ):
+            raise Refused(f"{path}: code file that the allowlist does not mention")
     private = {}
     for entry in [*PRIVATE, *extra_private]:
         found = [p for p in listing if p == entry or (entry.endswith("/") and p.startswith(entry))]
@@ -237,8 +251,9 @@ def collect(repo, ref, extra_private=()):
 
 def build(repo, ref, out, extra_private=()):
     ref = git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
-    files, private = collect(repo, ref, extra_private)
-    problems = scan(files, secrets_of(private))
+    pins = {}
+    files, private = collect(repo, ref, extra_private, pins)
+    problems = scan(files, secrets_of(private), pins)
     if problems:
         raise Refused("scan failed:\n  " + "\n  ".join(problems))
 
