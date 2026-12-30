@@ -80,7 +80,64 @@ StageAction? resolveTouch(
   return null;
 }
 
+/// The one finger control for an available rotate or scale action.
+class Handle {
+  const Handle(this.object, this.gesture, this.rect);
+  final String object;
+  final GestureType gesture;
+
+  /// 48dp at the reference size, centred on a corner of the object and kept
+  /// inside the scene. Larger scenes draw it at 48dp around the same corner.
+  /// Null when every corner is taken; the validator rejects such stages.
+  final RelRect? rect;
+}
+
+/// Places every handle on the first corner (bottom left, bottom right, top
+/// left, top right) that touches no other object in play and no other handle.
+List<Handle> handlesIn(Stage s, World w) {
+  final available = availableActions(s, w);
+  final inPlay = {
+    for (final a in available) ...[a.object, ?a.target],
+  };
+  final wanted = {
+    for (final a in available)
+      if (a.gesture == GestureType.rotate || a.gesture == GestureType.scale)
+        (a.object, a.gesture),
+  };
+  const width = minTouchDp / referenceWidthDp;
+  const height = minTouchDp / referenceHeightDp;
+  final handles = <Handle>[];
+  for (final (object, gesture) in wanted) {
+    final r = stateOf(s, w, object).rect;
+    final taken = [
+      for (final id in inPlay)
+        if (id != object) stateOf(s, w, id).rect,
+      for (final h in handles) ?h.rect,
+    ];
+    RelRect? spot;
+    for (final (x, y) in [
+      (r.x, r.y + r.h),
+      (r.x + r.w, r.y + r.h),
+      (r.x, r.y),
+      (r.x + r.w, r.y),
+    ]) {
+      final box = RelRect(
+        (x - width / 2).clamp(0, 1 - width).toDouble(),
+        (y - height / 2).clamp(0, 1 - height).toDouble(),
+        width,
+        height,
+      );
+      if (taken.any(box.overlaps)) continue;
+      spot = box;
+      break;
+    }
+    handles.add(Handle(object, gesture, spot));
+  }
+  return handles;
+}
+
 /// Centre of an uncovered 48dp square of [object], or null if none is left.
+/// [handles] count as covers, for touches that start on the object itself.
 ///
 /// Any free square can slide left and up until it meets an edge, so only
 /// positions that start at an edge need to be tried.
@@ -89,10 +146,12 @@ StageAction? resolveTouch(
   World w,
   String object, {
   String? dragging,
+  List<Handle> handles = const [],
 }) {
   final r = stateOf(s, w, object).rect;
   final layer = s.objects[object]!.layer;
   final covers = [
+    for (final h in handles) ?h.rect,
     for (final o in s.objects.values)
       if (o.id != object && o.id != dragging && o.layer > layer)
         if (stateOf(s, w, o.id) case final st when !st.hidden) st.rect,

@@ -129,6 +129,12 @@ List<String> _ambiguityErrors(Stage s, List<World> worlds) {
   final objects = s.objects.values.toList();
   for (final w in worlds) {
     final available = availableActions(s, w);
+    final handles = handlesIn(s, w);
+    for (final h in handles) {
+      if (h.rect == null) {
+        errors.add('object ${h.object}: no free corner for a handle');
+      }
+    }
     final seen = <(GestureType, String, String?), String>{};
     final touched = <String>{};
     for (final a in available) {
@@ -140,6 +146,10 @@ List<String> _ambiguityErrors(Stage s, List<World> worlds) {
       seen[(a.gesture, a.object, a.target)] = a.id;
       if (touchPoint(s, w, a.object) == null) {
         errors.add('action ${a.id}: object ${a.object} is covered');
+      } else if ((a.gesture == GestureType.tap ||
+              a.gesture == GestureType.drag) &&
+          touchPoint(s, w, a.object, handles: handles) == null) {
+        errors.add('action ${a.id}: handles leave no room on ${a.object}');
       }
       if (a.target case final t?
           when touchPoint(s, w, t, dragging: a.object) == null) {
