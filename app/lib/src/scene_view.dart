@@ -182,16 +182,7 @@ class _SceneViewState extends State<SceneView> {
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(6),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        s.prompt,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
+                    child: _PromptText(s.prompt),
                   ),
                 )
               : widget.spriteBuilder(state.sprite!),
@@ -199,6 +190,40 @@ class _SceneViewState extends State<SceneView> {
       ),
     );
   }
+}
+
+/// The question on a prompt card: wrapped over as many lines as fit, at the
+/// largest size up to 20 that keeps all of it on the card.
+class _PromptText extends StatelessWidget {
+  const _PromptText(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final style = DefaultTextStyle.of(context).style
+          .merge(const TextStyle(fontSize: 20, fontWeight: FontWeight.w700));
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      );
+      var scale = 1.0;
+      while (scale > .1) {
+        painter.layout(maxWidth: box.maxWidth / scale);
+        if (painter.height * scale <= box.maxHeight) break;
+        scale -= .05;
+      }
+      painter.dispose();
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(
+          width: box.maxWidth / scale,
+          child: Text(text, style: style, textAlign: TextAlign.center),
+        ),
+      );
+    },
+  );
 }
 
 class _HandleIcon extends StatelessWidget {
