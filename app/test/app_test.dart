@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:stage_contract/stage_contract.dart';
 import 'package:yelahze_app/main.dart';
 import 'package:yelahze_app/src/pack.dart';
 import 'package:yelahze_app/src/progress.dart';
@@ -97,6 +99,21 @@ void main() {
       tester.getSize(find.byKey(const ValueKey('art-button-off'))),
       tester.getSize(find.byKey(const ValueKey('object-button'))),
     );
+  });
+
+  testWidgets('a long prompt wraps on its card instead of shrinking', (
+    tester,
+  ) async {
+    useScreen(tester, const Size(360, 780));
+    const prompt = 'این یک سؤال ساختگی و بلند است که باید در چند خط بیاید.';
+    final json = jsonDecode(
+      File('assets/demo/demo-layers.json').readAsStringSync(),
+    ) as Map<String, Object?>;
+    json['prompt'] = prompt;
+    await pumpGame(tester, loadStage(utf8.encode(jsonEncode(json))));
+    final text = find.text(prompt);
+    final onScreen = tester.getRect(text).width;
+    expect(onScreen / tester.getSize(text).width, greaterThan(.7));
   });
 
   test('seen hints cap later results and a replay never lowers the best', () {
