@@ -158,5 +158,6 @@ class Stage {
   /// Golden path of action ids, replayed by the validator.
   final List<String> solution;
 
-  World get initialWorld => {for (final o in objects.values) o.id: o.initial};
+  World get initialWorld =>
+      Map.unmodifiable({for (final o in objects.values) o.id: o.initial});
 }

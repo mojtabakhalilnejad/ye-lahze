@@ -33,13 +33,13 @@ PackInfo loadPackInfo(List<int> bytes) {
     if (v is! List || v.isEmpty || v.toSet().length != v.length) {
       throw ContractException('\$.$key', 'must be a non-empty unique list');
     }
-    return [
+    return List.unmodifiable([
       for (final id in v)
         if (id is String && isValidId(id))
           id
         else
           throw ContractException('\$.$key', 'has an invalid id'),
-    ];
+    ]);
   }
 
   return PackInfo(chapters: ids('chapters'), mechanics: ids('mechanics'));
@@ -51,7 +51,9 @@ Map<String, bool> loadManifest(List<int> bytes) {
   if (json is! Map<String, Object?>) {
     throw const ContractException(r'$', 'must be an object');
   }
-  return {for (final e in json.entries) e.key: _spriteReady(e.key, e.value)};
+  return Map.unmodifiable({
+    for (final e in json.entries) e.key: _spriteReady(e.key, e.value),
+  });
 }
 
 bool _spriteReady(String id, Object? value) {

@@ -335,10 +335,60 @@ void main() {
       expect(() => perform(s, s.initialWorld, a), throwsStateError);
     });
 
-    test('a parsed action cannot be edited afterwards', () {
-      final s = parseStage(base());
-      expect(() => s.actions.first.set['b'] = 'on', throwsUnsupportedError);
-      expect(() => s.actions.clear(), throwsUnsupportedError);
+    test('nothing in a parsed stage can be edited afterwards', () {
+      final json = base();
+      act(json, 1)['when'] = {
+        'any': [
+          {'object': 'a', 'state': 'on'},
+        ],
+      };
+      final s = parseStage(json);
+      final a = s.objects['a']!;
+      final edits = <String, void Function()>{
+        'objects': () => s.objects.remove('a'),
+        'states': () => a.states['off'] = a.states['on']!,
+        'actions': () => s.actions.clear(),
+        'set': () => s.actions.first.set['b'] = 'on',
+        'guard': () => (s.actions[1].when! as AnyOf).of.clear(),
+        'win': () => (s.win as All).of.clear(),
+        'hints': () => s.hints.clear(),
+        'solution': () => s.solution.clear(),
+        'first world': () => s.initialWorld['a'] = 'on',
+        'next world': () =>
+            perform(s, s.initialWorld, s.actions.first)['b'] = 'on',
+      };
+      edits.forEach((name, edit) {
+        expect(edit, throwsUnsupportedError, reason: name);
+      });
+      expect(isAvailable(s, s.initialWorld, s.actions[1]), isFalse);
+      expect(validateStage(s), isEmpty);
+    });
+
+    test('changing the source JSON later does not change the stage', () {
+      final json = base();
+      final s = parseStage(json);
+      (act(json, 0)['set']! as Json)['b'] = 'on';
+      (json['win']! as Json).clear();
+      (json['solution']! as List<Object?>).clear();
+      expect(validateStage(s), isEmpty);
+    });
+
+    test('pack info and manifest cannot be edited afterwards', () {
+      List<int> bytes(Object? json) => utf8.encode(jsonEncode(json));
+      final info = loadPackInfo(
+        bytes({
+          'chapters': ['a'],
+          'mechanics': ['b'],
+        }),
+      );
+      final sprites = loadManifest(
+        bytes({
+          'tv': {'status': 'planned'},
+        }),
+      );
+      expect(() => info.chapters.add('x'), throwsUnsupportedError);
+      expect(() => info.mechanics.add('x'), throwsUnsupportedError);
+      expect(() => sprites['tv'] = true, throwsUnsupportedError);
     });
 
     test('nothing is available after the goal', () {
