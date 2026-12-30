@@ -478,6 +478,97 @@ void main() {
     });
   });
 
+  group('handles', () {
+    // a turns; b is tapped after that and sits where the test puts it.
+    Json turning(Map<String, double> aRect, Map<String, double> bRect) {
+      final s = base();
+      act(s, 0)['gesture'] = 'rotate';
+      act(s, 1).remove('when');
+      obj(s, 0)['rect'] = aRect;
+      obj(s, 1)['rect'] = bRect;
+      return s;
+    }
+
+    Map<String, double> rect(double x, double y, double w, double h) => {
+      'x': x,
+      'y': y,
+      'w': w,
+      'h': h,
+    };
+
+    test('takes the first corner that is free', () {
+      final s = parseStage(
+        turning(rect(0.3, 0.3, 0.3, 0.3), rect(0.1, 0.61, 0.25, 0.2)),
+      );
+      expect(validateStage(s), isEmpty);
+      final h = handlesIn(s, s.initialWorld).single;
+      expect(h.gesture, GestureType.rotate);
+      expect(h.rect!.contains(0.6, 0.6), isTrue);
+    });
+
+    test('stays inside the scene', () {
+      final s = parseStage(
+        turning(rect(0, 0.7, 0.3, 0.3), rect(0.5, 0.1, 0.3, 0.3)),
+      );
+      final r = handlesIn(s, s.initialWorld).single.rect!;
+      expect(r.x, 0);
+      expect(r.y + r.h, closeTo(1, 1e-9));
+    });
+
+    test('a stage with no free corner is reported', () {
+      final s = turning(rect(0.4, 0.4, 0.2, 0.2), rect(0, 0, 1, 1));
+      obj(s, 1)['layer'] = 0;
+      expect(
+        validateStage(parseStage(s)),
+        contains('object a: no free corner for a handle'),
+      );
+    });
+
+    test('scenery that takes no part does not block a corner', () {
+      final s = turning(rect(0.4, 0.1, 0.2, 0.2), rect(0.4, 0.6, 0.2, 0.2));
+      (s['objects']! as List<Object?>).add({
+        'id': 'wall',
+        'layer': 0,
+        'rect': rect(0, 0, 1, 1),
+        'initial': 'on',
+        'states': {
+          'on': {'sprite': 'wall', 'label': 'دیوار'},
+        },
+      });
+      expect(validateStage(parseStage(s)), isEmpty);
+    });
+
+    test('rotate and scale on one object get different corners', () {
+      final s = base();
+      act(s, 0)['gesture'] = 'rotate';
+      act(s, 1).addAll({'gesture': 'scale', 'object': 'a'});
+      act(s, 1).remove('when');
+      final stage = parseStage(s);
+      final [one, two] = handlesIn(stage, stage.initialWorld);
+      expect(one.rect!.overlaps(two.rect!), isFalse);
+    });
+
+    test('a handle must leave room to tap its own object', () {
+      Json both(double size) {
+        final s = turning(rect(0.4, 0.4, size, size), rect(0, 0, 0.2, 0.2));
+        (s['actions']! as List<Object?>).add({
+          'id': 'poke-a',
+          'gesture': 'tap',
+          'object': 'a',
+          'label': 'زدن',
+          'feedback': 'نه',
+        });
+        return s;
+      }
+
+      expect(validateStage(parseStage(both(0.3))), isEmpty);
+      expect(
+        validateStage(parseStage(both(0.16))),
+        contains('action poke-a: handles leave no room on a'),
+      );
+    });
+  });
+
   group('loader', () {
     void refuses(String name, String Function(String) change, String message) {
       test('refuses $name', () {
