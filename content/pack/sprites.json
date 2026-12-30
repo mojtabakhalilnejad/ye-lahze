@@ -1,9 +1,17 @@
 {
   "aerial-left": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/aerial-left.webp",
+    "sha256": "d32469407ba705f94ecc797ecfcc88d04ee4cbef528abbd57df74ca063f46891",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "aerial-right": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/aerial-right.webp",
+    "sha256": "945956e5b4d797208fe26f12fcfd6c0183b655e53d5a2163e59144e270e26041",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-bread-queue-after-person": {
     "status": "planned"
@@ -45,22 +53,46 @@
     "status": "planned"
   },
   "alley-kite-kite-flying": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-kite-kite-flying.webp",
+    "sha256": "781d56828b9f58ca9c9bd1e47e5faa71a8505eb5cfa2bc7458c82207acde3025",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-kite-kite-stuck": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-kite-kite-stuck.webp",
+    "sha256": "9ff6e04d9b08eea9e297049a967e7c8fbb9741aafd2371e313038ea7934997a8",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-kite-loop-bl-tied": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-kite-loop-bl-tied.webp",
+    "sha256": "3b7e3757da314ef9476c139121a3286508811f313717154500ce41c0ea3de3d5",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-kite-loop-br-tied": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-kite-loop-br-tied.webp",
+    "sha256": "6012d1567d3eb7e085902fdc27e5596131b8a1d67ccbc4d2413c3a421cd036a2",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-kite-loop-tl-tied": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-kite-loop-tl-tied.webp",
+    "sha256": "7a8e94efb52bc8b3166cc3a39546a0bad306430c26459a94922dbd8f7e55d10c",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-kite-loop-tr-tied": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-kite-loop-tr-tied.webp",
+    "sha256": "586aec2716510020f4f73b102e421447c59b2c56a722e17938d92730d81ab168",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-push-car-car-going": {
     "status": "planned"
@@ -102,25 +134,53 @@
     "status": "planned"
   },
   "alley-ring-and-run-arrow-chalk": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-ring-and-run-arrow-chalk.webp",
+    "sha256": "350717d1f44e7e872623de79ba881239409c037fd2c559913d42a607a0fff2d8",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-ring-and-run-bell-quiet": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-ring-and-run-bell-quiet.webp",
+    "sha256": "a079deb20e955783f609dd170af5b556c05ca61dcc3248416b7bb859e643b6ce",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-ring-and-run-bell-ringing": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-ring-and-run-bell-ringing.webp",
+    "sha256": "60895c8c29e8d5a20aa512f5649deff6584d301a2766cf60dd097c1744cc423c",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-ring-and-run-boy-ready": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-ring-and-run-boy-ready.webp",
+    "sha256": "eed5cf7920f2d561bf0a5243f64b7bb5d46d9f262d5a518178df532c2755db85",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-ring-and-run-corner-both": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-ring-and-run-corner-both.webp",
+    "sha256": "7876e3b5d2b06addacbfdc1b71a35653eb8f2b638aacfbafdb05858e32aa722a",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-ring-and-run-corner-friend": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-ring-and-run-corner-friend.webp",
+    "sha256": "8a830e7bcefdd009b657d2eead3e9b81f22cd777fa0a9130a3d196dc23ad3b14",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-ring-and-run-door-shut": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/alley-ring-and-run-door-shut.webp",
+    "sha256": "28087b8ca65afeba42aa5549f34c27c81fac43edfdc4e9e728974a044a28a5f7",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "alley-small-goal-brick-left-brick": {
     "status": "planned"
@@ -147,13 +207,25 @@
     "status": "planned"
   },
   "cable-loose": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/cable-loose.webp",
+    "sha256": "7b508dab4592520232e983fd16579b360394a2eaf3c99ec10f2309ab88b75f8a",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "cable-plugged": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/cable-plugged.webp",
+    "sha256": "8307fb472dc5ecf4929de18c06e55695c471d2c17871118266c97d70a7dd2ade",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "clip": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/clip.webp",
+    "sha256": "21ad5f28d7f0cae6712ac5f756823fb7c8afc4e56129dc2bc17729196eab2715",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-cockroach-drain-empty": {
     "status": "planned"
@@ -222,28 +294,60 @@
     "status": "planned"
   },
   "home-ice-cream-pack-closed": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/home-ice-cream-pack-closed.webp",
+    "sha256": "7b9e566cb9aadda690ce959c86aa77dac5155520811bab82f656507f09bed33c",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-ice-cream-pack-open": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/home-ice-cream-pack-open.webp",
+    "sha256": "c85e63d9c54ef44063799db7c2667ed229fad22a12e38a13a8c7f0b59472c7cb",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-ice-cream-tub-dill-closed": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/home-ice-cream-tub-dill-closed.webp",
+    "sha256": "4d8f829d66cd1453bb5dd4e7c4ec0c73b5b70b99a5304c03217f3768d9f1a85c",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-ice-cream-tub-dill-open": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/home-ice-cream-tub-dill-open.webp",
+    "sha256": "f2c2704d1c4a229f3947517d52907da313220a980fe4a830e4f5c425e68d5e65",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-ice-cream-tub-herb-closed": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/home-ice-cream-tub-herb-closed.webp",
+    "sha256": "fc6bfa4e5df3a78171afcb9a0d3707b9d721d594ad4dc9503b65d39f8829b53c",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-ice-cream-tub-herb-open": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/home-ice-cream-tub-herb-open.webp",
+    "sha256": "f2c2704d1c4a229f3947517d52907da313220a980fe4a830e4f5c425e68d5e65",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-ice-cream-tub-split-closed": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/home-ice-cream-tub-split-closed.webp",
+    "sha256": "3545a9bbcc6c537822d2a908d6f1c5825d7a54c02d97f43fc4aaef4f8b9c289f",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-ice-cream-tub-split-open": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/home-ice-cream-tub-split-open.webp",
+    "sha256": "f2c2704d1c4a229f3947517d52907da313220a980fe4a830e4f5c425e68d5e65",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "home-remote-battery-bottom-right": {
     "status": "planned"
@@ -267,28 +371,60 @@
     "status": "planned"
   },
   "lion-toy": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/lion-toy.webp",
+    "sha256": "c3cb9add5164810ad553439748387c810709fe2208c3a715ced1b9cbd26901a1",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "milk-clipped": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/milk-clipped.webp",
+    "sha256": "6fdcea38a5c689c6c1cd8e7602abf7af0d14a5b44aec8741e3c6947030f22ae2",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "milk-leaking": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/milk-leaking.webp",
+    "sha256": "cddd243d4bd346a80c04566310fcdf7178436bca5acf8684fc30a8d7b3237ddc",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-birthday-candle-cake-plain": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-birthday-candle-cake-plain.webp",
+    "sha256": "f198e247d64fc4b4f8b5f88c89abfecb343ba233ba12d2d7742ac95ac2760357",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-birthday-candle-candle-eight": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-birthday-candle-candle-eight.webp",
+    "sha256": "410a3bf8b65db512d70840f81284604d76cfa060de9b016424e56f53d4f5d905",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-birthday-candle-candle-seven": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-birthday-candle-candle-seven.webp",
+    "sha256": "59b6b2398d551ae67b431372da2ba487eb4ede90fb8e8e61448241e847d6bc4d",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-birthday-candle-candle-seven-lit": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-birthday-candle-candle-seven-lit.webp",
+    "sha256": "f0205a491e063075541a3b94ab31129485206d7514d57786cc83e40cfc53a467",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-birthday-candle-shop-closed": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-birthday-candle-shop-closed.webp",
+    "sha256": "8b4d8928c87ff22476af3638683fe3672446ffbcf894622e8635a8dd4f45d58d",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-photo-frame-aunt-here": {
     "status": "planned"
@@ -402,25 +538,53 @@
     "status": "planned"
   },
   "party-taarof-bowl-empty": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-taarof-bowl-empty.webp",
+    "sha256": "13dd486f6eb5940375e4b94d4fd5043287058570cff1303257b33d69c68beff7",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-taarof-bowl-full": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-taarof-bowl-full.webp",
+    "sha256": "3fb539706c51adab1982138a645fdbed8423ecff3965de48c7944a813bb67c0d",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-taarof-guest-n0": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-taarof-guest-n0.webp",
+    "sha256": "3a56e3d02023a4fab0a3e031211670ebabd3ee5701555ea48701b95925f1ba71",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-taarof-guest-n1": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-taarof-guest-n1.webp",
+    "sha256": "7648d60f51eeac18219d440010bd588601b7ec23dce6cb8525a53ab574c2eddc",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-taarof-guest-n2": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-taarof-guest-n2.webp",
+    "sha256": "29c5dbae34fc82bff961d6d9b91f9f7a5c7df82e76fc5b6c2807ac28897eca94",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-taarof-guest-n3": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-taarof-guest-n3.webp",
+    "sha256": "e04a961218c647c3e5f67e293bec8048c407b378897469b383a504ec34afc8a6",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-taarof-knife-rest": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/party-taarof-knife-rest.webp",
+    "sha256": "a6c121d4d2c91d60a6906c129bc99584cc742f115f34e4786b0be53ccab5f97f",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "party-tea-bowl-empty": {
     "status": "planned"
@@ -441,10 +605,18 @@
     "status": "planned"
   },
   "puddle-white": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/puddle-white.webp",
+    "sha256": "291d5cd646eae2b1c66c72edeeb997812c20d949c2f86e88aa3646bcf3ea1b06",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "puddle-white-smiling": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/puddle-white-smiling.webp",
+    "sha256": "77c8ac882daddc09e550761bbf7b132cf0c3d3ff106bb8b201aaa26eb2276f1c",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "school-absent-desk-a-plain": {
     "status": "planned"
@@ -582,13 +754,25 @@
     "status": "planned"
   },
   "socket-empty": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/socket-empty.webp",
+    "sha256": "3079da0a18643ddef2f83b0c3ece1cc453327726b1e15700ddd896327804823d",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "socket-plugged": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/socket-plugged.webp",
+    "sha256": "d48ee2e05ac235776d066c2d9972aa5029d6e492661b2ef16960054315ef1450",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "tap-dry": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/tap-dry.webp",
+    "sha256": "dfa470f69ecc4cef3fedca5f8b4979f0de7703c3773ecc968d6e902b3fc993d7",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "travel-folding-map-car-waiting": {
     "status": "planned"
@@ -693,30 +877,66 @@
     "status": "planned"
   },
   "travel-sun-in-eyes-card-card": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/travel-sun-in-eyes-card-card.webp",
+    "sha256": "5c8f07c973cfb4248fb25fc2b6b7a367095cb4de9ae01ed6822f3cd741ce5a03",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "travel-sun-in-eyes-driver-happy": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/travel-sun-in-eyes-driver-happy.webp",
+    "sha256": "1eeccf0a20b5d09704e3528261ec5c1a13e9702ec56acf7315e2e2b4b009b309",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "travel-sun-in-eyes-driver-squint": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/travel-sun-in-eyes-driver-squint.webp",
+    "sha256": "5e1b22d374a81751c5f6d5f509afc76ff7f6dbb0f0a072555ff98e575f8600d2",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "travel-sun-in-eyes-glasses-broken": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/travel-sun-in-eyes-glasses-broken.webp",
+    "sha256": "ed301b43cce9d3a917c077f781b5596f4b4a9ac2b49037a051862fb800a9ed3e",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "travel-sun-in-eyes-sun-glaring": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/travel-sun-in-eyes-sun-glaring.webp",
+    "sha256": "fbac5c71c765c7474a951f15f328e60eabecc887ec3ccbb844f99a91faff0156",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "travel-sun-in-eyes-visor-broken": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/travel-sun-in-eyes-visor-broken.webp",
+    "sha256": "111efdb56328b6d286c9da227edc454aca244fcfcbdb453f9d5270d4bb31b4a5",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "tv-cartoon": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/tv-cartoon.webp",
+    "sha256": "f59634aec497d76ed48479e2dafca9ac0a85e8883f0475eb0b16cf3f2543e431",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "tv-snow": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/tv-snow.webp",
+    "sha256": "7fb8bbf61d1be5b67403a14f05317891d3433f25763e67faa571df4803a96735",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   },
   "tv-snow-tilted": {
-    "status": "planned"
+    "status": "ready",
+    "path": "sprites/tv-snow-tilted.webp",
+    "sha256": "3480b0e5df187d9c826c1e1a7cc7733a1434b4027b6540b076c88934caa3454c",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
   }
 }

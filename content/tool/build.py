@@ -6,6 +6,7 @@
 
 Stages listed in HAND_WRITTEN are edited as JSON directly and never touched.
 """
+import hashlib
 import importlib
 import json
 import pathlib
@@ -28,6 +29,16 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
 
 
+def sprite_entry(name):
+    """`ready` once the drawing is in pack/sprites, with the hash of its bytes."""
+    art = PACK / "sprites" / f"{name}.webp"
+    if not art.exists():
+        return {"status": "planned"}
+    return {"status": "ready", "path": f"sprites/{art.name}",
+            "sha256": hashlib.sha256(art.read_bytes()).hexdigest(),
+            "author": "Ye Lahze (drawn by Claude)", "license": "All rights reserved"}
+
+
 def outputs():
     for name in MODULES:
         if (ROOT / f"{name}.py").exists():
@@ -39,7 +50,7 @@ def outputs():
         stages[i] = json.loads((PACK / "stages" / f"{i}.json").read_text("utf-8"))
     sprites = sorted({st["sprite"] for s in stages.values() for o in s["objects"]
                       for st in o["states"].values() if "sprite" in st})
-    files[PACK / "sprites.json"] = dump({i: {"status": "planned"} for i in sprites})
+    files[PACK / "sprites.json"] = dump({i: sprite_entry(i) for i in sprites})
     return stages, files
 
 
@@ -59,6 +70,9 @@ def lint(stages):
 def main():
     stages, files = outputs()
     errors = lint(stages)
+    used = {st["sprite"] for s in stages.values() for o in s["objects"]
+            for st in o["states"].values() if "sprite" in st}
+    errors += [f"unused drawing: {p.name}" for p in (PACK / "sprites").glob("*") if p.stem not in used]
     on_disk = set((PACK / "stages").glob("*.json"))
     expected = set(files) | {PACK / "stages" / f"{i}.json" for i in HAND_WRITTEN}
     if "--check" in sys.argv:
