@@ -75,7 +75,9 @@ class ProgressStore {
   ProgressStore(this.directory);
   final Directory directory;
 
-  /// Lets a test stop a save halfway.
+  /// Let a test stop a save during the write, or between the renames.
+  @visibleForTesting
+  void Function(File temporary)? duringWrite;
   @visibleForTesting
   void Function()? betweenRenames;
 
@@ -107,6 +109,12 @@ class ProgressStore {
     final bytes = utf8.encode(data.encode());
     if (bytes.length > _maxBytes) return false;
     try {
+      // After a stopped save the temporary file may be the only copy of the
+      // last change. Make it the main file before writing over that name.
+      if (!file.existsSync() && _read(_temporary) != null) {
+        _temporary.renameSync(file.path);
+      }
+      duringWrite?.call(_temporary);
       _temporary.writeAsBytesSync(bytes, flush: true);
       // A damaged file must not replace a good backup.
       if (_read(file) != null) file.renameSync(backup.path);

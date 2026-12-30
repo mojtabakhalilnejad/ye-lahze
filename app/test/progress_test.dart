@@ -68,6 +68,20 @@ void main() {
     expect(Progress(store()).starsOf('b'), 3);
   });
 
+  test('a second stop after a recovery still keeps the recovered change', () {
+    Progress(store()).solve('a');
+    final first = store()..betweenRenames = () => throw StateError('killed');
+    expect(() => Progress(first).solve('b'), throwsStateError);
+    final second = store()
+      ..duringWrite = (temporary) {
+        temporary.writeAsStringSync('{"version":1,');
+        throw StateError('killed');
+      };
+    expect(() => Progress(second).solve('c'), throwsStateError);
+    final p = Progress(store());
+    expect((p.starsOf('a'), p.starsOf('b'), p.starsOf('c')), (3, 3, null));
+  });
+
   test('a half written temporary file falls back to the backup', () {
     Progress(store())
       ..solve('a')
