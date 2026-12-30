@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "party-taarof",
+  "chapter": "party",
+  "order": 3,
+  "mechanic": "order",
+  "title": "تعارف",
+  "prompt": "مهمان: «نه مرسی، میل ندارم.» یه کاری کن میوه برداره.",
+  "objects": [
+    {
+      "id": "guest",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.2,
+        "w": 0.36,
+        "h": 0.5
+      },
+      "initial": "n0",
+      "states": {
+        "n0": {
+          "sprite": "party-taarof-guest-n0",
+          "label": "مهمان دست‌به‌سینه نشسته و زیرچشمی سیب را نگاه می‌کند"
+        },
+        "n1": {
+          "sprite": "party-taarof-guest-n1",
+          "label": "مهمان عرق کرده، دستش کمی جلو آمده"
+        },
+        "n2": {
+          "sprite": "party-taarof-guest-n2",
+          "label": "دست مهمان نزدیک ظرف است، چشمش روی سیب مانده"
+        },
+        "n3": {
+          "sprite": "party-taarof-guest-n3",
+          "label": "مهمان با هر دو دست میوه برداشته"
+        }
+      }
+    },
+    {
+      "id": "bowl",
+      "layer": 1,
+      "rect": {
+        "x": 0.56,
+        "y": 0.52,
+        "w": 0.38,
+        "h": 0.24
+      },
+      "initial": "full",
+      "states": {
+        "full": {
+          "sprite": "party-taarof-bowl-full",
+          "label": "ظرف میوه با سیب سرخ"
+        },
+        "empty": {
+          "sprite": "party-taarof-bowl-empty",
+          "label": "ظرف میوه، خالی"
+        }
+      }
+    },
+    {
+      "id": "knife",
+      "layer": 1,
+      "rect": {
+        "x": 0.56,
+        "y": 0.82,
+        "w": 0.3,
+        "h": 0.12
+      },
+      "initial": "rest",
+      "states": {
+        "rest": {
+          "sprite": "party-taarof-knife-rest",
+          "label": "چاقوی میوه‌خوری در پیش‌دستی"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "offer-1",
+      "gesture": "tap",
+      "object": "bowl",
+      "label": "تعارف کردن ظرف میوه",
+      "when": {
+        "object": "guest",
+        "state": "n0"
+      },
+      "set": {
+        "guest": "n1"
+      },
+      "feedback": "مهمان: نه، دستتون درد نکنه."
+    },
+    {
+      "id": "serve-1",
+      "gesture": "drag",
+      "object": "bowl",
+      "target": "guest",
+      "label": "بردن ظرف میوه جلوی مهمان",
+      "when": {
+        "object": "guest",
+        "state": "n0"
+      },
+      "set": {
+        "guest": "n1"
+      },
+      "feedback": "مهمان: نه، دستتون درد نکنه."
+    },
+    {
+      "id": "offer-2",
+      "gesture": "tap",
+      "object": "bowl",
+      "label": "تعارف کردن ظرف میوه",
+      "when": {
+        "object": "guest",
+        "state": "n1"
+      },
+      "set": {
+        "guest": "n2"
+      },
+      "feedback": "مهمان: آخه تازه شام خوردم..."
+    },
+    {
+      "id": "serve-2",
+      "gesture": "drag",
+      "object": "bowl",
+      "target": "guest",
+      "label": "بردن ظرف میوه جلوی مهمان",
+      "when": {
+        "object": "guest",
+        "state": "n1"
+      },
+      "set": {
+        "guest": "n2"
+      },
+      "feedback": "مهمان: آخه تازه شام خوردم..."
+    },
+    {
+      "id": "offer-3",
+      "gesture": "tap",
+      "object": "bowl",
+      "label": "تعارف کردن ظرف میوه",
+      "when": {
+        "object": "guest",
+        "state": "n2"
+      },
+      "set": {
+        "guest": "n3",
+        "bowl": "empty"
+      }
+    },
+    {
+      "id": "serve-3",
+      "gesture": "drag",
+      "object": "bowl",
+      "target": "guest",
+      "label": "بردن ظرف میوه جلوی مهمان",
+      "when": {
+        "object": "guest",
+        "state": "n2"
+      },
+      "set": {
+        "guest": "n3",
+        "bowl": "empty"
+      }
+    },
+    {
+      "id": "poke-guest",
+      "gesture": "tap",
+      "object": "guest",
+      "label": "زدن روی مهمان",
+      "feedback": "مهمان: من؟ من که چیزی نگفتم!"
+    },
+    {
+      "id": "knife-guest",
+      "gesture": "drag",
+      "object": "knife",
+      "target": "guest",
+      "label": "دادن چاقو به مهمان",
+      "feedback": "مهمان: زحمت نکشید، میل ندارم."
+    }
+  ],
+  "win": {
+    "object": "guest",
+    "state": "n3"
+  },
+  "hints": [
+    "دستش رو ببین. «نه» گفت، ولی واقعاً نمی‌خواد؟",
+    "سه بار پشت سر هم ظرف میوه رو تعارف کن."
+  ],
+  "why": "رسم تعارف: دفعهٔ اول و دوم «نه»، دفعهٔ سوم دیگه دلش نمیاد دستت رو رد کنه.",
+  "joke": "مهمان: حالا که اصرار می‌کنید... و ظرف خالی شد!",
+  "solution": [
+    "offer-1",
+    "offer-2",
+    "offer-3"
+  ]
+}

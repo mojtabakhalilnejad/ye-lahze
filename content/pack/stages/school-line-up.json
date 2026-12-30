@@ -1,0 +1,1745 @@
+{
+  "schemaVersion": 1,
+  "id": "school-line-up",
+  "chapter": "school",
+  "order": 5,
+  "mechanic": "order",
+  "title": "صف قد",
+  "prompt": "از کوتاه به بلند صف ببند.",
+  "objects": [
+    {
+      "id": "ruler",
+      "layer": 0,
+      "rect": {
+        "x": 0.0,
+        "y": 0.02,
+        "w": 0.17,
+        "h": 0.3
+      },
+      "initial": "wall",
+      "states": {
+        "wall": {
+          "sprite": "school-line-up-ruler-wall",
+          "label": "خط‌کش قد روی دیوار"
+        }
+      }
+    },
+    {
+      "id": "kid-a",
+      "layer": 1,
+      "rect": {
+        "x": 0.06,
+        "y": 0.4,
+        "w": 0.22,
+        "h": 0.46
+      },
+      "initial": "p2-up",
+      "states": {
+        "p1-up": {
+          "sprite": "school-line-up-kid-a-up",
+          "label": "بچهٔ راه‌راه، ریزنقش، روی آجر ایستاده، جای چپ",
+          "rect": {
+            "x": 0.06,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p1-down": {
+          "sprite": "school-line-up-kid-a-down",
+          "label": "بچهٔ راه‌راه، ریزنقش، روی زمین ایستاده، جای چپ",
+          "rect": {
+            "x": 0.06,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p2-up": {
+          "sprite": "school-line-up-kid-a-up",
+          "label": "بچهٔ راه‌راه، ریزنقش، روی آجر ایستاده، جای وسط",
+          "rect": {
+            "x": 0.39,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p2-down": {
+          "sprite": "school-line-up-kid-a-down",
+          "label": "بچهٔ راه‌راه، ریزنقش، روی زمین ایستاده، جای وسط",
+          "rect": {
+            "x": 0.39,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p3-up": {
+          "sprite": "school-line-up-kid-a-up",
+          "label": "بچهٔ راه‌راه، ریزنقش، روی آجر ایستاده، جای راست",
+          "rect": {
+            "x": 0.72,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p3-down": {
+          "sprite": "school-line-up-kid-a-down",
+          "label": "بچهٔ راه‌راه، ریزنقش، روی زمین ایستاده، جای راست",
+          "rect": {
+            "x": 0.72,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        }
+      }
+    },
+    {
+      "id": "kid-b",
+      "layer": 1,
+      "rect": {
+        "x": 0.06,
+        "y": 0.4,
+        "w": 0.22,
+        "h": 0.46
+      },
+      "initial": "p3-up",
+      "states": {
+        "p1-up": {
+          "sprite": "school-line-up-kid-b-up",
+          "label": "بچهٔ خال‌خالی، قد متوسط، کلاه بلند به سر دارد، جای چپ",
+          "rect": {
+            "x": 0.06,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p1-down": {
+          "sprite": "school-line-up-kid-b-down",
+          "label": "بچهٔ خال‌خالی، قد متوسط، بدون کلاه، جای چپ",
+          "rect": {
+            "x": 0.06,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p2-up": {
+          "sprite": "school-line-up-kid-b-up",
+          "label": "بچهٔ خال‌خالی، قد متوسط، کلاه بلند به سر دارد، جای وسط",
+          "rect": {
+            "x": 0.39,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p2-down": {
+          "sprite": "school-line-up-kid-b-down",
+          "label": "بچهٔ خال‌خالی، قد متوسط، بدون کلاه، جای وسط",
+          "rect": {
+            "x": 0.39,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p3-up": {
+          "sprite": "school-line-up-kid-b-up",
+          "label": "بچهٔ خال‌خالی، قد متوسط، کلاه بلند به سر دارد، جای راست",
+          "rect": {
+            "x": 0.72,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p3-down": {
+          "sprite": "school-line-up-kid-b-down",
+          "label": "بچهٔ خال‌خالی، قد متوسط، بدون کلاه، جای راست",
+          "rect": {
+            "x": 0.72,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        }
+      }
+    },
+    {
+      "id": "kid-c",
+      "layer": 1,
+      "rect": {
+        "x": 0.06,
+        "y": 0.4,
+        "w": 0.22,
+        "h": 0.46
+      },
+      "initial": "p1-down",
+      "states": {
+        "p1-down": {
+          "sprite": "school-line-up-kid-c-down",
+          "label": "بچهٔ پیراهن ساده، قدبلند، چیزی اضافه ندارد، جای چپ",
+          "rect": {
+            "x": 0.06,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p2-down": {
+          "sprite": "school-line-up-kid-c-down",
+          "label": "بچهٔ پیراهن ساده، قدبلند، چیزی اضافه ندارد، جای وسط",
+          "rect": {
+            "x": 0.39,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        },
+        "p3-down": {
+          "sprite": "school-line-up-kid-c-down",
+          "label": "بچهٔ پیراهن ساده، قدبلند، چیزی اضافه ندارد، جای راست",
+          "rect": {
+            "x": 0.72,
+            "y": 0.4,
+            "w": 0.22,
+            "h": 0.46
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "strip-kid-a-p1",
+      "gesture": "tap",
+      "object": "kid-a",
+      "label": "برداشتن آجر از بچهٔ راه‌راه",
+      "when": {
+        "object": "kid-a",
+        "state": "p1-up"
+      },
+      "set": {
+        "kid-a": "p1-down"
+      },
+      "feedback": "آجر: من هم توی صف بودم!"
+    },
+    {
+      "id": "strip-kid-a-p2",
+      "gesture": "tap",
+      "object": "kid-a",
+      "label": "برداشتن آجر از بچهٔ راه‌راه",
+      "when": {
+        "object": "kid-a",
+        "state": "p2-up"
+      },
+      "set": {
+        "kid-a": "p2-down"
+      },
+      "feedback": "آجر: من هم توی صف بودم!"
+    },
+    {
+      "id": "strip-kid-a-p3",
+      "gesture": "tap",
+      "object": "kid-a",
+      "label": "برداشتن آجر از بچهٔ راه‌راه",
+      "when": {
+        "object": "kid-a",
+        "state": "p3-up"
+      },
+      "set": {
+        "kid-a": "p3-down"
+      },
+      "feedback": "آجر: من هم توی صف بودم!"
+    },
+    {
+      "id": "strip-kid-b-p1",
+      "gesture": "tap",
+      "object": "kid-b",
+      "label": "برداشتن کلاه از بچهٔ خال‌خالی",
+      "when": {
+        "object": "kid-b",
+        "state": "p1-up"
+      },
+      "set": {
+        "kid-b": "p1-down"
+      },
+      "feedback": "کلاه: بدون من کوتاه می‌شی‌ها!"
+    },
+    {
+      "id": "strip-kid-b-p2",
+      "gesture": "tap",
+      "object": "kid-b",
+      "label": "برداشتن کلاه از بچهٔ خال‌خالی",
+      "when": {
+        "object": "kid-b",
+        "state": "p2-up"
+      },
+      "set": {
+        "kid-b": "p2-down"
+      },
+      "feedback": "کلاه: بدون من کوتاه می‌شی‌ها!"
+    },
+    {
+      "id": "strip-kid-b-p3",
+      "gesture": "tap",
+      "object": "kid-b",
+      "label": "برداشتن کلاه از بچهٔ خال‌خالی",
+      "when": {
+        "object": "kid-b",
+        "state": "p3-up"
+      },
+      "set": {
+        "kid-b": "p3-down"
+      },
+      "feedback": "کلاه: بدون من کوتاه می‌شی‌ها!"
+    },
+    {
+      "id": "tap-kid-c",
+      "gesture": "tap",
+      "object": "kid-c",
+      "label": "زدن روی بچهٔ پیراهن ساده",
+      "feedback": "بچه: من همینم که هستم، چیزی ندارم بردارم."
+    },
+    {
+      "id": "tap-ruler",
+      "gesture": "tap",
+      "object": "ruler",
+      "label": "نگاه کردن به خط‌کش",
+      "feedback": "خط‌کش: آجر و کلاه رو جزو قد حساب نمی‌کنم."
+    },
+    {
+      "id": "swap-ap1up-bp2up",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p1-up"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-up",
+        "kid-b": "p1-up"
+      }
+    },
+    {
+      "id": "swap-ap1up-bp2down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p1-up"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-up",
+        "kid-b": "p1-down"
+      }
+    },
+    {
+      "id": "swap-ap1down-bp2up",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-down",
+        "kid-b": "p1-up"
+      }
+    },
+    {
+      "id": "swap-ap2up-bp1up",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-b",
+            "state": "p1-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p1-up",
+        "kid-b": "p2-up"
+      }
+    },
+    {
+      "id": "swap-ap2up-bp1down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-b",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p1-up",
+        "kid-b": "p2-down"
+      }
+    },
+    {
+      "id": "swap-ap2down-bp1up",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p1-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p1-down",
+        "kid-b": "p2-up"
+      }
+    },
+    {
+      "id": "swap-ap2down-bp1down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p1-down",
+        "kid-b": "p2-down"
+      }
+    },
+    {
+      "id": "swap-ap2up-bp3up",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-b",
+            "state": "p3-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p3-up",
+        "kid-b": "p2-up"
+      }
+    },
+    {
+      "id": "swap-ap2up-bp3down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-b",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p3-up",
+        "kid-b": "p2-down"
+      }
+    },
+    {
+      "id": "swap-ap2down-bp3up",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p3-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p3-down",
+        "kid-b": "p2-up"
+      }
+    },
+    {
+      "id": "swap-ap2down-bp3down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p3-down",
+        "kid-b": "p2-down"
+      }
+    },
+    {
+      "id": "swap-ap3up-bp2up",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p3-up"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-up",
+        "kid-b": "p3-up"
+      }
+    },
+    {
+      "id": "swap-ap3up-bp2down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p3-up"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-up",
+        "kid-b": "p3-down"
+      }
+    },
+    {
+      "id": "swap-ap3down-bp2up",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-down",
+        "kid-b": "p3-up"
+      }
+    },
+    {
+      "id": "swap-ap1up-cp2down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p1-up"
+          },
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-up",
+        "kid-c": "p1-down"
+      }
+    },
+    {
+      "id": "swap-ap1down-cp2down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-down",
+        "kid-c": "p1-down"
+      }
+    },
+    {
+      "id": "swap-ap2up-cp1down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p1-up",
+        "kid-c": "p2-down"
+      }
+    },
+    {
+      "id": "swap-ap2down-cp1down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p1-down",
+        "kid-c": "p2-down"
+      }
+    },
+    {
+      "id": "swap-ap2up-cp3down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p3-up",
+        "kid-c": "p2-down"
+      }
+    },
+    {
+      "id": "swap-ap2down-cp3down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p3-down",
+        "kid-c": "p2-down"
+      }
+    },
+    {
+      "id": "swap-ap3up-cp2down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p3-up"
+          },
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-up",
+        "kid-c": "p3-down"
+      }
+    },
+    {
+      "id": "swap-ap3down-cp2down",
+      "gesture": "drag",
+      "object": "kid-a",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ راه‌راه و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-a": "p2-down",
+        "kid-c": "p3-down"
+      }
+    },
+    {
+      "id": "swap-bp1up-ap2up",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p1-up"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-up",
+        "kid-a": "p1-up"
+      }
+    },
+    {
+      "id": "swap-bp1up-ap2down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p1-up"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-up",
+        "kid-a": "p1-down"
+      }
+    },
+    {
+      "id": "swap-bp1down-ap2up",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-down",
+        "kid-a": "p1-up"
+      }
+    },
+    {
+      "id": "swap-bp1down-ap2down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-down",
+        "kid-a": "p1-down"
+      }
+    },
+    {
+      "id": "swap-bp2up-ap1up",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-a",
+            "state": "p1-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p1-up",
+        "kid-a": "p2-up"
+      }
+    },
+    {
+      "id": "swap-bp2up-ap1down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-a",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p1-up",
+        "kid-a": "p2-down"
+      }
+    },
+    {
+      "id": "swap-bp2down-ap1up",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p1-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p1-down",
+        "kid-a": "p2-up"
+      }
+    },
+    {
+      "id": "swap-bp2up-ap3up",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-a",
+            "state": "p3-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p3-up",
+        "kid-a": "p2-up"
+      }
+    },
+    {
+      "id": "swap-bp2up-ap3down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-a",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p3-up",
+        "kid-a": "p2-down"
+      }
+    },
+    {
+      "id": "swap-bp2down-ap3up",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p3-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p3-down",
+        "kid-a": "p2-up"
+      }
+    },
+    {
+      "id": "swap-bp3up-ap2up",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p3-up"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-up",
+        "kid-a": "p3-up"
+      }
+    },
+    {
+      "id": "swap-bp3up-ap2down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p3-up"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-up",
+        "kid-a": "p3-down"
+      }
+    },
+    {
+      "id": "swap-bp3down-ap2up",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-down",
+        "kid-a": "p3-up"
+      }
+    },
+    {
+      "id": "swap-bp3down-ap2down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-down",
+        "kid-a": "p3-down"
+      }
+    },
+    {
+      "id": "swap-bp1up-cp2down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p1-up"
+          },
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-up",
+        "kid-c": "p1-down"
+      }
+    },
+    {
+      "id": "swap-bp1down-cp2down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-down",
+        "kid-c": "p1-down"
+      }
+    },
+    {
+      "id": "swap-bp2up-cp1down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p1-up",
+        "kid-c": "p2-down"
+      }
+    },
+    {
+      "id": "swap-bp2down-cp1down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p1-down",
+        "kid-c": "p2-down"
+      }
+    },
+    {
+      "id": "swap-bp2up-cp3down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          },
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p3-up",
+        "kid-c": "p2-down"
+      }
+    },
+    {
+      "id": "swap-bp2down-cp3down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p3-down",
+        "kid-c": "p2-down"
+      }
+    },
+    {
+      "id": "swap-bp3up-cp2down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p3-up"
+          },
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-up",
+        "kid-c": "p3-down"
+      }
+    },
+    {
+      "id": "swap-bp3down-cp2down",
+      "gesture": "drag",
+      "object": "kid-b",
+      "target": "kid-c",
+      "label": "عوض کردن جای بچهٔ خال‌خالی و بچهٔ پیراهن ساده",
+      "when": {
+        "all": [
+          {
+            "object": "kid-b",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-b": "p2-down",
+        "kid-c": "p3-down"
+      }
+    },
+    {
+      "id": "swap-cp1down-ap2up",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p2-down",
+        "kid-a": "p1-up"
+      }
+    },
+    {
+      "id": "swap-cp1down-ap2down",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p2-down",
+        "kid-a": "p1-down"
+      }
+    },
+    {
+      "id": "swap-cp2down-ap1up",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p1-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p1-down",
+        "kid-a": "p2-up"
+      }
+    },
+    {
+      "id": "swap-cp2down-ap1down",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p1-down",
+        "kid-a": "p2-down"
+      }
+    },
+    {
+      "id": "swap-cp2down-ap3up",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p3-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p3-down",
+        "kid-a": "p2-up"
+      }
+    },
+    {
+      "id": "swap-cp2down-ap3down",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p3-down",
+        "kid-a": "p2-down"
+      }
+    },
+    {
+      "id": "swap-cp3down-ap2up",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p2-down",
+        "kid-a": "p3-up"
+      }
+    },
+    {
+      "id": "swap-cp3down-ap2down",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-a",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ راه‌راه",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-a",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p2-down",
+        "kid-a": "p3-down"
+      }
+    },
+    {
+      "id": "swap-cp1down-bp2up",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p2-down",
+        "kid-b": "p1-up"
+      }
+    },
+    {
+      "id": "swap-cp1down-bp2down",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p2-down",
+        "kid-b": "p1-down"
+      }
+    },
+    {
+      "id": "swap-cp2down-bp1up",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p1-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p1-down",
+        "kid-b": "p2-up"
+      }
+    },
+    {
+      "id": "swap-cp2down-bp1down",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p1-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p1-down",
+        "kid-b": "p2-down"
+      }
+    },
+    {
+      "id": "swap-cp2down-bp3up",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p3-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p3-down",
+        "kid-b": "p2-up"
+      }
+    },
+    {
+      "id": "swap-cp2down-bp3down",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p3-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p3-down",
+        "kid-b": "p2-down"
+      }
+    },
+    {
+      "id": "swap-cp3down-bp2up",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-up"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p2-down",
+        "kid-b": "p3-up"
+      }
+    },
+    {
+      "id": "swap-cp3down-bp2down",
+      "gesture": "drag",
+      "object": "kid-c",
+      "target": "kid-b",
+      "label": "عوض کردن جای بچهٔ پیراهن ساده و بچهٔ خال‌خالی",
+      "when": {
+        "all": [
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          }
+        ]
+      },
+      "set": {
+        "kid-c": "p2-down",
+        "kid-b": "p3-down"
+      }
+    }
+  ],
+  "win": {
+    "any": [
+      {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p1-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p3-down"
+          }
+        ]
+      },
+      {
+        "all": [
+          {
+            "object": "kid-a",
+            "state": "p3-down"
+          },
+          {
+            "object": "kid-b",
+            "state": "p2-down"
+          },
+          {
+            "object": "kid-c",
+            "state": "p1-down"
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "قدِ خودشون رو مقایسه کن، نه چیزی که اضافه کردن.",
+    "اول روی آجر و کلاه بزن، بعد بچه‌ها رو از کوتاه به بلند بچین."
+  ],
+  "why": "آجر و کلاه قد رو الکی بلند نشون می‌دادن.",
+  "joke": "ناظم: دیدی؟ صف که تقلب نداره!",
+  "solution": [
+    "strip-kid-a-p2",
+    "strip-kid-b-p3",
+    "swap-cp1down-ap2down",
+    "swap-bp3down-cp2down"
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "id": "travel-roof-rack",
+  "chapter": "travel",
+  "order": 1,
+  "mechanic": "order",
+  "title": "باربند",
+  "prompt": "بارها رو بچین که چیزی له نشه.",
+  "objects": [
+    {
+      "id": "rack",
+      "layer": 0,
+      "rect": {
+        "x": 0.04,
+        "y": 0.04,
+        "w": 0.92,
+        "h": 0.58
+      },
+      "initial": "car",
+      "states": {
+        "car": {
+          "sprite": "travel-roof-rack-rack-car",
+          "label": "باربند خالی روی سقف ماشین"
+        }
+      }
+    },
+    {
+      "id": "melon",
+      "layer": 1,
+      "rect": {
+        "x": 0.02,
+        "y": 0.72,
+        "w": 0.21,
+        "h": 0.2
+      },
+      "initial": "ground",
+      "states": {
+        "ground": {
+          "sprite": "travel-roof-rack-melon-item",
+          "label": "هندوانه با برچسب «هیچی روی من نذار»، روی زمین"
+        },
+        "loaded": {
+          "sprite": "travel-roof-rack-melon-item",
+          "label": "هندوانه روی باربند",
+          "rect": {
+            "x": 0.14,
+            "y": 0.07,
+            "w": 0.5,
+            "h": 0.12
+          }
+        }
+      }
+    },
+    {
+      "id": "case",
+      "layer": 1,
+      "rect": {
+        "x": 0.27,
+        "y": 0.72,
+        "w": 0.21,
+        "h": 0.2
+      },
+      "initial": "ground",
+      "states": {
+        "ground": {
+          "sprite": "travel-roof-rack-case-item",
+          "label": "چمدان بزرگ با نشان وزن ۲۰، روی زمین"
+        },
+        "loaded": {
+          "sprite": "travel-roof-rack-case-item",
+          "label": "چمدان روی باربند",
+          "rect": {
+            "x": 0.14,
+            "y": 0.46,
+            "w": 0.5,
+            "h": 0.12
+          }
+        }
+      }
+    },
+    {
+      "id": "blanket",
+      "layer": 1,
+      "rect": {
+        "x": 0.52,
+        "y": 0.72,
+        "w": 0.21,
+        "h": 0.2
+      },
+      "initial": "ground",
+      "states": {
+        "ground": {
+          "sprite": "travel-roof-rack-blanket-item",
+          "label": "بقچهٔ پتو با نشان وزن ۴، روی زمین"
+        },
+        "loaded": {
+          "sprite": "travel-roof-rack-blanket-item",
+          "label": "بقچهٔ پتو روی باربند",
+          "rect": {
+            "x": 0.14,
+            "y": 0.2,
+            "w": 0.5,
+            "h": 0.12
+          }
+        }
+      }
+    },
+    {
+      "id": "icebox",
+      "layer": 1,
+      "rect": {
+        "x": 0.77,
+        "y": 0.72,
+        "w": 0.21,
+        "h": 0.2
+      },
+      "initial": "ground",
+      "states": {
+        "ground": {
+          "sprite": "travel-roof-rack-icebox-item",
+          "label": "یخدان با نشان وزن ۱۲، روی زمین"
+        },
+        "loaded": {
+          "sprite": "travel-roof-rack-icebox-item",
+          "label": "یخدان روی باربند",
+          "rect": {
+            "x": 0.14,
+            "y": 0.33,
+            "w": 0.5,
+            "h": 0.12
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "load-melon",
+      "gesture": "drag",
+      "object": "melon",
+      "target": "rack",
+      "label": "گذاشتن هندوانه روی باربند",
+      "when": {
+        "all": [
+          {
+            "object": "melon",
+            "state": "ground"
+          },
+          {
+            "object": "blanket",
+            "state": "loaded"
+          }
+        ]
+      },
+      "set": {
+        "melon": "loaded"
+      }
+    },
+    {
+      "id": "early-melon",
+      "gesture": "drag",
+      "object": "melon",
+      "target": "rack",
+      "label": "گذاشتن هندوانه روی باربند",
+      "when": {
+        "all": [
+          {
+            "object": "melon",
+            "state": "ground"
+          },
+          {
+            "not": {
+              "object": "blanket",
+              "state": "loaded"
+            }
+          }
+        ]
+      },
+      "feedback": "هندوانه: اول سنگین‌تر از من رو بذار، وگرنه زیرش له می‌شم!"
+    },
+    {
+      "id": "poke-melon",
+      "gesture": "tap",
+      "object": "melon",
+      "label": "زدن روی هندوانه",
+      "when": {
+        "object": "melon",
+        "state": "ground"
+      },
+      "feedback": "هندوانه: من رو هم با خودتون ببرین!"
+    },
+    {
+      "id": "load-case",
+      "gesture": "drag",
+      "object": "case",
+      "target": "rack",
+      "label": "گذاشتن چمدان روی باربند",
+      "when": {
+        "object": "case",
+        "state": "ground"
+      },
+      "set": {
+        "case": "loaded"
+      }
+    },
+    {
+      "id": "poke-case",
+      "gesture": "tap",
+      "object": "case",
+      "label": "زدن روی چمدان",
+      "when": {
+        "object": "case",
+        "state": "ground"
+      },
+      "feedback": "چمدان: من رو هم با خودتون ببرین!"
+    },
+    {
+      "id": "load-blanket",
+      "gesture": "drag",
+      "object": "blanket",
+      "target": "rack",
+      "label": "گذاشتن بقچهٔ پتو روی باربند",
+      "when": {
+        "all": [
+          {
+            "object": "blanket",
+            "state": "ground"
+          },
+          {
+            "object": "icebox",
+            "state": "loaded"
+          }
+        ]
+      },
+      "set": {
+        "blanket": "loaded"
+      }
+    },
+    {
+      "id": "early-blanket",
+      "gesture": "drag",
+      "object": "blanket",
+      "target": "rack",
+      "label": "گذاشتن بقچهٔ پتو روی باربند",
+      "when": {
+        "all": [
+          {
+            "object": "blanket",
+            "state": "ground"
+          },
+          {
+            "not": {
+              "object": "icebox",
+              "state": "loaded"
+            }
+          }
+        ]
+      },
+      "feedback": "بقچهٔ پتو: اول سنگین‌تر از من رو بذار، وگرنه زیرش له می‌شم!"
+    },
+    {
+      "id": "poke-blanket",
+      "gesture": "tap",
+      "object": "blanket",
+      "label": "زدن روی بقچهٔ پتو",
+      "when": {
+        "object": "blanket",
+        "state": "ground"
+      },
+      "feedback": "بقچهٔ پتو: من رو هم با خودتون ببرین!"
+    },
+    {
+      "id": "load-icebox",
+      "gesture": "drag",
+      "object": "icebox",
+      "target": "rack",
+      "label": "گذاشتن یخدان روی باربند",
+      "when": {
+        "all": [
+          {
+            "object": "icebox",
+            "state": "ground"
+          },
+          {
+            "object": "case",
+            "state": "loaded"
+          }
+        ]
+      },
+      "set": {
+        "icebox": "loaded"
+      }
+    },
+    {
+      "id": "early-icebox",
+      "gesture": "drag",
+      "object": "icebox",
+      "target": "rack",
+      "label": "گذاشتن یخدان روی باربند",
+      "when": {
+        "all": [
+          {
+            "object": "icebox",
+            "state": "ground"
+          },
+          {
+            "not": {
+              "object": "case",
+              "state": "loaded"
+            }
+          }
+        ]
+      },
+      "feedback": "یخدان: اول سنگین‌تر از من رو بذار، وگرنه زیرش له می‌شم!"
+    },
+    {
+      "id": "poke-icebox",
+      "gesture": "tap",
+      "object": "icebox",
+      "label": "زدن روی یخدان",
+      "when": {
+        "object": "icebox",
+        "state": "ground"
+      },
+      "feedback": "یخدان: من رو هم با خودتون ببرین!"
+    }
+  ],
+  "win": {
+    "all": [
+      {
+        "object": "case",
+        "state": "loaded"
+      },
+      {
+        "object": "icebox",
+        "state": "loaded"
+      },
+      {
+        "object": "blanket",
+        "state": "loaded"
+      },
+      {
+        "object": "melon",
+        "state": "loaded"
+      }
+    ]
+  },
+  "hints": [
+    "سنگین‌ترین کدومه؟ کدوم نباید زیر بار بره؟",
+    "به ترتیب بذار: چمدان، یخدان، بقچهٔ پتو و آخر هندوانه."
+  ],
+  "why": "بارِ سنگین زیر، سبک‌تر بالا؛ هندوانه هم که نباید چیزی روش باشه.",
+  "joke": "هندوانه بالای همه نشست و کمربند بست!",
+  "solution": [
+    "load-case",
+    "load-icebox",
+    "load-blanket",
+    "load-melon"
+  ]
+}

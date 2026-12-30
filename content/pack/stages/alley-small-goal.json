@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-small-goal",
+  "chapter": "alley",
+  "order": 2,
+  "mechanic": "spatial",
+  "title": "گل کوچیک",
+  "prompt": "دو تا دروازه رو هم‌اندازه کن.",
+  "objects": [
+    {
+      "id": "steps",
+      "layer": 0,
+      "rect": {
+        "x": 0.02,
+        "y": 0.84,
+        "w": 0.96,
+        "h": 0.12
+      },
+      "initial": "prints",
+      "states": {
+        "prints": {
+          "sprite": "alley-small-goal-steps-prints",
+          "label": "رد کفش روی زمین: بین آجرهای دروازهٔ چپ چهار قدم و دروازهٔ راست سه قدم"
+        }
+      }
+    },
+    {
+      "id": "keeper",
+      "layer": 1,
+      "rect": {
+        "x": 0.38,
+        "y": 0.1,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "initial": "waiting",
+      "states": {
+        "waiting": {
+          "sprite": "alley-small-goal-keeper-waiting",
+          "label": "دروازه‌بان منتظر است"
+        }
+      }
+    },
+    {
+      "id": "mark-left-outer",
+      "layer": 0,
+      "rect": {
+        "x": 0.02,
+        "y": 0.55,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "chalk",
+      "states": {
+        "chalk": {
+          "sprite": "alley-small-goal-mark-left-outer-chalk",
+          "label": "جای پای گچی بیرونی دروازهٔ چپ"
+        }
+      }
+    },
+    {
+      "id": "mark-left-inner",
+      "layer": 0,
+      "rect": {
+        "x": 0.18,
+        "y": 0.55,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "chalk",
+      "states": {
+        "chalk": {
+          "sprite": "alley-small-goal-mark-left-inner-chalk",
+          "label": "جای پای گچی داخلی دروازهٔ چپ"
+        }
+      }
+    },
+    {
+      "id": "brick-left",
+      "layer": 1,
+      "rect": {
+        "x": 0.02,
+        "y": 0.55,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "outer",
+      "states": {
+        "outer": {
+          "sprite": "alley-small-goal-brick-left-brick",
+          "label": "آجر دروازهٔ چپ؛ دهانه چهار قدم"
+        },
+        "inner": {
+          "sprite": "alley-small-goal-brick-left-brick",
+          "label": "آجر دروازهٔ چپ؛ دهانه سه قدم",
+          "rect": {
+            "x": 0.18,
+            "y": 0.55,
+            "w": 0.16,
+            "h": 0.14
+          }
+        }
+      }
+    },
+    {
+      "id": "mark-right-outer",
+      "layer": 0,
+      "rect": {
+        "x": 0.82,
+        "y": 0.55,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "chalk",
+      "states": {
+        "chalk": {
+          "sprite": "alley-small-goal-mark-right-outer-chalk",
+          "label": "جای پای گچی بیرونی دروازهٔ راست"
+        }
+      }
+    },
+    {
+      "id": "mark-right-inner",
+      "layer": 0,
+      "rect": {
+        "x": 0.66,
+        "y": 0.55,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "chalk",
+      "states": {
+        "chalk": {
+          "sprite": "alley-small-goal-mark-right-inner-chalk",
+          "label": "جای پای گچی داخلی دروازهٔ راست"
+        }
+      }
+    },
+    {
+      "id": "brick-right",
+      "layer": 1,
+      "rect": {
+        "x": 0.82,
+        "y": 0.55,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "inner",
+      "states": {
+        "outer": {
+          "sprite": "alley-small-goal-brick-right-brick",
+          "label": "آجر دروازهٔ راست؛ دهانه چهار قدم"
+        },
+        "inner": {
+          "sprite": "alley-small-goal-brick-right-brick",
+          "label": "آجر دروازهٔ راست؛ دهانه سه قدم",
+          "rect": {
+            "x": 0.66,
+            "y": 0.55,
+            "w": 0.16,
+            "h": 0.14
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "left-inner",
+      "gesture": "drag",
+      "object": "brick-left",
+      "target": "mark-left-inner",
+      "label": "یک قدم تنگ‌تر کردن دروازهٔ چپ",
+      "when": {
+        "object": "brick-left",
+        "state": "outer"
+      },
+      "set": {
+        "brick-left": "inner"
+      }
+    },
+    {
+      "id": "brick-left-keeper",
+      "gesture": "drag",
+      "object": "brick-left",
+      "target": "keeper",
+      "label": "دادن آجر دروازهٔ چپ به دروازه‌بان",
+      "feedback": "دروازه‌بان: من آجر نمی‌گیرم، توپ می‌گیرم!"
+    },
+    {
+      "id": "right-outer",
+      "gesture": "drag",
+      "object": "brick-right",
+      "target": "mark-right-outer",
+      "label": "یک قدم بازتر کردن دروازهٔ راست",
+      "when": {
+        "object": "brick-right",
+        "state": "inner"
+      },
+      "set": {
+        "brick-right": "outer"
+      }
+    },
+    {
+      "id": "brick-right-keeper",
+      "gesture": "drag",
+      "object": "brick-right",
+      "target": "keeper",
+      "label": "دادن آجر دروازهٔ راست به دروازه‌بان",
+      "feedback": "دروازه‌بان: من آجر نمی‌گیرم، توپ می‌گیرم!"
+    },
+    {
+      "id": "tap-keeper",
+      "gesture": "tap",
+      "object": "keeper",
+      "label": "زدن روی دروازه‌بان",
+      "feedback": "دروازه‌بان: خودش تنگ شده بود، به من چه!"
+    }
+  ],
+  "win": {
+    "any": [
+      {
+        "all": [
+          {
+            "object": "brick-left",
+            "state": "outer"
+          },
+          {
+            "object": "brick-right",
+            "state": "outer"
+          }
+        ]
+      },
+      {
+        "all": [
+          {
+            "object": "brick-left",
+            "state": "inner"
+          },
+          {
+            "object": "brick-right",
+            "state": "inner"
+          }
+        ]
+      }
+    ]
+  },
+  "hints": [
+    "دروازه‌ها رو با چی اندازه گرفتن؟ رد کفش‌ها رو بشمر.",
+    "یکی از آجرها رو یه قدم جابه‌جا کن تا هر دو دهانه هم‌قدم بشن."
+  ],
+  "why": "یک دروازه چهار قدم بود و دیگری سه قدم؛ با یک قدم برابر شدن.",
+  "joke": "دروازه‌بانِ دروازهٔ تنگ‌تر: من همینو می‌خوام!",
+  "solution": [
+    "right-outer"
+  ]
+}

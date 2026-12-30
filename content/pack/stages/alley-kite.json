@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-kite",
+  "chapter": "alley",
+  "order": 4,
+  "mechanic": "order",
+  "title": "بادبادک",
+  "prompt": "نخ بادبادک رو آزاد کن.",
+  "objects": [
+    {
+      "id": "kite",
+      "layer": 1,
+      "rect": {
+        "x": 0.62,
+        "y": 0.02,
+        "w": 0.3,
+        "h": 0.16
+      },
+      "initial": "stuck",
+      "states": {
+        "stuck": {
+          "sprite": "alley-kite-kite-stuck",
+          "label": "بادبادک، نخش به چهار حلقهٔ درهم گیر کرده"
+        },
+        "flying": {
+          "sprite": "alley-kite-kite-flying",
+          "label": "بادبادک در آسمان"
+        }
+      }
+    },
+    {
+      "id": "loop-tr",
+      "layer": 5,
+      "rect": {
+        "x": 0.42,
+        "y": 0.22,
+        "w": 0.46,
+        "h": 0.36
+      },
+      "initial": "tied",
+      "states": {
+        "tied": {
+          "sprite": "alley-kite-loop-tr-tied",
+          "label": "حلقهٔ بالا راست، از روی همهٔ نخ‌ها رد شده"
+        },
+        "free": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "loop-bl",
+      "layer": 4,
+      "rect": {
+        "x": 0.12,
+        "y": 0.46,
+        "w": 0.46,
+        "h": 0.36
+      },
+      "initial": "tied",
+      "states": {
+        "tied": {
+          "sprite": "alley-kite-loop-bl-tied",
+          "label": "حلقهٔ پایین چپ، فقط زیر حلقهٔ بالا راست رفته"
+        },
+        "free": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "loop-tl",
+      "layer": 3,
+      "rect": {
+        "x": 0.12,
+        "y": 0.22,
+        "w": 0.46,
+        "h": 0.36
+      },
+      "initial": "tied",
+      "states": {
+        "tied": {
+          "sprite": "alley-kite-loop-tl-tied",
+          "label": "حلقهٔ بالا چپ، زیر دو حلقه رفته"
+        },
+        "free": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "loop-br",
+      "layer": 2,
+      "rect": {
+        "x": 0.42,
+        "y": 0.46,
+        "w": 0.46,
+        "h": 0.36
+      },
+      "initial": "tied",
+      "states": {
+        "tied": {
+          "sprite": "alley-kite-loop-br-tied",
+          "label": "حلقهٔ پایین راست، زیر همهٔ حلقه‌ها رفته"
+        },
+        "free": {
+          "hidden": true
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "pull-loop-tr",
+      "gesture": "tap",
+      "object": "loop-tr",
+      "label": "باز کردن حلقهٔ بالا راست",
+      "set": {
+        "loop-tr": "free"
+      }
+    },
+    {
+      "id": "pull-loop-bl",
+      "gesture": "tap",
+      "object": "loop-bl",
+      "label": "باز کردن حلقهٔ پایین چپ",
+      "when": {
+        "object": "loop-tr",
+        "state": "free"
+      },
+      "set": {
+        "loop-bl": "free"
+      }
+    },
+    {
+      "id": "early-loop-bl",
+      "gesture": "tap",
+      "object": "loop-bl",
+      "label": "باز کردن حلقهٔ پایین چپ",
+      "when": {
+        "not": {
+          "object": "loop-tr",
+          "state": "free"
+        }
+      },
+      "feedback": "حلقه: نوبت من نیست! یکی روی من افتاده."
+    },
+    {
+      "id": "pull-loop-tl",
+      "gesture": "tap",
+      "object": "loop-tl",
+      "label": "باز کردن حلقهٔ بالا چپ",
+      "when": {
+        "object": "loop-bl",
+        "state": "free"
+      },
+      "set": {
+        "loop-tl": "free"
+      }
+    },
+    {
+      "id": "early-loop-tl",
+      "gesture": "tap",
+      "object": "loop-tl",
+      "label": "باز کردن حلقهٔ بالا چپ",
+      "when": {
+        "not": {
+          "object": "loop-bl",
+          "state": "free"
+        }
+      },
+      "feedback": "حلقه: نوبت من نیست! یکی روی من افتاده."
+    },
+    {
+      "id": "pull-loop-br",
+      "gesture": "tap",
+      "object": "loop-br",
+      "label": "باز کردن حلقهٔ پایین راست",
+      "when": {
+        "object": "loop-tl",
+        "state": "free"
+      },
+      "set": {
+        "loop-br": "free",
+        "kite": "flying"
+      }
+    },
+    {
+      "id": "early-loop-br",
+      "gesture": "tap",
+      "object": "loop-br",
+      "label": "باز کردن حلقهٔ پایین راست",
+      "when": {
+        "not": {
+          "object": "loop-tl",
+          "state": "free"
+        }
+      },
+      "feedback": "حلقه: نوبت من نیست! یکی روی من افتاده."
+    },
+    {
+      "id": "pull-kite",
+      "gesture": "tap",
+      "object": "kite",
+      "label": "کشیدن بادبادک",
+      "when": {
+        "object": "kite",
+        "state": "stuck"
+      },
+      "feedback": "بادبادک: نکش، نخم پاره می‌شه!"
+    }
+  ],
+  "win": {
+    "object": "kite",
+    "state": "flying"
+  },
+  "hints": [
+    "به محل رد شدن نخ‌ها نگاه کن: کدوم خط سالمه و کدوم بریده؟",
+    "همیشه حلقه‌ای رو باز کن که هیچ نخی روش نیست؛ از بالا راست شروع کن."
+  ],
+  "why": "حلقهٔ زیری تا وقتی نخ دیگه‌ای روشه باز نمی‌شه؛ باید از رویی‌ترین شروع کرد.",
+  "joke": "بادبادک پرید، با زیرپیراهنیِ روی بند!",
+  "solution": [
+    "pull-loop-tr",
+    "pull-loop-bl",
+    "pull-loop-tl",
+    "pull-loop-br"
+  ]
+}

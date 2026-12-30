@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "travel-picnic",
+  "chapter": "travel",
+  "order": 2,
+  "mechanic": "spatial",
+  "title": "پیک‌نیک",
+  "prompt": "توپ رو از جوی رد کن.",
+  "objects": [
+    {
+      "id": "stream",
+      "layer": 0,
+      "rect": {
+        "x": 0.36,
+        "y": 0.0,
+        "w": 0.28,
+        "h": 0.72
+      },
+      "initial": "water",
+      "states": {
+        "water": {
+          "sprite": "travel-picnic-stream-water",
+          "label": "جوی آب با دو سنگ پهن در کناره‌ها"
+        }
+      }
+    },
+    {
+      "id": "gap",
+      "layer": 1,
+      "rect": {
+        "x": 0.34,
+        "y": 0.36,
+        "w": 0.32,
+        "h": 0.14
+      },
+      "initial": "open",
+      "states": {
+        "open": {
+          "sprite": "travel-picnic-gap-open",
+          "label": "فاصلهٔ دو سنگ دو طرف جوی"
+        },
+        "bridged": {
+          "sprite": "travel-picnic-gap-bridged",
+          "label": "مقوای بلند مثل پل روی جوی است"
+        }
+      }
+    },
+    {
+      "id": "far",
+      "layer": 0,
+      "rect": {
+        "x": 0.7,
+        "y": 0.24,
+        "w": 0.28,
+        "h": 0.4
+      },
+      "initial": "grass",
+      "states": {
+        "grass": {
+          "sprite": "travel-picnic-far-grass",
+          "label": "چمن آن طرف جوی"
+        }
+      }
+    },
+    {
+      "id": "ball",
+      "layer": 2,
+      "rect": {
+        "x": 0.06,
+        "y": 0.34,
+        "w": 0.2,
+        "h": 0.16
+      },
+      "initial": "here",
+      "states": {
+        "here": {
+          "sprite": "travel-picnic-ball-here",
+          "label": "توپ این طرف جوی"
+        },
+        "there": {
+          "sprite": "travel-picnic-ball-there",
+          "label": "توپ آن طرف جوی",
+          "rect": {
+            "x": 0.74,
+            "y": 0.36,
+            "w": 0.2,
+            "h": 0.16
+          }
+        }
+      }
+    },
+    {
+      "id": "long",
+      "layer": 2,
+      "rect": {
+        "x": 0.04,
+        "y": 0.78,
+        "w": 0.44,
+        "h": 0.14
+      },
+      "initial": "flat",
+      "states": {
+        "flat": {
+          "sprite": "travel-picnic-long-flat",
+          "label": "مقوای بلند، درازتر از فاصلهٔ دو سنگ"
+        },
+        "used": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "short",
+      "layer": 2,
+      "rect": {
+        "x": 0.62,
+        "y": 0.8,
+        "w": 0.22,
+        "h": 0.14
+      },
+      "initial": "flat",
+      "states": {
+        "flat": {
+          "sprite": "travel-picnic-short-flat",
+          "label": "مقوای کوتاه، کوتاه‌تر از فاصلهٔ دو سنگ"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "bridge",
+      "gesture": "drag",
+      "object": "long",
+      "target": "gap",
+      "label": "گذاشتن مقوای بلند روی جوی",
+      "set": {
+        "long": "used",
+        "gap": "bridged"
+      }
+    },
+    {
+      "id": "short-gap",
+      "gesture": "drag",
+      "object": "short",
+      "target": "gap",
+      "label": "گذاشتن مقوای کوتاه روی جوی",
+      "when": {
+        "object": "gap",
+        "state": "open"
+      },
+      "feedback": "مقوای کوتاه: من دفتر نقاشی بودم، پل نبودم! (شلپ)"
+    },
+    {
+      "id": "splash",
+      "gesture": "drag",
+      "object": "ball",
+      "target": "far",
+      "label": "بردن توپ آن طرف جوی",
+      "when": {
+        "object": "gap",
+        "state": "open"
+      },
+      "feedback": "توپ: قل خوردم توی جوی! ...یکی درم آورد."
+    },
+    {
+      "id": "cross",
+      "gesture": "drag",
+      "object": "ball",
+      "target": "far",
+      "label": "بردن توپ آن طرف جوی",
+      "when": {
+        "object": "gap",
+        "state": "bridged"
+      },
+      "set": {
+        "ball": "there"
+      }
+    },
+    {
+      "id": "kick",
+      "gesture": "tap",
+      "object": "ball",
+      "label": "شوت کردن توپ",
+      "when": {
+        "object": "ball",
+        "state": "here"
+      },
+      "feedback": "بابا: شوت نکن، می‌خوره توی آش!"
+    }
+  ],
+  "win": {
+    "object": "ball",
+    "state": "there"
+  },
+  "hints": [
+    "اندازهٔ مقواها رو با پهنای جوی مقایسه کن.",
+    "مقوای بلند رو روی جوی پل کن، بعد توپ رو ببر اون طرف."
+  ],
+  "why": "فقط مقوای بلند به هر دو سنگ می‌رسید.",
+  "joke": "مقوا: از امروز به من بگید پل!",
+  "solution": [
+    "bridge",
+    "cross"
+  ]
+}

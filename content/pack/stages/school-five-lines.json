@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "id": "school-five-lines",
+  "chapter": "school",
+  "order": 2,
+  "mechanic": "combine",
+  "title": "پنج خط مشق",
+  "prompt": "پنج خط بنویس. وقتِ یه خط نوشتن داری!",
+  "objects": [
+    {
+      "id": "book",
+      "layer": 1,
+      "rect": {
+        "x": 0.18,
+        "y": 0.12,
+        "w": 0.64,
+        "h": 0.42
+      },
+      "initial": "empty",
+      "states": {
+        "empty": {
+          "sprite": "school-five-lines-book-empty",
+          "label": "دفتر مشق با پنج خط خالی"
+        },
+        "one": {
+          "sprite": "school-five-lines-book-one",
+          "label": "دفتر مشق، فقط یک خط نوشته شده"
+        },
+        "five": {
+          "sprite": "school-five-lines-book-five",
+          "label": "دفتر مشق، هر پنج خط نوشته شده"
+        }
+      }
+    },
+    {
+      "id": "pens",
+      "layer": 1,
+      "rect": {
+        "x": 0.12,
+        "y": 0.64,
+        "w": 0.48,
+        "h": 0.18
+      },
+      "initial": "loose",
+      "states": {
+        "loose": {
+          "sprite": "school-five-lines-pens-loose",
+          "label": "پنج خودکار، کنار هم و جدا از هم"
+        },
+        "tied": {
+          "sprite": "school-five-lines-pens-tied",
+          "label": "پنج خودکار با کش به هم بسته شده‌اند"
+        }
+      }
+    },
+    {
+      "id": "band",
+      "layer": 2,
+      "rect": {
+        "x": 0.68,
+        "y": 0.66,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "free",
+      "states": {
+        "free": {
+          "sprite": "school-five-lines-band-free",
+          "label": "یک کش حلقه‌ای"
+        },
+        "used": {
+          "hidden": true
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "tie",
+      "gesture": "drag",
+      "object": "band",
+      "target": "pens",
+      "label": "انداختن کش دور خودکارها",
+      "set": {
+        "band": "used",
+        "pens": "tied"
+      }
+    },
+    {
+      "id": "band-book",
+      "gesture": "drag",
+      "object": "band",
+      "target": "book",
+      "label": "گذاشتن کش روی دفتر",
+      "feedback": "دفتر: من که کش‌لقمه نیستم!"
+    },
+    {
+      "id": "five-from-empty",
+      "gesture": "drag",
+      "object": "pens",
+      "target": "book",
+      "label": "نوشتن با خودکارها در دفتر",
+      "when": {
+        "all": [
+          {
+            "object": "pens",
+            "state": "tied"
+          },
+          {
+            "object": "book",
+            "state": "empty"
+          }
+        ]
+      },
+      "set": {
+        "book": "five"
+      }
+    },
+    {
+      "id": "five-from-one",
+      "gesture": "drag",
+      "object": "pens",
+      "target": "book",
+      "label": "نوشتن با خودکارها در دفتر",
+      "when": {
+        "all": [
+          {
+            "object": "pens",
+            "state": "tied"
+          },
+          {
+            "object": "book",
+            "state": "one"
+          }
+        ]
+      },
+      "set": {
+        "book": "five"
+      }
+    },
+    {
+      "id": "one-line",
+      "gesture": "drag",
+      "object": "pens",
+      "target": "book",
+      "label": "نوشتن با خودکارها در دفتر",
+      "when": {
+        "all": [
+          {
+            "object": "pens",
+            "state": "loose"
+          },
+          {
+            "object": "book",
+            "state": "empty"
+          }
+        ]
+      },
+      "set": {
+        "book": "one"
+      },
+      "feedback": "معلم: یه خط شد. وقت هم تموم شد!"
+    },
+    {
+      "id": "no-time",
+      "gesture": "drag",
+      "object": "pens",
+      "target": "book",
+      "label": "نوشتن با خودکارها در دفتر",
+      "when": {
+        "all": [
+          {
+            "object": "pens",
+            "state": "loose"
+          },
+          {
+            "object": "book",
+            "state": "one"
+          }
+        ]
+      },
+      "feedback": "دست: من فقط یکی رو می‌تونم بگیرم... مگر اینکه با هم باشن."
+    },
+    {
+      "id": "erase",
+      "gesture": "tap",
+      "object": "book",
+      "label": "پاک کردن نوشتهٔ دفتر",
+      "when": {
+        "object": "book",
+        "state": "one"
+      },
+      "set": {
+        "book": "empty"
+      },
+      "feedback": "پاک‌کن: از اول."
+    },
+    {
+      "id": "open-book",
+      "gesture": "tap",
+      "object": "book",
+      "label": "ورق زدن دفتر",
+      "when": {
+        "object": "book",
+        "state": "empty"
+      },
+      "feedback": "دفتر: ورق بزنی هم خالیه."
+    }
+  ],
+  "win": {
+    "object": "book",
+    "state": "five"
+  },
+  "hints": [
+    "وقت یه بار نوشتنه. چی کار کنی که یه بار، پنج تا بشه؟",
+    "کش رو دور خودکارها بنداز، بعد همه رو با هم روی دفتر بکش."
+  ],
+  "why": "پنج خودکارِ بسته‌شده با یک حرکت، پنج خط کشیدن.",
+  "joke": "معلم: چه خطِ هماهنگی!",
+  "solution": [
+    "tie",
+    "five-from-empty"
+  ]
+}

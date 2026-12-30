@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "travel-sun-in-eyes",
+  "chapter": "travel",
+  "order": 3,
+  "mechanic": "frame",
+  "title": "آفتاب تو چشم",
+  "prompt": "آفتاب چشم راننده رو می‌زنه. کمکش کن.",
+  "objects": [
+    {
+      "id": "sun",
+      "layer": 1,
+      "rect": {
+        "x": 0.66,
+        "y": 0.06,
+        "w": 0.24,
+        "h": 0.2
+      },
+      "initial": "glaring",
+      "states": {
+        "glaring": {
+          "sprite": "travel-sun-in-eyes-sun-glaring",
+          "label": "خورشید تند در آسمان"
+        },
+        "covered": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "card",
+      "layer": 3,
+      "rect": {
+        "x": 0.12,
+        "y": 0.03,
+        "w": 0.46,
+        "h": 0.14
+      },
+      "initial": "hanging",
+      "states": {
+        "hanging": {
+          "sprite": "travel-sun-in-eyes-card-card",
+          "label": "کارت سؤال با دو بند آویزان است و سایه‌اش روی جاده افتاده"
+        },
+        "on-sun": {
+          "sprite": "travel-sun-in-eyes-card-card",
+          "label": "کارت سؤال جلوی خورشید را گرفته",
+          "rect": {
+            "x": 0.54,
+            "y": 0.07,
+            "w": 0.46,
+            "h": 0.18
+          }
+        }
+      },
+      "role": "prompt"
+    },
+    {
+      "id": "driver",
+      "layer": 1,
+      "rect": {
+        "x": 0.3,
+        "y": 0.42,
+        "w": 0.34,
+        "h": 0.3
+      },
+      "initial": "squint",
+      "states": {
+        "squint": {
+          "sprite": "travel-sun-in-eyes-driver-squint",
+          "label": "راننده چشم‌هایش را تنگ کرده"
+        },
+        "happy": {
+          "sprite": "travel-sun-in-eyes-driver-happy",
+          "label": "راننده با لبخند رانندگی می‌کند"
+        }
+      }
+    },
+    {
+      "id": "visor",
+      "layer": 2,
+      "rect": {
+        "x": 0.66,
+        "y": 0.42,
+        "w": 0.28,
+        "h": 0.13
+      },
+      "initial": "broken",
+      "states": {
+        "broken": {
+          "sprite": "travel-sun-in-eyes-visor-broken",
+          "label": "آفتابگیر ماشین، کنده و آویزان"
+        }
+      }
+    },
+    {
+      "id": "glasses",
+      "layer": 2,
+      "rect": {
+        "x": 0.66,
+        "y": 0.62,
+        "w": 0.26,
+        "h": 0.13
+      },
+      "initial": "broken",
+      "states": {
+        "broken": {
+          "sprite": "travel-sun-in-eyes-glasses-broken",
+          "label": "عینک آفتابی با یک شیشهٔ افتاده"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "card-sun",
+      "gesture": "drag",
+      "object": "card",
+      "target": "sun",
+      "label": "بردن کارت سؤال جلوی خورشید",
+      "set": {
+        "card": "on-sun",
+        "sun": "covered",
+        "driver": "happy"
+      }
+    },
+    {
+      "id": "card-driver",
+      "gesture": "drag",
+      "object": "card",
+      "target": "driver",
+      "label": "بردن کارت سؤال جلوی راننده",
+      "feedback": "راننده: من باید جاده رو ببینم!"
+    },
+    {
+      "id": "visor-sun",
+      "gesture": "drag",
+      "object": "visor",
+      "target": "sun",
+      "label": "بردن آفتابگیر جلوی خورشید",
+      "feedback": "آفتابگیر: من از جام کنده بشم، دیگه برنمی‌گردم!"
+    },
+    {
+      "id": "visor-driver",
+      "gesture": "drag",
+      "object": "visor",
+      "target": "driver",
+      "label": "بردن آفتابگیر جلوی راننده",
+      "feedback": "آفتابگیر: تق! باز افتادم."
+    },
+    {
+      "id": "glasses-driver",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "driver",
+      "label": "دادن عینک به راننده",
+      "feedback": "راننده: یه چشمم خنک شد، اون یکی سوخت!"
+    },
+    {
+      "id": "tap-sun",
+      "gesture": "tap",
+      "object": "sun",
+      "label": "زدن روی خورشید",
+      "feedback": "خورشید: من سر کارم، مزاحم نشو."
+    }
+  ],
+  "win": {
+    "object": "sun",
+    "state": "covered"
+  },
+  "hints": [
+    "چیزهای توی ماشین خرابن. توی صحنه دیگه چی آویزونه و سایه داره؟",
+    "خود کارت سؤال رو بکش جلوی خورشید."
+  ],
+  "why": "کارت سؤال هم با بند آویزون بود و سایه داشت؛ پس می‌شد باهاش سایه ساخت.",
+  "joke": "خورشید: این که مالِ بازی بود!",
+  "solution": [
+    "card-sun"
+  ]
+}

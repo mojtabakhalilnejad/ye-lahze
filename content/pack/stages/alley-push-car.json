@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-push-car",
+  "chapter": "alley",
+  "order": 6,
+  "mechanic": "spatial",
+  "title": "هُل بده",
+  "prompt": "ماشین تکون نمی‌خوره!",
+  "objects": [
+    {
+      "id": "front-zone",
+      "layer": 0,
+      "rect": {
+        "x": 0.0,
+        "y": 0.3,
+        "w": 0.4,
+        "h": 0.68
+      },
+      "initial": "road",
+      "states": {
+        "road": {
+          "sprite": "alley-push-car-front-zone-road",
+          "label": "جلوی ماشین"
+        }
+      }
+    },
+    {
+      "id": "rear-zone",
+      "layer": 0,
+      "rect": {
+        "x": 0.6,
+        "y": 0.3,
+        "w": 0.4,
+        "h": 0.68
+      },
+      "initial": "road",
+      "states": {
+        "road": {
+          "sprite": "alley-push-car-rear-zone-road",
+          "label": "پشت ماشین"
+        }
+      }
+    },
+    {
+      "id": "car",
+      "layer": 1,
+      "rect": {
+        "x": 0.3,
+        "y": 0.02,
+        "w": 0.4,
+        "h": 0.24
+      },
+      "initial": "stuck",
+      "states": {
+        "stuck": {
+          "sprite": "alley-push-car-car-stuck",
+          "label": "ماشین وسط کوچه مانده"
+        },
+        "going": {
+          "sprite": "alley-push-car-car-going",
+          "label": "ماشین راه افتاده"
+        }
+      }
+    },
+    {
+      "id": "driver",
+      "layer": 2,
+      "rect": {
+        "x": 0.31,
+        "y": 0.08,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "asleep",
+      "states": {
+        "asleep": {
+          "sprite": "alley-push-car-driver-asleep",
+          "label": "راننده پشت فرمان خوابیده"
+        }
+      }
+    },
+    {
+      "id": "front-one",
+      "layer": 1,
+      "rect": {
+        "x": 0.02,
+        "y": 0.54,
+        "w": 0.18,
+        "h": 0.2
+      },
+      "initial": "front",
+      "states": {
+        "front": {
+          "sprite": "alley-push-car-front-one-front",
+          "label": "مرد سبیلو، جلوی ماشین، رو به ماشین هل می‌دهد",
+          "rect": {
+            "x": 0.02,
+            "y": 0.54,
+            "w": 0.18,
+            "h": 0.2
+          }
+        },
+        "rear": {
+          "sprite": "alley-push-car-front-one-rear",
+          "label": "مرد سبیلو، پشت ماشین، رو به ماشین هل می‌دهد",
+          "rect": {
+            "x": 0.62,
+            "y": 0.54,
+            "w": 0.18,
+            "h": 0.2
+          }
+        }
+      }
+    },
+    {
+      "id": "front-two",
+      "layer": 1,
+      "rect": {
+        "x": 0.02,
+        "y": 0.76,
+        "w": 0.18,
+        "h": 0.2
+      },
+      "initial": "front",
+      "states": {
+        "front": {
+          "sprite": "alley-push-car-front-two-front",
+          "label": "مرد کلاه‌دار، جلوی ماشین، رو به ماشین هل می‌دهد",
+          "rect": {
+            "x": 0.02,
+            "y": 0.76,
+            "w": 0.18,
+            "h": 0.2
+          }
+        },
+        "rear": {
+          "sprite": "alley-push-car-front-two-rear",
+          "label": "مرد کلاه‌دار، پشت ماشین، رو به ماشین هل می‌دهد",
+          "rect": {
+            "x": 0.62,
+            "y": 0.76,
+            "w": 0.18,
+            "h": 0.2
+          }
+        }
+      }
+    },
+    {
+      "id": "rear-one",
+      "layer": 1,
+      "rect": {
+        "x": 0.2,
+        "y": 0.54,
+        "w": 0.18,
+        "h": 0.2
+      },
+      "initial": "rear",
+      "states": {
+        "front": {
+          "sprite": "alley-push-car-rear-one-front",
+          "label": "جوان عینکی، جلوی ماشین، رو به ماشین هل می‌دهد",
+          "rect": {
+            "x": 0.2,
+            "y": 0.54,
+            "w": 0.18,
+            "h": 0.2
+          }
+        },
+        "rear": {
+          "sprite": "alley-push-car-rear-one-rear",
+          "label": "جوان عینکی، پشت ماشین، رو به ماشین هل می‌دهد",
+          "rect": {
+            "x": 0.8,
+            "y": 0.54,
+            "w": 0.18,
+            "h": 0.2
+          }
+        }
+      }
+    },
+    {
+      "id": "rear-two",
+      "layer": 1,
+      "rect": {
+        "x": 0.2,
+        "y": 0.76,
+        "w": 0.18,
+        "h": 0.2
+      },
+      "initial": "rear",
+      "states": {
+        "front": {
+          "sprite": "alley-push-car-rear-two-front",
+          "label": "پسر توپ‌به‌دست، جلوی ماشین، رو به ماشین هل می‌دهد",
+          "rect": {
+            "x": 0.2,
+            "y": 0.76,
+            "w": 0.18,
+            "h": 0.2
+          }
+        },
+        "rear": {
+          "sprite": "alley-push-car-rear-two-rear",
+          "label": "پسر توپ‌به‌دست، پشت ماشین، رو به ماشین هل می‌دهد",
+          "rect": {
+            "x": 0.8,
+            "y": 0.76,
+            "w": 0.18,
+            "h": 0.2
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "front-one-rear-go",
+      "gesture": "drag",
+      "object": "front-one",
+      "target": "rear-zone",
+      "label": "بردن مرد سبیلو به پشت ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "front-one",
+            "state": "front"
+          },
+          {
+            "all": [
+              {
+                "object": "front-two",
+                "state": "rear"
+              },
+              {
+                "object": "rear-one",
+                "state": "rear"
+              },
+              {
+                "object": "rear-two",
+                "state": "rear"
+              }
+            ]
+          }
+        ]
+      },
+      "set": {
+        "front-one": "rear",
+        "car": "going"
+      }
+    },
+    {
+      "id": "front-one-rear",
+      "gesture": "drag",
+      "object": "front-one",
+      "target": "rear-zone",
+      "label": "بردن مرد سبیلو به پشت ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "front-one",
+            "state": "front"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "object": "front-two",
+                  "state": "rear"
+                },
+                {
+                  "object": "rear-one",
+                  "state": "rear"
+                },
+                {
+                  "object": "rear-two",
+                  "state": "rear"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "set": {
+        "front-one": "rear"
+      }
+    },
+    {
+      "id": "front-one-front-go",
+      "gesture": "drag",
+      "object": "front-one",
+      "target": "front-zone",
+      "label": "بردن مرد سبیلو به جلوی ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "front-one",
+            "state": "rear"
+          },
+          {
+            "all": [
+              {
+                "object": "front-two",
+                "state": "front"
+              },
+              {
+                "object": "rear-one",
+                "state": "front"
+              },
+              {
+                "object": "rear-two",
+                "state": "front"
+              }
+            ]
+          }
+        ]
+      },
+      "set": {
+        "front-one": "front",
+        "car": "going"
+      }
+    },
+    {
+      "id": "front-one-front",
+      "gesture": "drag",
+      "object": "front-one",
+      "target": "front-zone",
+      "label": "بردن مرد سبیلو به جلوی ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "front-one",
+            "state": "rear"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "object": "front-two",
+                  "state": "front"
+                },
+                {
+                  "object": "rear-one",
+                  "state": "front"
+                },
+                {
+                  "object": "rear-two",
+                  "state": "front"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "set": {
+        "front-one": "front"
+      }
+    },
+    {
+      "id": "front-two-rear-go",
+      "gesture": "drag",
+      "object": "front-two",
+      "target": "rear-zone",
+      "label": "بردن مرد کلاه‌دار به پشت ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "front-two",
+            "state": "front"
+          },
+          {
+            "all": [
+              {
+                "object": "front-one",
+                "state": "rear"
+              },
+              {
+                "object": "rear-one",
+                "state": "rear"
+              },
+              {
+                "object": "rear-two",
+                "state": "rear"
+              }
+            ]
+          }
+        ]
+      },
+      "set": {
+        "front-two": "rear",
+        "car": "going"
+      }
+    },
+    {
+      "id": "front-two-rear",
+      "gesture": "drag",
+      "object": "front-two",
+      "target": "rear-zone",
+      "label": "بردن مرد کلاه‌دار به پشت ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "front-two",
+            "state": "front"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "object": "front-one",
+                  "state": "rear"
+                },
+                {
+                  "object": "rear-one",
+                  "state": "rear"
+                },
+                {
+                  "object": "rear-two",
+                  "state": "rear"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "set": {
+        "front-two": "rear"
+      }
+    },
+    {
+      "id": "front-two-front-go",
+      "gesture": "drag",
+      "object": "front-two",
+      "target": "front-zone",
+      "label": "بردن مرد کلاه‌دار به جلوی ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "front-two",
+            "state": "rear"
+          },
+          {
+            "all": [
+              {
+                "object": "front-one",
+                "state": "front"
+              },
+              {
+                "object": "rear-one",
+                "state": "front"
+              },
+              {
+                "object": "rear-two",
+                "state": "front"
+              }
+            ]
+          }
+        ]
+      },
+      "set": {
+        "front-two": "front",
+        "car": "going"
+      }
+    },
+    {
+      "id": "front-two-front",
+      "gesture": "drag",
+      "object": "front-two",
+      "target": "front-zone",
+      "label": "بردن مرد کلاه‌دار به جلوی ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "front-two",
+            "state": "rear"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "object": "front-one",
+                  "state": "front"
+                },
+                {
+                  "object": "rear-one",
+                  "state": "front"
+                },
+                {
+                  "object": "rear-two",
+                  "state": "front"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "set": {
+        "front-two": "front"
+      }
+    },
+    {
+      "id": "rear-one-rear-go",
+      "gesture": "drag",
+      "object": "rear-one",
+      "target": "rear-zone",
+      "label": "بردن جوان عینکی به پشت ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "rear-one",
+            "state": "front"
+          },
+          {
+            "all": [
+              {
+                "object": "front-one",
+                "state": "rear"
+              },
+              {
+                "object": "front-two",
+                "state": "rear"
+              },
+              {
+                "object": "rear-two",
+                "state": "rear"
+              }
+            ]
+          }
+        ]
+      },
+      "set": {
+        "rear-one": "rear",
+        "car": "going"
+      }
+    },
+    {
+      "id": "rear-one-rear",
+      "gesture": "drag",
+      "object": "rear-one",
+      "target": "rear-zone",
+      "label": "بردن جوان عینکی به پشت ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "rear-one",
+            "state": "front"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "object": "front-one",
+                  "state": "rear"
+                },
+                {
+                  "object": "front-two",
+                  "state": "rear"
+                },
+                {
+                  "object": "rear-two",
+                  "state": "rear"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "set": {
+        "rear-one": "rear"
+      }
+    },
+    {
+      "id": "rear-one-front-go",
+      "gesture": "drag",
+      "object": "rear-one",
+      "target": "front-zone",
+      "label": "بردن جوان عینکی به جلوی ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "rear-one",
+            "state": "rear"
+          },
+          {
+            "all": [
+              {
+                "object": "front-one",
+                "state": "front"
+              },
+              {
+                "object": "front-two",
+                "state": "front"
+              },
+              {
+                "object": "rear-two",
+                "state": "front"
+              }
+            ]
+          }
+        ]
+      },
+      "set": {
+        "rear-one": "front",
+        "car": "going"
+      }
+    },
+    {
+      "id": "rear-one-front",
+      "gesture": "drag",
+      "object": "rear-one",
+      "target": "front-zone",
+      "label": "بردن جوان عینکی به جلوی ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "rear-one",
+            "state": "rear"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "object": "front-one",
+                  "state": "front"
+                },
+                {
+                  "object": "front-two",
+                  "state": "front"
+                },
+                {
+                  "object": "rear-two",
+                  "state": "front"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "set": {
+        "rear-one": "front"
+      }
+    },
+    {
+      "id": "rear-two-rear-go",
+      "gesture": "drag",
+      "object": "rear-two",
+      "target": "rear-zone",
+      "label": "بردن پسر توپ‌به‌دست به پشت ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "rear-two",
+            "state": "front"
+          },
+          {
+            "all": [
+              {
+                "object": "front-one",
+                "state": "rear"
+              },
+              {
+                "object": "front-two",
+                "state": "rear"
+              },
+              {
+                "object": "rear-one",
+                "state": "rear"
+              }
+            ]
+          }
+        ]
+      },
+      "set": {
+        "rear-two": "rear",
+        "car": "going"
+      }
+    },
+    {
+      "id": "rear-two-rear",
+      "gesture": "drag",
+      "object": "rear-two",
+      "target": "rear-zone",
+      "label": "بردن پسر توپ‌به‌دست به پشت ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "rear-two",
+            "state": "front"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "object": "front-one",
+                  "state": "rear"
+                },
+                {
+                  "object": "front-two",
+                  "state": "rear"
+                },
+                {
+                  "object": "rear-one",
+                  "state": "rear"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "set": {
+        "rear-two": "rear"
+      }
+    },
+    {
+      "id": "rear-two-front-go",
+      "gesture": "drag",
+      "object": "rear-two",
+      "target": "front-zone",
+      "label": "بردن پسر توپ‌به‌دست به جلوی ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "rear-two",
+            "state": "rear"
+          },
+          {
+            "all": [
+              {
+                "object": "front-one",
+                "state": "front"
+              },
+              {
+                "object": "front-two",
+                "state": "front"
+              },
+              {
+                "object": "rear-one",
+                "state": "front"
+              }
+            ]
+          }
+        ]
+      },
+      "set": {
+        "rear-two": "front",
+        "car": "going"
+      }
+    },
+    {
+      "id": "rear-two-front",
+      "gesture": "drag",
+      "object": "rear-two",
+      "target": "front-zone",
+      "label": "بردن پسر توپ‌به‌دست به جلوی ماشین",
+      "when": {
+        "all": [
+          {
+            "object": "rear-two",
+            "state": "rear"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "object": "front-one",
+                  "state": "front"
+                },
+                {
+                  "object": "front-two",
+                  "state": "front"
+                },
+                {
+                  "object": "rear-one",
+                  "state": "front"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "set": {
+        "rear-two": "front"
+      }
+    },
+    {
+      "id": "wake",
+      "gesture": "tap",
+      "object": "driver",
+      "label": "بیدار کردن راننده",
+      "feedback": "راننده: پنج دقیقهٔ دیگه... (خر و پف)"
+    },
+    {
+      "id": "kick-car",
+      "gesture": "tap",
+      "object": "car",
+      "label": "زدن روی ماشین",
+      "feedback": "ماشین: با قربون‌صدقه هم راه نمی‌افتم، چه برسه با این."
+    }
+  ],
+  "win": {
+    "object": "car",
+    "state": "going"
+  },
+  "hints": [
+    "ببین هر کس به کدوم طرف هل می‌ده.",
+    "دو نفرِ جلو رو هم ببر پشت ماشین."
+  ],
+  "why": "دو نفر از جلو و دو نفر از پشت هل می‌دادن و زور هم رو خنثی می‌کردن.",
+  "joke": "ماشین راه افتاد؛ راننده هنوز خواب بود!",
+  "solution": [
+    "front-one-rear",
+    "front-two-rear-go"
+  ]
+}

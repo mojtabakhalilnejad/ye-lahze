@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-ring-and-run",
+  "chapter": "alley",
+  "order": 3,
+  "mechanic": "language",
+  "title": "زنگ بزن در رو",
+  "prompt": "زنگ بزن، در رو!",
+  "objects": [
+    {
+      "id": "door",
+      "layer": 1,
+      "rect": {
+        "x": 0.06,
+        "y": 0.22,
+        "w": 0.28,
+        "h": 0.46
+      },
+      "initial": "shut",
+      "states": {
+        "shut": {
+          "sprite": "alley-ring-and-run-door-shut",
+          "label": "در چوبی خانه، بسته"
+        }
+      }
+    },
+    {
+      "id": "bell",
+      "layer": 2,
+      "rect": {
+        "x": 0.36,
+        "y": 0.34,
+        "w": 0.16,
+        "h": 0.13
+      },
+      "initial": "quiet",
+      "states": {
+        "quiet": {
+          "sprite": "alley-ring-and-run-bell-quiet",
+          "label": "زنگ کنار در"
+        },
+        "ringing": {
+          "sprite": "alley-ring-and-run-bell-ringing",
+          "label": "زنگ کنار در در حال زنگ خوردن"
+        }
+      }
+    },
+    {
+      "id": "corner",
+      "layer": 1,
+      "rect": {
+        "x": 0.74,
+        "y": 0.36,
+        "w": 0.24,
+        "h": 0.44
+      },
+      "initial": "friend",
+      "states": {
+        "friend": {
+          "sprite": "alley-ring-and-run-corner-friend",
+          "label": "پیچ کوچه، دوستی سرک کشیده و دست تکان می‌دهد"
+        },
+        "both": {
+          "sprite": "alley-ring-and-run-corner-both",
+          "label": "پیچ کوچه، دو بچه پشت دیوار قایم شده‌اند"
+        }
+      }
+    },
+    {
+      "id": "arrow",
+      "layer": 1,
+      "rect": {
+        "x": 0.52,
+        "y": 0.84,
+        "w": 0.3,
+        "h": 0.12
+      },
+      "initial": "chalk",
+      "states": {
+        "chalk": {
+          "sprite": "alley-ring-and-run-arrow-chalk",
+          "label": "فلش گچی روی زمین به طرف پیچ کوچه"
+        }
+      }
+    },
+    {
+      "id": "boy",
+      "layer": 2,
+      "rect": {
+        "x": 0.4,
+        "y": 0.56,
+        "w": 0.2,
+        "h": 0.26
+      },
+      "initial": "ready",
+      "states": {
+        "ready": {
+          "sprite": "alley-ring-and-run-boy-ready",
+          "label": "پسر با یک پا عقب، آمادهٔ دویدن"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "ring",
+      "gesture": "tap",
+      "object": "bell",
+      "label": "زدن زنگ",
+      "when": {
+        "object": "bell",
+        "state": "quiet"
+      },
+      "set": {
+        "bell": "ringing"
+      },
+      "feedback": "زیــــنگ!"
+    },
+    {
+      "id": "ring-again",
+      "gesture": "tap",
+      "object": "bell",
+      "label": "دوباره زدن زنگ",
+      "when": {
+        "object": "bell",
+        "state": "ringing"
+      },
+      "feedback": "زنگ: یه بار بسه، صدام گرفت!"
+    },
+    {
+      "id": "knock",
+      "gesture": "tap",
+      "object": "door",
+      "label": "کوبیدن روی در",
+      "feedback": "در: منظورش من نبودم!"
+    },
+    {
+      "id": "tap-boy",
+      "gesture": "tap",
+      "object": "boy",
+      "label": "زدن روی پسر",
+      "feedback": "پسر: من آماده‌ام، تو چی؟"
+    },
+    {
+      "id": "boy-door",
+      "gesture": "drag",
+      "object": "boy",
+      "target": "door",
+      "label": "بردن پسر به در",
+      "feedback": "پسر: برم تو؟ عمراً!"
+    },
+    {
+      "id": "early-run",
+      "gesture": "drag",
+      "object": "boy",
+      "target": "corner",
+      "label": "بردن پسر به پیچ کوچه",
+      "when": {
+        "object": "bell",
+        "state": "quiet"
+      },
+      "feedback": "دوستش: کجا؟ هنوز که زنگ نزدی!"
+    },
+    {
+      "id": "run",
+      "gesture": "drag",
+      "object": "boy",
+      "target": "corner",
+      "label": "بردن پسر به پیچ کوچه",
+      "when": {
+        "object": "bell",
+        "state": "ringing"
+      },
+      "set": {
+        "boy": "gone",
+        "corner": "both"
+      }
+    }
+  ],
+  "win": {
+    "all": [
+      {
+        "object": "bell",
+        "state": "ringing"
+      },
+      {
+        "object": "boy",
+        "state": "gone"
+      }
+    ]
+  },
+  "hints": [
+    "«در رو» فقط یعنی درِ خونه؟ پاهای پسره رو ببین.",
+    "اول زنگ رو بزن، بعد پسر رو ببر پیش دوستش سر پیچ."
+  ],
+  "why": "«زنگ بزن در رو» همون بازی قدیمی بود: زنگ بزن و دررو! یعنی فرار کن.",
+  "joke": "همسایه با سینی شربت اومد بیرون: ا، باز که رفتن!",
+  "solution": [
+    "ring",
+    "run"
+  ]
+}

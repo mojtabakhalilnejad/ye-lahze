@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "school-absent",
+  "chapter": "school",
+  "order": 3,
+  "mechanic": "search",
+  "title": "غایب کیه؟",
+  "prompt": "کی امروز نیومده؟",
+  "objects": [
+    {
+      "id": "desk-a",
+      "layer": 1,
+      "rect": {
+        "x": 0.08,
+        "y": 0.2,
+        "w": 0.36,
+        "h": 0.26
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "school-absent-desk-a-plain",
+          "label": "نیمکت بالا چپ، دانش‌آموز نشسته و کیفش کنار آن است"
+        }
+      }
+    },
+    {
+      "id": "desk-b",
+      "layer": 1,
+      "rect": {
+        "x": 0.56,
+        "y": 0.2,
+        "w": 0.36,
+        "h": 0.26
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "school-absent-desk-b-plain",
+          "label": "نیمکت بالا راست، کسی پشتش نیست؛ کیف آویزان و دو پا زیر میز پیداست"
+        }
+      }
+    },
+    {
+      "id": "desk-c",
+      "layer": 1,
+      "rect": {
+        "x": 0.08,
+        "y": 0.58,
+        "w": 0.36,
+        "h": 0.26
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "school-absent-desk-c-plain",
+          "label": "نیمکت پایین چپ، خالی؛ نه کیف دارد نه پایی زیرش است"
+        },
+        "marked": {
+          "sprite": "school-absent-desk-c-marked",
+          "label": "نیمکت خالی، در دفتر حضور و غیاب علامت خورده"
+        }
+      }
+    },
+    {
+      "id": "desk-d",
+      "layer": 1,
+      "rect": {
+        "x": 0.56,
+        "y": 0.58,
+        "w": 0.36,
+        "h": 0.26
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "school-absent-desk-d-plain",
+          "label": "نیمکت پایین راست، دانش‌آموز پشت کتاب قایم شده و کیفش پیداست"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "mark-desk-a",
+      "gesture": "tap",
+      "object": "desk-a",
+      "label": "ثبت غیبت برای نیمکت بالا چپ",
+      "feedback": "دانش‌آموز: من که اینجام!"
+    },
+    {
+      "id": "mark-desk-b",
+      "gesture": "tap",
+      "object": "desk-b",
+      "label": "ثبت غیبت برای نیمکت بالا راست",
+      "feedback": "صدای زیر میز: حاضر! دارم مدادم رو پیدا می‌کنم."
+    },
+    {
+      "id": "mark-desk-c",
+      "gesture": "tap",
+      "object": "desk-c",
+      "label": "ثبت غیبت برای نیمکت پایین چپ",
+      "set": {
+        "desk-c": "marked"
+      }
+    },
+    {
+      "id": "mark-desk-d",
+      "gesture": "tap",
+      "object": "desk-d",
+      "label": "ثبت غیبت برای نیمکت پایین راست",
+      "feedback": "دانش‌آموز: غایب نیستم، خجالتی‌ام."
+    }
+  ],
+  "win": {
+    "object": "desk-c",
+    "state": "marked"
+  },
+  "hints": [
+    "نیمکت خالی همیشه یعنی غایب نیست. هر کی اومده، یه چیزی با خودش آورده.",
+    "نیمکتی رو بزن که نه کیف داره نه پا: پایین چپ."
+  ],
+  "why": "یکی زیر میز بود؛ غایب واقعی کسی بود که کیفش هم نیومده بود.",
+  "joke": "معلم: پس بالاخره یکی پیدا شد که پیدا نشه!",
+  "solution": [
+    "mark-desk-c"
+  ]
+}

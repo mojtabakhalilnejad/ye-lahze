@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "travel-folding-map",
+  "chapter": "travel",
+  "order": 5,
+  "mechanic": "spatial",
+  "title": "نقشهٔ تاشو",
+  "prompt": "راه رو کوتاه کن.",
+  "objects": [
+    {
+      "id": "map",
+      "layer": 0,
+      "rect": {
+        "x": 0.02,
+        "y": 0.08,
+        "w": 0.96,
+        "h": 0.62
+      },
+      "initial": "flat",
+      "states": {
+        "flat": {
+          "sprite": "travel-folding-map-map-flat",
+          "label": "نقشهٔ باز با دو خط تا؛ راه دراز است و دو تکهٔ نیمه‌تمام در دو لبه دارد"
+        },
+        "folded": {
+          "sprite": "travel-folding-map-map-folded",
+          "label": "نقشهٔ تاشده؛ دو سر راه به هم رسیده"
+        }
+      }
+    },
+    {
+      "id": "left",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.28,
+        "w": 0.22,
+        "h": 0.26
+      },
+      "initial": "open",
+      "states": {
+        "open": {
+          "sprite": "travel-folding-map-left-open",
+          "label": "لبهٔ چپ نقشه، سرِ راهِ خانه"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "right",
+      "layer": 1,
+      "rect": {
+        "x": 0.74,
+        "y": 0.28,
+        "w": 0.22,
+        "h": 0.26
+      },
+      "initial": "open",
+      "states": {
+        "open": {
+          "sprite": "travel-folding-map-right-open",
+          "label": "لبهٔ راست نقشه، سرِ راهِ دریا"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "car",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.76,
+        "w": 0.26,
+        "h": 0.18
+      },
+      "initial": "waiting",
+      "states": {
+        "waiting": {
+          "sprite": "travel-folding-map-car-waiting",
+          "label": "ماشین منتظر"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "fold-left",
+      "gesture": "drag",
+      "object": "left",
+      "target": "right",
+      "label": "تا کردن لبهٔ چپ روی لبهٔ راست",
+      "set": {
+        "map": "folded",
+        "left": "gone",
+        "right": "gone"
+      }
+    },
+    {
+      "id": "fold-right",
+      "gesture": "drag",
+      "object": "right",
+      "target": "left",
+      "label": "تا کردن لبهٔ راست روی لبهٔ چپ",
+      "set": {
+        "map": "folded",
+        "left": "gone",
+        "right": "gone"
+      }
+    },
+    {
+      "id": "car-right",
+      "gesture": "drag",
+      "object": "car",
+      "target": "right",
+      "label": "راندن ماشین تا لبهٔ راست",
+      "feedback": "ماشین: این همه راه؟ وسطش جوش آوردم!"
+    },
+    {
+      "id": "turn-map",
+      "gesture": "rotate",
+      "object": "map",
+      "label": "چرخاندن نقشه",
+      "feedback": "راننده: حالا داریم برعکس می‌ریم!"
+    },
+    {
+      "id": "tap-car",
+      "gesture": "tap",
+      "object": "car",
+      "label": "بوق زدن",
+      "feedback": "ماشین: بوق! راه با بوق کوتاه نمی‌شه."
+    }
+  ],
+  "win": {
+    "object": "map",
+    "state": "folded"
+  },
+  "hints": [
+    "نقشه رو کاغذ ببین. خط‌های روش برای چی‌ان؟",
+    "یک لبهٔ نقشه رو بکش روی لبهٔ دیگه تا دو سر راه به هم برسن."
+  ],
+  "why": "نقشه از خط تا بسته شد و دو سرِ راه کنار هم افتادن.",
+  "joke": "راننده: کاش جاده هم تا می‌شد!",
+  "solution": [
+    "fold-left"
+  ]
+}

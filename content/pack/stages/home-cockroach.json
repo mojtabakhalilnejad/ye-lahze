@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "id": "home-cockroach",
+  "chapter": "home",
+  "order": 4,
+  "mechanic": "spatial",
+  "title": "فرار سوسک",
+  "prompt": "راه سوسک رو تا چاهک باز کن.",
+  "objects": [
+    {
+      "id": "roach",
+      "layer": 1,
+      "rect": {
+        "x": 0.0,
+        "y": 0.2,
+        "w": 0.18,
+        "h": 0.2
+      },
+      "initial": "waiting",
+      "states": {
+        "waiting": {
+          "sprite": "home-cockroach-roach-waiting",
+          "label": "سوسک حوله به دوش، کنار کاشی اول منتظر است"
+        },
+        "home": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "drain",
+      "layer": 1,
+      "rect": {
+        "x": 0.5,
+        "y": 0.82,
+        "w": 0.3,
+        "h": 0.16
+      },
+      "initial": "empty",
+      "states": {
+        "empty": {
+          "sprite": "home-cockroach-drain-empty",
+          "label": "چاهک حمام"
+        },
+        "happy": {
+          "sprite": "home-cockroach-drain-happy",
+          "label": "سوسک از چاهک دست تکان می‌دهد"
+        }
+      }
+    },
+    {
+      "id": "slipper",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.72,
+        "w": 0.24,
+        "h": 0.14
+      },
+      "initial": "ready",
+      "states": {
+        "ready": {
+          "sprite": "home-cockroach-slipper-ready",
+          "label": "دمپایی آماده‌به‌خدمت"
+        }
+      }
+    },
+    {
+      "id": "tile-a",
+      "layer": 0,
+      "rect": {
+        "x": 0.2,
+        "y": 0.2,
+        "w": 0.3,
+        "h": 0.3
+      },
+      "initial": "v",
+      "states": {
+        "h": {
+          "sprite": "home-cockroach-tile-a-h",
+          "label": "کاشی بالا چپ، خط افقی، از چپ به راست"
+        },
+        "v": {
+          "sprite": "home-cockroach-tile-a-v",
+          "label": "کاشی بالا چپ، خط عمودی، از بالا به پایین"
+        }
+      }
+    },
+    {
+      "id": "tile-b",
+      "layer": 0,
+      "rect": {
+        "x": 0.5,
+        "y": 0.2,
+        "w": 0.3,
+        "h": 0.3
+      },
+      "initial": "ne",
+      "states": {
+        "wn": {
+          "sprite": "home-cockroach-tile-b-wn",
+          "label": "کاشی بالا راست، خط خمیده از چپ به بالا"
+        },
+        "ne": {
+          "sprite": "home-cockroach-tile-b-ne",
+          "label": "کاشی بالا راست، خط خمیده از بالا به راست"
+        },
+        "es": {
+          "sprite": "home-cockroach-tile-b-es",
+          "label": "کاشی بالا راست، خط خمیده از راست به پایین"
+        },
+        "sw": {
+          "sprite": "home-cockroach-tile-b-sw",
+          "label": "کاشی بالا راست، خط خمیده از پایین به چپ"
+        }
+      }
+    },
+    {
+      "id": "tile-c",
+      "layer": 0,
+      "rect": {
+        "x": 0.5,
+        "y": 0.5,
+        "w": 0.3,
+        "h": 0.3
+      },
+      "initial": "h",
+      "states": {
+        "h": {
+          "sprite": "home-cockroach-tile-c-h",
+          "label": "کاشی پایین راست، خط افقی، از چپ به راست"
+        },
+        "v": {
+          "sprite": "home-cockroach-tile-c-v",
+          "label": "کاشی پایین راست، خط عمودی، از بالا به پایین"
+        }
+      }
+    },
+    {
+      "id": "tile-d",
+      "layer": 0,
+      "rect": {
+        "x": 0.2,
+        "y": 0.5,
+        "w": 0.3,
+        "h": 0.3
+      },
+      "initial": "wn",
+      "states": {
+        "wn": {
+          "sprite": "home-cockroach-tile-d-wn",
+          "label": "کاشی پایین چپ، خط خمیده از چپ به بالا"
+        },
+        "ne": {
+          "sprite": "home-cockroach-tile-d-ne",
+          "label": "کاشی پایین چپ، خط خمیده از بالا به راست"
+        },
+        "es": {
+          "sprite": "home-cockroach-tile-d-es",
+          "label": "کاشی پایین چپ، خط خمیده از راست به پایین"
+        },
+        "sw": {
+          "sprite": "home-cockroach-tile-d-sw",
+          "label": "کاشی پایین چپ، خط خمیده از پایین به چپ"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "turn-tile-a-h",
+      "gesture": "rotate",
+      "object": "tile-a",
+      "label": "چرخاندن کاشی بالا چپ",
+      "when": {
+        "object": "tile-a",
+        "state": "h"
+      },
+      "set": {
+        "tile-a": "v"
+      }
+    },
+    {
+      "id": "turn-tile-a-v",
+      "gesture": "rotate",
+      "object": "tile-a",
+      "label": "چرخاندن کاشی بالا چپ",
+      "when": {
+        "object": "tile-a",
+        "state": "v"
+      },
+      "set": {
+        "tile-a": "h"
+      }
+    },
+    {
+      "id": "turn-tile-b-wn",
+      "gesture": "rotate",
+      "object": "tile-b",
+      "label": "چرخاندن کاشی بالا راست",
+      "when": {
+        "object": "tile-b",
+        "state": "wn"
+      },
+      "set": {
+        "tile-b": "ne"
+      }
+    },
+    {
+      "id": "turn-tile-b-ne",
+      "gesture": "rotate",
+      "object": "tile-b",
+      "label": "چرخاندن کاشی بالا راست",
+      "when": {
+        "object": "tile-b",
+        "state": "ne"
+      },
+      "set": {
+        "tile-b": "es"
+      }
+    },
+    {
+      "id": "turn-tile-b-es",
+      "gesture": "rotate",
+      "object": "tile-b",
+      "label": "چرخاندن کاشی بالا راست",
+      "when": {
+        "object": "tile-b",
+        "state": "es"
+      },
+      "set": {
+        "tile-b": "sw"
+      }
+    },
+    {
+      "id": "turn-tile-b-sw",
+      "gesture": "rotate",
+      "object": "tile-b",
+      "label": "چرخاندن کاشی بالا راست",
+      "when": {
+        "object": "tile-b",
+        "state": "sw"
+      },
+      "set": {
+        "tile-b": "wn"
+      }
+    },
+    {
+      "id": "turn-tile-c-h",
+      "gesture": "rotate",
+      "object": "tile-c",
+      "label": "چرخاندن کاشی پایین راست",
+      "when": {
+        "object": "tile-c",
+        "state": "h"
+      },
+      "set": {
+        "tile-c": "v"
+      }
+    },
+    {
+      "id": "turn-tile-c-v",
+      "gesture": "rotate",
+      "object": "tile-c",
+      "label": "چرخاندن کاشی پایین راست",
+      "when": {
+        "object": "tile-c",
+        "state": "v"
+      },
+      "set": {
+        "tile-c": "h"
+      }
+    },
+    {
+      "id": "turn-tile-d-wn",
+      "gesture": "rotate",
+      "object": "tile-d",
+      "label": "چرخاندن کاشی پایین چپ",
+      "when": {
+        "object": "tile-d",
+        "state": "wn"
+      },
+      "set": {
+        "tile-d": "ne"
+      }
+    },
+    {
+      "id": "turn-tile-d-ne",
+      "gesture": "rotate",
+      "object": "tile-d",
+      "label": "چرخاندن کاشی پایین چپ",
+      "when": {
+        "object": "tile-d",
+        "state": "ne"
+      },
+      "set": {
+        "tile-d": "es"
+      }
+    },
+    {
+      "id": "turn-tile-d-es",
+      "gesture": "rotate",
+      "object": "tile-d",
+      "label": "چرخاندن کاشی پایین چپ",
+      "when": {
+        "object": "tile-d",
+        "state": "es"
+      },
+      "set": {
+        "tile-d": "sw"
+      }
+    },
+    {
+      "id": "turn-tile-d-sw",
+      "gesture": "rotate",
+      "object": "tile-d",
+      "label": "چرخاندن کاشی پایین چپ",
+      "when": {
+        "object": "tile-d",
+        "state": "sw"
+      },
+      "set": {
+        "tile-d": "wn"
+      }
+    },
+    {
+      "id": "send",
+      "gesture": "tap",
+      "object": "roach",
+      "label": "راهی کردن سوسک",
+      "when": {
+        "all": [
+          {
+            "object": "tile-a",
+            "state": "h"
+          },
+          {
+            "object": "tile-b",
+            "state": "sw"
+          },
+          {
+            "object": "tile-c",
+            "state": "v"
+          }
+        ]
+      },
+      "set": {
+        "roach": "home",
+        "drain": "happy"
+      }
+    },
+    {
+      "id": "blocked",
+      "gesture": "tap",
+      "object": "roach",
+      "label": "راهی کردن سوسک",
+      "when": {
+        "not": {
+          "all": [
+            {
+              "object": "tile-a",
+              "state": "h"
+            },
+            {
+              "object": "tile-b",
+              "state": "sw"
+            },
+            {
+              "object": "tile-c",
+              "state": "v"
+            }
+          ]
+        }
+      },
+      "feedback": "سوسک: راه بسته‌ست، با حوله که نمی‌تونم بپرم!"
+    },
+    {
+      "id": "slipper-roach",
+      "gesture": "drag",
+      "object": "slipper",
+      "target": "roach",
+      "label": "بردن دمپایی سمت سوسک",
+      "feedback": "سوسک: نزن! دارم خودم می‌رم حموم."
+    },
+    {
+      "id": "slipper-drain",
+      "gesture": "drag",
+      "object": "slipper",
+      "target": "drain",
+      "label": "بردن دمپایی روی چاهک",
+      "feedback": "دمپایی: من شیرجه بلد نیستم."
+    }
+  ],
+  "win": {
+    "object": "roach",
+    "state": "home"
+  },
+  "hints": [
+    "سوسک فقط از روی خط رد می‌شه. خط کاشی‌ها رو تا چاهک دنبال کن.",
+    "سه کاشیِ بالا چپ، بالا راست و پایین راست رو به هم وصل کن، بعد روی سوسک بزن."
+  ],
+  "why": "وقتی خط‌ها پشت هم شدن، راه از کنار سوسک تا چاهک باز شد.",
+  "joke": "سوسک: آخیش! آب هم که گرمه.",
+  "solution": [
+    "turn-tile-a-v",
+    "turn-tile-b-ne",
+    "turn-tile-b-es",
+    "turn-tile-c-h",
+    "send"
+  ]
+}

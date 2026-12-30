@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "party-birthday-candle",
+  "chapter": "party",
+  "order": 6,
+  "mechanic": "spatial",
+  "title": "شمع تولد",
+  "prompt": "تولد ۸ سالگیه! شمعش رو درست کن.",
+  "objects": [
+    {
+      "id": "cake",
+      "layer": 1,
+      "rect": {
+        "x": 0.2,
+        "y": 0.5,
+        "w": 0.6,
+        "h": 0.34
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "party-birthday-candle-cake-plain",
+          "label": "کیک تولد، رد گرد پایهٔ شمع رویش مانده"
+        }
+      }
+    },
+    {
+      "id": "candle",
+      "layer": 2,
+      "rect": {
+        "x": 0.41,
+        "y": 0.24,
+        "w": 0.18,
+        "h": 0.32
+      },
+      "initial": "seven",
+      "states": {
+        "seven": {
+          "sprite": "party-birthday-candle-candle-seven",
+          "label": "شمع عدد ۷، خاموش"
+        },
+        "eight": {
+          "sprite": "party-birthday-candle-candle-eight",
+          "label": "شمع عدد ۸، خاموش"
+        },
+        "seven-lit": {
+          "sprite": "party-birthday-candle-candle-seven-lit",
+          "label": "شمع عدد ۷، روشن"
+        }
+      }
+    },
+    {
+      "id": "shop",
+      "layer": 1,
+      "rect": {
+        "x": 0.66,
+        "y": 0.06,
+        "w": 0.3,
+        "h": 0.18
+      },
+      "initial": "closed",
+      "states": {
+        "closed": {
+          "sprite": "party-birthday-candle-shop-closed",
+          "label": "جعبهٔ قنادی، خالی"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "flip",
+      "gesture": "rotate",
+      "object": "candle",
+      "label": "سر و ته کردن شمع",
+      "when": {
+        "object": "candle",
+        "state": "seven"
+      },
+      "set": {
+        "candle": "eight"
+      }
+    },
+    {
+      "id": "light",
+      "gesture": "tap",
+      "object": "candle",
+      "label": "روشن کردن شمع",
+      "when": {
+        "object": "candle",
+        "state": "seven"
+      },
+      "set": {
+        "candle": "seven-lit"
+      },
+      "feedback": "بچه: من که پارسال ۷ ساله بودم!"
+    },
+    {
+      "id": "blow",
+      "gesture": "tap",
+      "object": "candle",
+      "label": "فوت کردن شمع",
+      "when": {
+        "object": "candle",
+        "state": "seven-lit"
+      },
+      "set": {
+        "candle": "seven"
+      },
+      "feedback": "همه: تولدت مبارک! ...وایسا، عددش اشتباهه."
+    },
+    {
+      "id": "poke-cake",
+      "gesture": "tap",
+      "object": "cake",
+      "label": "انگشت زدن به کیک",
+      "feedback": "مامان: دست نزن تا شمع درست بشه!"
+    },
+    {
+      "id": "open-shop",
+      "gesture": "tap",
+      "object": "shop",
+      "label": "گشتن جعبهٔ قنادی",
+      "feedback": "قناد: شمع دیگه‌ای نداریم، همینه که هست."
+    }
+  ],
+  "win": {
+    "object": "candle",
+    "state": "eight"
+  },
+  "hints": [
+    "شمع تازه نداریم. همین رو از یه طرف دیگه نگاه کن.",
+    "شمع ۷ رو بچرخون تا سر و ته بشه."
+  ],
+  "why": "عدد ۷ فارسی وقتی سر و ته بشه همون ۸ می‌شه.",
+  "joke": "شمع: یه‌دفعه یه سال پیر شدم!",
+  "solution": [
+    "flip"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-double-ball",
+  "chapter": "alley",
+  "order": 1,
+  "mechanic": "combine",
+  "title": "توپ دولایه",
+  "prompt": "باد توپ رو می‌بره. سنگینش کن.",
+  "objects": [
+    {
+      "id": "chalk",
+      "layer": 0,
+      "rect": {
+        "x": 0.06,
+        "y": 0.04,
+        "w": 0.4,
+        "h": 0.3
+      },
+      "initial": "drawing",
+      "states": {
+        "drawing": {
+          "sprite": "alley-double-ball-chalk-drawing",
+          "label": "نقاشی گچی روی دیوار: برش توپی که دو پوسته روی هم دارد"
+        }
+      }
+    },
+    {
+      "id": "wind",
+      "layer": 1,
+      "rect": {
+        "x": 0.62,
+        "y": 0.06,
+        "w": 0.32,
+        "h": 0.22
+      },
+      "initial": "blowing",
+      "states": {
+        "blowing": {
+          "sprite": "alley-double-ball-wind-blowing",
+          "label": "باد با لپ‌های پرباد فوت می‌کند"
+        },
+        "tired": {
+          "sprite": "alley-double-ball-wind-tired",
+          "label": "باد نفسش گرفته"
+        }
+      }
+    },
+    {
+      "id": "good",
+      "layer": 1,
+      "rect": {
+        "x": 0.14,
+        "y": 0.54,
+        "w": 0.3,
+        "h": 0.24
+      },
+      "initial": "light",
+      "states": {
+        "light": {
+          "sprite": "alley-double-ball-good-light",
+          "label": "توپ پلاستیکی سالم که باد تکانش می‌دهد"
+        },
+        "double": {
+          "sprite": "alley-double-ball-good-double",
+          "label": "توپ دولایه، محکم روی زمین"
+        }
+      }
+    },
+    {
+      "id": "torn",
+      "layer": 2,
+      "rect": {
+        "x": 0.6,
+        "y": 0.6,
+        "w": 0.26,
+        "h": 0.2
+      },
+      "initial": "flat",
+      "states": {
+        "flat": {
+          "sprite": "alley-double-ball-torn-flat",
+          "label": "توپ کهنه با یک شکاف باز"
+        },
+        "used": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "stone",
+      "layer": 2,
+      "rect": {
+        "x": 0.4,
+        "y": 0.84,
+        "w": 0.2,
+        "h": 0.13
+      },
+      "initial": "idle",
+      "states": {
+        "idle": {
+          "sprite": "alley-double-ball-stone-idle",
+          "label": "یک سنگ"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "wrap",
+      "gesture": "drag",
+      "object": "torn",
+      "target": "good",
+      "label": "کشیدن توپ کهنه روی توپ سالم",
+      "set": {
+        "torn": "used",
+        "good": "double",
+        "wind": "tired"
+      }
+    },
+    {
+      "id": "stuff",
+      "gesture": "drag",
+      "object": "good",
+      "target": "torn",
+      "label": "فرو کردن توپ سالم در توپ کهنه",
+      "feedback": "توپ کهنه: من باید بیام روی تو، نه تو توی من با این هیکل!"
+    },
+    {
+      "id": "stone-ball",
+      "gesture": "drag",
+      "object": "stone",
+      "target": "good",
+      "label": "گذاشتن سنگ روی توپ",
+      "feedback": "بچه‌ها: با سنگ که نمی‌شه شوت زد!"
+    },
+    {
+      "id": "kick",
+      "gesture": "tap",
+      "object": "good",
+      "label": "شوت کردن توپ",
+      "when": {
+        "object": "good",
+        "state": "light"
+      },
+      "feedback": "توپ رفت خونهٔ همسایه... و برگشت."
+    }
+  ],
+  "win": {
+    "object": "good",
+    "state": "double"
+  },
+  "hints": [
+    "نقاشی روی دیوار رو ببین. توپِ توی نقاشی چند تا پوسته داره؟",
+    "توپ کهنهٔ پاره رو بکش روی توپ سالم."
+  ],
+  "why": "توپ دولایه: پوستهٔ توپ پاره رو روی توپ سالم می‌کشیدن تا سنگین و محکم بشه.",
+  "joke": "باد: من دیگه حریف این نمی‌شم!",
+  "solution": [
+    "wrap"
+  ]
+}

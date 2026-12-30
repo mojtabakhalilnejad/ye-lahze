@@ -1,23 +1,149 @@
 {
-  "tv-snow": {
-    "status": "planned"
-  },
-  "tv-snow-tilted": {
-    "status": "planned"
-  },
-  "tv-cartoon": {
-    "status": "planned"
-  },
   "aerial-left": {
     "status": "planned"
   },
   "aerial-right": {
     "status": "planned"
   },
-  "socket-empty": {
+  "alley-bread-queue-after-person": {
     "status": "planned"
   },
-  "socket-plugged": {
+  "alley-bread-queue-counter-open": {
+    "status": "planned"
+  },
+  "alley-bread-queue-fifth-waiting": {
+    "status": "planned"
+  },
+  "alley-bread-queue-first-person": {
+    "status": "planned"
+  },
+  "alley-bread-queue-glasses-person": {
+    "status": "planned"
+  },
+  "alley-bread-queue-last-person": {
+    "status": "planned"
+  },
+  "alley-double-ball-chalk-drawing": {
+    "status": "planned"
+  },
+  "alley-double-ball-good-double": {
+    "status": "planned"
+  },
+  "alley-double-ball-good-light": {
+    "status": "planned"
+  },
+  "alley-double-ball-stone-idle": {
+    "status": "planned"
+  },
+  "alley-double-ball-torn-flat": {
+    "status": "planned"
+  },
+  "alley-double-ball-wind-blowing": {
+    "status": "planned"
+  },
+  "alley-double-ball-wind-tired": {
+    "status": "planned"
+  },
+  "alley-kite-kite-flying": {
+    "status": "planned"
+  },
+  "alley-kite-kite-stuck": {
+    "status": "planned"
+  },
+  "alley-kite-loop-bl-tied": {
+    "status": "planned"
+  },
+  "alley-kite-loop-br-tied": {
+    "status": "planned"
+  },
+  "alley-kite-loop-tl-tied": {
+    "status": "planned"
+  },
+  "alley-kite-loop-tr-tied": {
+    "status": "planned"
+  },
+  "alley-push-car-car-going": {
+    "status": "planned"
+  },
+  "alley-push-car-car-stuck": {
+    "status": "planned"
+  },
+  "alley-push-car-driver-asleep": {
+    "status": "planned"
+  },
+  "alley-push-car-front-one-front": {
+    "status": "planned"
+  },
+  "alley-push-car-front-one-rear": {
+    "status": "planned"
+  },
+  "alley-push-car-front-two-front": {
+    "status": "planned"
+  },
+  "alley-push-car-front-two-rear": {
+    "status": "planned"
+  },
+  "alley-push-car-front-zone-road": {
+    "status": "planned"
+  },
+  "alley-push-car-rear-one-front": {
+    "status": "planned"
+  },
+  "alley-push-car-rear-one-rear": {
+    "status": "planned"
+  },
+  "alley-push-car-rear-two-front": {
+    "status": "planned"
+  },
+  "alley-push-car-rear-two-rear": {
+    "status": "planned"
+  },
+  "alley-push-car-rear-zone-road": {
+    "status": "planned"
+  },
+  "alley-ring-and-run-arrow-chalk": {
+    "status": "planned"
+  },
+  "alley-ring-and-run-bell-quiet": {
+    "status": "planned"
+  },
+  "alley-ring-and-run-bell-ringing": {
+    "status": "planned"
+  },
+  "alley-ring-and-run-boy-ready": {
+    "status": "planned"
+  },
+  "alley-ring-and-run-corner-both": {
+    "status": "planned"
+  },
+  "alley-ring-and-run-corner-friend": {
+    "status": "planned"
+  },
+  "alley-ring-and-run-door-shut": {
+    "status": "planned"
+  },
+  "alley-small-goal-brick-left-brick": {
+    "status": "planned"
+  },
+  "alley-small-goal-brick-right-brick": {
+    "status": "planned"
+  },
+  "alley-small-goal-keeper-waiting": {
+    "status": "planned"
+  },
+  "alley-small-goal-mark-left-inner-chalk": {
+    "status": "planned"
+  },
+  "alley-small-goal-mark-left-outer-chalk": {
+    "status": "planned"
+  },
+  "alley-small-goal-mark-right-inner-chalk": {
+    "status": "planned"
+  },
+  "alley-small-goal-mark-right-outer-chalk": {
+    "status": "planned"
+  },
+  "alley-small-goal-steps-prints": {
     "status": "planned"
   },
   "cable-loose": {
@@ -26,16 +152,292 @@
   "cable-plugged": {
     "status": "planned"
   },
-  "tap-dry": {
+  "clip": {
+    "status": "planned"
+  },
+  "home-cockroach-drain-empty": {
+    "status": "planned"
+  },
+  "home-cockroach-drain-happy": {
+    "status": "planned"
+  },
+  "home-cockroach-roach-waiting": {
+    "status": "planned"
+  },
+  "home-cockroach-slipper-ready": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-a-h": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-a-v": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-b-es": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-b-ne": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-b-sw": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-b-wn": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-c-h": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-c-v": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-d-es": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-d-ne": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-d-sw": {
+    "status": "planned"
+  },
+  "home-cockroach-tile-d-wn": {
+    "status": "planned"
+  },
+  "home-dad-sleeping-dad-asleep": {
+    "status": "planned"
+  },
+  "home-dad-sleeping-knob-idle": {
+    "status": "planned"
+  },
+  "home-dad-sleeping-radio-off": {
+    "status": "planned"
+  },
+  "home-dad-sleeping-radio-on": {
+    "status": "planned"
+  },
+  "home-dad-sleeping-tv-one": {
+    "status": "planned"
+  },
+  "home-dad-sleeping-tv-two": {
+    "status": "planned"
+  },
+  "home-ice-cream-pack-closed": {
+    "status": "planned"
+  },
+  "home-ice-cream-pack-open": {
+    "status": "planned"
+  },
+  "home-ice-cream-tub-dill-closed": {
+    "status": "planned"
+  },
+  "home-ice-cream-tub-dill-open": {
+    "status": "planned"
+  },
+  "home-ice-cream-tub-herb-closed": {
+    "status": "planned"
+  },
+  "home-ice-cream-tub-herb-open": {
+    "status": "planned"
+  },
+  "home-ice-cream-tub-split-closed": {
+    "status": "planned"
+  },
+  "home-ice-cream-tub-split-open": {
+    "status": "planned"
+  },
+  "home-remote-battery-bottom-right": {
+    "status": "planned"
+  },
+  "home-remote-battery-bottom-wrong": {
+    "status": "planned"
+  },
+  "home-remote-battery-top-right": {
+    "status": "planned"
+  },
+  "home-remote-battery-top-wrong": {
+    "status": "planned"
+  },
+  "home-remote-cat-sleep": {
+    "status": "planned"
+  },
+  "home-remote-remote-happy": {
+    "status": "planned"
+  },
+  "home-remote-remote-sulk": {
     "status": "planned"
   },
   "lion-toy": {
     "status": "planned"
   },
+  "milk-clipped": {
+    "status": "planned"
+  },
   "milk-leaking": {
     "status": "planned"
   },
-  "milk-clipped": {
+  "party-birthday-candle-cake-plain": {
+    "status": "planned"
+  },
+  "party-birthday-candle-candle-eight": {
+    "status": "planned"
+  },
+  "party-birthday-candle-candle-seven": {
+    "status": "planned"
+  },
+  "party-birthday-candle-candle-seven-lit": {
+    "status": "planned"
+  },
+  "party-birthday-candle-shop-closed": {
+    "status": "planned"
+  },
+  "party-photo-frame-aunt-here": {
+    "status": "planned"
+  },
+  "party-photo-frame-frame-big": {
+    "status": "planned"
+  },
+  "party-photo-frame-frame-medium": {
+    "status": "planned"
+  },
+  "party-photo-frame-frame-small": {
+    "status": "planned"
+  },
+  "party-photo-frame-grandpa-here": {
+    "status": "planned"
+  },
+  "party-photo-frame-mum-here": {
+    "status": "planned"
+  },
+  "party-photo-frame-tea-away": {
+    "status": "planned"
+  },
+  "party-photo-frame-uncle-here": {
+    "status": "planned"
+  },
+  "party-shoes-boot-a-paired": {
+    "status": "planned"
+  },
+  "party-shoes-boot-a-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-boot-b-paired": {
+    "status": "planned"
+  },
+  "party-shoes-boot-b-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-bow-a-paired": {
+    "status": "planned"
+  },
+  "party-shoes-bow-a-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-bow-b-paired": {
+    "status": "planned"
+  },
+  "party-shoes-bow-b-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-curtain-feet": {
+    "status": "planned"
+  },
+  "party-shoes-dots-a-paired": {
+    "status": "planned"
+  },
+  "party-shoes-dots-a-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-dots-b-paired": {
+    "status": "planned"
+  },
+  "party-shoes-dots-b-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-lace-a-paired": {
+    "status": "planned"
+  },
+  "party-shoes-lace-a-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-lace-b-paired": {
+    "status": "planned"
+  },
+  "party-shoes-lace-b-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-odd-a-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-stripe-a-paired": {
+    "status": "planned"
+  },
+  "party-shoes-stripe-a-shoe": {
+    "status": "planned"
+  },
+  "party-shoes-stripe-b-paired": {
+    "status": "planned"
+  },
+  "party-shoes-stripe-b-shoe": {
+    "status": "planned"
+  },
+  "party-sofreh-bread-crooked": {
+    "status": "planned"
+  },
+  "party-sofreh-bread-straight": {
+    "status": "planned"
+  },
+  "party-sofreh-fish-crooked": {
+    "status": "planned"
+  },
+  "party-sofreh-fish-straight": {
+    "status": "planned"
+  },
+  "party-sofreh-greens-straight": {
+    "status": "planned"
+  },
+  "party-sofreh-sofreh-spread": {
+    "status": "planned"
+  },
+  "party-sofreh-soup-straight": {
+    "status": "planned"
+  },
+  "party-taarof-bowl-empty": {
+    "status": "planned"
+  },
+  "party-taarof-bowl-full": {
+    "status": "planned"
+  },
+  "party-taarof-guest-n0": {
+    "status": "planned"
+  },
+  "party-taarof-guest-n1": {
+    "status": "planned"
+  },
+  "party-taarof-guest-n2": {
+    "status": "planned"
+  },
+  "party-taarof-guest-n3": {
+    "status": "planned"
+  },
+  "party-taarof-knife-rest": {
+    "status": "planned"
+  },
+  "party-tea-bowl-empty": {
+    "status": "planned"
+  },
+  "party-tea-cube-shown": {
+    "status": "planned"
+  },
+  "party-tea-glass-bitter": {
+    "status": "planned"
+  },
+  "party-tea-glass-sweet": {
+    "status": "planned"
+  },
+  "party-tea-saucer-lifted": {
+    "status": "planned"
+  },
+  "party-tea-saucer-over": {
     "status": "planned"
   },
   "puddle-white": {
@@ -44,7 +446,277 @@
   "puddle-white-smiling": {
     "status": "planned"
   },
-  "clip": {
+  "school-absent-desk-a-plain": {
+    "status": "planned"
+  },
+  "school-absent-desk-b-plain": {
+    "status": "planned"
+  },
+  "school-absent-desk-c-marked": {
+    "status": "planned"
+  },
+  "school-absent-desk-c-plain": {
+    "status": "planned"
+  },
+  "school-absent-desk-d-plain": {
+    "status": "planned"
+  },
+  "school-five-lines-band-free": {
+    "status": "planned"
+  },
+  "school-five-lines-book-empty": {
+    "status": "planned"
+  },
+  "school-five-lines-book-five": {
+    "status": "planned"
+  },
+  "school-five-lines-book-one": {
+    "status": "planned"
+  },
+  "school-five-lines-pens-loose": {
+    "status": "planned"
+  },
+  "school-five-lines-pens-tied": {
+    "status": "planned"
+  },
+  "school-heavy-bag-bag-open": {
+    "status": "planned"
+  },
+  "school-heavy-bag-book-circle-item": {
+    "status": "planned"
+  },
+  "school-heavy-bag-book-heart-item": {
+    "status": "planned"
+  },
+  "school-heavy-bag-book-square-item": {
+    "status": "planned"
+  },
+  "school-heavy-bag-book-star-item": {
+    "status": "planned"
+  },
+  "school-heavy-bag-book-triangle-item": {
+    "status": "planned"
+  },
+  "school-heavy-bag-desk-wood": {
+    "status": "planned"
+  },
+  "school-heavy-bag-melon-item": {
+    "status": "planned"
+  },
+  "school-heavy-bag-plan-wall": {
+    "status": "planned"
+  },
+  "school-last-bell-bell-quiet": {
+    "status": "planned"
+  },
+  "school-last-bell-bell-ringing": {
+    "status": "planned"
+  },
+  "school-last-bell-fan-off": {
+    "status": "planned"
+  },
+  "school-last-bell-fan-on": {
+    "status": "planned"
+  },
+  "school-last-bell-key-bell-down": {
+    "status": "planned"
+  },
+  "school-last-bell-key-bell-up": {
+    "status": "planned"
+  },
+  "school-last-bell-key-mid-down": {
+    "status": "planned"
+  },
+  "school-last-bell-key-mid-up": {
+    "status": "planned"
+  },
+  "school-last-bell-key-right-down": {
+    "status": "planned"
+  },
+  "school-last-bell-key-right-up": {
+    "status": "planned"
+  },
+  "school-last-bell-lamp-off": {
+    "status": "planned"
+  },
+  "school-last-bell-lamp-on": {
+    "status": "planned"
+  },
+  "school-line-up-kid-a-down": {
+    "status": "planned"
+  },
+  "school-line-up-kid-a-up": {
+    "status": "planned"
+  },
+  "school-line-up-kid-b-down": {
+    "status": "planned"
+  },
+  "school-line-up-kid-b-up": {
+    "status": "planned"
+  },
+  "school-line-up-kid-c-down": {
+    "status": "planned"
+  },
+  "school-line-up-ruler-wall": {
+    "status": "planned"
+  },
+  "school-missing-letter-board-plain": {
+    "status": "planned"
+  },
+  "school-missing-letter-chalk-standing": {
+    "status": "planned"
+  },
+  "school-missing-letter-drawing-fruit": {
+    "status": "planned"
+  },
+  "school-missing-letter-eraser-idle": {
+    "status": "planned"
+  },
+  "school-missing-letter-slot-blank": {
+    "status": "planned"
+  },
+  "school-missing-letter-slot-filled": {
+    "status": "planned"
+  },
+  "school-missing-letter-word-nar": {
+    "status": "planned"
+  },
+  "socket-empty": {
+    "status": "planned"
+  },
+  "socket-plugged": {
+    "status": "planned"
+  },
+  "tap-dry": {
+    "status": "planned"
+  },
+  "travel-folding-map-car-waiting": {
+    "status": "planned"
+  },
+  "travel-folding-map-left-open": {
+    "status": "planned"
+  },
+  "travel-folding-map-map-flat": {
+    "status": "planned"
+  },
+  "travel-folding-map-map-folded": {
+    "status": "planned"
+  },
+  "travel-folding-map-right-open": {
+    "status": "planned"
+  },
+  "travel-phone-box-phone": {
+    "status": "planned"
+  },
+  "travel-phone-cradle-empty": {
+    "status": "planned"
+  },
+  "travel-phone-dial-done": {
+    "status": "planned"
+  },
+  "travel-phone-dial-idle": {
+    "status": "planned"
+  },
+  "travel-phone-handset-hanging": {
+    "status": "planned"
+  },
+  "travel-phone-handset-lifted": {
+    "status": "planned"
+  },
+  "travel-phone-handset-onhook": {
+    "status": "planned"
+  },
+  "travel-phone-note-paper": {
+    "status": "planned"
+  },
+  "travel-picnic-ball-here": {
+    "status": "planned"
+  },
+  "travel-picnic-ball-there": {
+    "status": "planned"
+  },
+  "travel-picnic-far-grass": {
+    "status": "planned"
+  },
+  "travel-picnic-gap-bridged": {
+    "status": "planned"
+  },
+  "travel-picnic-gap-open": {
+    "status": "planned"
+  },
+  "travel-picnic-long-flat": {
+    "status": "planned"
+  },
+  "travel-picnic-short-flat": {
+    "status": "planned"
+  },
+  "travel-picnic-stream-water": {
+    "status": "planned"
+  },
+  "travel-roof-rack-blanket-item": {
+    "status": "planned"
+  },
+  "travel-roof-rack-case-item": {
+    "status": "planned"
+  },
+  "travel-roof-rack-icebox-item": {
+    "status": "planned"
+  },
+  "travel-roof-rack-melon-item": {
+    "status": "planned"
+  },
+  "travel-roof-rack-rack-car": {
+    "status": "planned"
+  },
+  "travel-souvenir-photo-camera-camera": {
+    "status": "planned"
+  },
+  "travel-souvenir-photo-camera-ticking": {
+    "status": "planned"
+  },
+  "travel-souvenir-photo-group-five": {
+    "status": "planned"
+  },
+  "travel-souvenir-photo-group-four": {
+    "status": "planned"
+  },
+  "travel-souvenir-photo-icebox-box": {
+    "status": "planned"
+  },
+  "travel-souvenir-photo-melon-here": {
+    "status": "planned"
+  },
+  "travel-souvenir-photo-shutter-free": {
+    "status": "planned"
+  },
+  "travel-souvenir-photo-shutter-holding": {
+    "status": "planned"
+  },
+  "travel-sun-in-eyes-card-card": {
+    "status": "planned"
+  },
+  "travel-sun-in-eyes-driver-happy": {
+    "status": "planned"
+  },
+  "travel-sun-in-eyes-driver-squint": {
+    "status": "planned"
+  },
+  "travel-sun-in-eyes-glasses-broken": {
+    "status": "planned"
+  },
+  "travel-sun-in-eyes-sun-glaring": {
+    "status": "planned"
+  },
+  "travel-sun-in-eyes-visor-broken": {
+    "status": "planned"
+  },
+  "tv-cartoon": {
+    "status": "planned"
+  },
+  "tv-snow": {
+    "status": "planned"
+  },
+  "tv-snow-tilted": {
     "status": "planned"
   }
 }

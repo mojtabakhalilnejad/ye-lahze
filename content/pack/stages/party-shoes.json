@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "id": "party-shoes",
+  "chapter": "party",
+  "order": 2,
+  "mechanic": "search",
+  "title": "کفش جلوی در",
+  "prompt": "لنگه‌ها رو جفت کن.",
+  "objects": [
+    {
+      "id": "curtain",
+      "layer": 1,
+      "rect": {
+        "x": 0.68,
+        "y": 0.02,
+        "w": 0.3,
+        "h": 0.24
+      },
+      "initial": "feet",
+      "states": {
+        "feet": {
+          "sprite": "party-shoes-curtain-feet",
+          "label": "پرده‌ای که از زیرش یک پا پیداست"
+        }
+      }
+    },
+    {
+      "id": "stripe-a",
+      "layer": 1,
+      "rect": {
+        "x": 0.03,
+        "y": 0.3,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-stripe-a-shoe",
+          "label": "لنگهٔ دمپایی راه‌راه، ردیف بالا"
+        },
+        "paired": {
+          "sprite": "party-shoes-stripe-a-paired",
+          "label": "دمپایی راه‌راه، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "dots-a",
+      "layer": 1,
+      "rect": {
+        "x": 0.27,
+        "y": 0.3,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-dots-a-shoe",
+          "label": "لنگهٔ کفش خال‌دار، ردیف بالا"
+        },
+        "paired": {
+          "sprite": "party-shoes-dots-a-paired",
+          "label": "کفش خال‌دار، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "boot-a",
+      "layer": 1,
+      "rect": {
+        "x": 0.51,
+        "y": 0.3,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-boot-a-shoe",
+          "label": "لنگهٔ چکمهٔ ساده، ردیف بالا"
+        },
+        "paired": {
+          "sprite": "party-shoes-boot-a-paired",
+          "label": "چکمهٔ ساده، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "bow-a",
+      "layer": 1,
+      "rect": {
+        "x": 0.75,
+        "y": 0.3,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-bow-a-shoe",
+          "label": "لنگهٔ کفش پاپیون‌دار، ردیف بالا"
+        },
+        "paired": {
+          "sprite": "party-shoes-bow-a-paired",
+          "label": "کفش پاپیون‌دار، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "lace-a",
+      "layer": 1,
+      "rect": {
+        "x": 0.03,
+        "y": 0.48,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-lace-a-shoe",
+          "label": "لنگهٔ کتانی بنددار، ردیف میانه"
+        },
+        "paired": {
+          "sprite": "party-shoes-lace-a-paired",
+          "label": "کتانی بنددار، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "stripe-b",
+      "layer": 1,
+      "rect": {
+        "x": 0.27,
+        "y": 0.48,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-stripe-b-shoe",
+          "label": "لنگهٔ دمپایی راه‌راه، ردیف میانه"
+        },
+        "paired": {
+          "sprite": "party-shoes-stripe-b-paired",
+          "label": "دمپایی راه‌راه، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "odd-a",
+      "layer": 1,
+      "rect": {
+        "x": 0.51,
+        "y": 0.48,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-odd-a-shoe",
+          "label": "لنگهٔ کفش چرمی سگک‌دار، ردیف میانه"
+        }
+      }
+    },
+    {
+      "id": "dots-b",
+      "layer": 1,
+      "rect": {
+        "x": 0.75,
+        "y": 0.48,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-dots-b-shoe",
+          "label": "لنگهٔ کفش خال‌دار، ردیف میانه"
+        },
+        "paired": {
+          "sprite": "party-shoes-dots-b-paired",
+          "label": "کفش خال‌دار، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "boot-b",
+      "layer": 1,
+      "rect": {
+        "x": 0.03,
+        "y": 0.66,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-boot-b-shoe",
+          "label": "لنگهٔ چکمهٔ ساده، ردیف پایین"
+        },
+        "paired": {
+          "sprite": "party-shoes-boot-b-paired",
+          "label": "چکمهٔ ساده، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "lace-b",
+      "layer": 1,
+      "rect": {
+        "x": 0.27,
+        "y": 0.66,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-lace-b-shoe",
+          "label": "لنگهٔ کتانی بنددار، ردیف پایین"
+        },
+        "paired": {
+          "sprite": "party-shoes-lace-b-paired",
+          "label": "کتانی بنددار، جفت شده"
+        }
+      }
+    },
+    {
+      "id": "bow-b",
+      "layer": 1,
+      "rect": {
+        "x": 0.51,
+        "y": 0.66,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "alone",
+      "states": {
+        "alone": {
+          "sprite": "party-shoes-bow-b-shoe",
+          "label": "لنگهٔ کفش پاپیون‌دار، ردیف پایین"
+        },
+        "paired": {
+          "sprite": "party-shoes-bow-b-paired",
+          "label": "کفش پاپیون‌دار، جفت شده"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "pair-stripe-a",
+      "gesture": "drag",
+      "object": "stripe-a",
+      "target": "stripe-b",
+      "label": "گذاشتن لنگهٔ دمپایی راه‌راه کنار لنگهٔ دمپایی راه‌راه دیگر",
+      "when": {
+        "object": "stripe-a",
+        "state": "alone"
+      },
+      "set": {
+        "stripe-a": "paired",
+        "stripe-b": "paired"
+      }
+    },
+    {
+      "id": "pair-stripe-b",
+      "gesture": "drag",
+      "object": "stripe-b",
+      "target": "stripe-a",
+      "label": "گذاشتن لنگهٔ دمپایی راه‌راه کنار لنگهٔ دمپایی راه‌راه دیگر",
+      "when": {
+        "object": "stripe-b",
+        "state": "alone"
+      },
+      "set": {
+        "stripe-a": "paired",
+        "stripe-b": "paired"
+      }
+    },
+    {
+      "id": "pair-dots-a",
+      "gesture": "drag",
+      "object": "dots-a",
+      "target": "dots-b",
+      "label": "گذاشتن لنگهٔ کفش خال‌دار کنار لنگهٔ کفش خال‌دار دیگر",
+      "when": {
+        "object": "dots-a",
+        "state": "alone"
+      },
+      "set": {
+        "dots-a": "paired",
+        "dots-b": "paired"
+      }
+    },
+    {
+      "id": "pair-dots-b",
+      "gesture": "drag",
+      "object": "dots-b",
+      "target": "dots-a",
+      "label": "گذاشتن لنگهٔ کفش خال‌دار کنار لنگهٔ کفش خال‌دار دیگر",
+      "when": {
+        "object": "dots-b",
+        "state": "alone"
+      },
+      "set": {
+        "dots-a": "paired",
+        "dots-b": "paired"
+      }
+    },
+    {
+      "id": "pair-bow-a",
+      "gesture": "drag",
+      "object": "bow-a",
+      "target": "bow-b",
+      "label": "گذاشتن لنگهٔ کفش پاپیون‌دار کنار لنگهٔ کفش پاپیون‌دار دیگر",
+      "when": {
+        "object": "bow-a",
+        "state": "alone"
+      },
+      "set": {
+        "bow-a": "paired",
+        "bow-b": "paired"
+      }
+    },
+    {
+      "id": "pair-bow-b",
+      "gesture": "drag",
+      "object": "bow-b",
+      "target": "bow-a",
+      "label": "گذاشتن لنگهٔ کفش پاپیون‌دار کنار لنگهٔ کفش پاپیون‌دار دیگر",
+      "when": {
+        "object": "bow-b",
+        "state": "alone"
+      },
+      "set": {
+        "bow-a": "paired",
+        "bow-b": "paired"
+      }
+    },
+    {
+      "id": "pair-lace-a",
+      "gesture": "drag",
+      "object": "lace-a",
+      "target": "lace-b",
+      "label": "گذاشتن لنگهٔ کتانی بنددار کنار لنگهٔ کتانی بنددار دیگر",
+      "when": {
+        "object": "lace-a",
+        "state": "alone"
+      },
+      "set": {
+        "lace-a": "paired",
+        "lace-b": "paired"
+      }
+    },
+    {
+      "id": "pair-lace-b",
+      "gesture": "drag",
+      "object": "lace-b",
+      "target": "lace-a",
+      "label": "گذاشتن لنگهٔ کتانی بنددار کنار لنگهٔ کتانی بنددار دیگر",
+      "when": {
+        "object": "lace-b",
+        "state": "alone"
+      },
+      "set": {
+        "lace-a": "paired",
+        "lace-b": "paired"
+      }
+    },
+    {
+      "id": "pair-boot-a",
+      "gesture": "drag",
+      "object": "boot-a",
+      "target": "boot-b",
+      "label": "گذاشتن لنگهٔ چکمهٔ ساده کنار لنگهٔ چکمهٔ ساده دیگر",
+      "when": {
+        "object": "boot-a",
+        "state": "alone"
+      },
+      "set": {
+        "boot-a": "paired",
+        "boot-b": "paired"
+      }
+    },
+    {
+      "id": "pair-boot-b",
+      "gesture": "drag",
+      "object": "boot-b",
+      "target": "boot-a",
+      "label": "گذاشتن لنگهٔ چکمهٔ ساده کنار لنگهٔ چکمهٔ ساده دیگر",
+      "when": {
+        "object": "boot-b",
+        "state": "alone"
+      },
+      "set": {
+        "boot-a": "paired",
+        "boot-b": "paired"
+      }
+    },
+    {
+      "id": "wrong-stripe-a",
+      "gesture": "drag",
+      "object": "stripe-a",
+      "target": "lace-a",
+      "label": "گذاشتن لنگهٔ دمپایی راه‌راه کنار لنگهٔ کتانی بنددار",
+      "when": {
+        "all": [
+          {
+            "object": "stripe-a",
+            "state": "alone"
+          },
+          {
+            "object": "lace-a",
+            "state": "alone"
+          }
+        ]
+      },
+      "feedback": "دمپایی: ما فقط فامیل دوریم."
+    },
+    {
+      "id": "wrong-boot-a",
+      "gesture": "drag",
+      "object": "boot-a",
+      "target": "bow-a",
+      "label": "گذاشتن لنگهٔ چکمهٔ ساده کنار لنگهٔ کفش پاپیون‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "boot-a",
+            "state": "alone"
+          },
+          {
+            "object": "bow-a",
+            "state": "alone"
+          }
+        ]
+      },
+      "feedback": "چکمه: پاپیون به من نمیاد."
+    },
+    {
+      "id": "wrong-odd-a",
+      "gesture": "drag",
+      "object": "odd-a",
+      "target": "boot-b",
+      "label": "گذاشتن لنگهٔ کفش چرمی سگک‌دار کنار لنگهٔ چکمهٔ ساده",
+      "when": {
+        "all": [
+          {
+            "object": "odd-a",
+            "state": "alone"
+          },
+          {
+            "object": "boot-b",
+            "state": "alone"
+          }
+        ]
+      },
+      "feedback": "کفش سگک‌دار: من جفتم رو پوشیدن بردن!"
+    },
+    {
+      "id": "peek",
+      "gesture": "tap",
+      "object": "curtain",
+      "label": "کنار زدن پرده",
+      "feedback": "مهمان پشت پرده: هنوز نرفتم! یه لنگه‌ام پامه."
+    }
+  ],
+  "win": {
+    "all": [
+      {
+        "object": "stripe-a",
+        "state": "paired"
+      },
+      {
+        "object": "dots-a",
+        "state": "paired"
+      },
+      {
+        "object": "bow-a",
+        "state": "paired"
+      },
+      {
+        "object": "lace-a",
+        "state": "paired"
+      },
+      {
+        "object": "boot-a",
+        "state": "paired"
+      }
+    ]
+  },
+  "hints": [
+    "به نقش و شکل هر لنگه نگاه کن. یکی هم جفتش اینجا نیست.",
+    "هر پنج جفت هم‌شکل رو روی هم بکش؛ سگک‌دار مال مهمون پشت پرده‌ست."
+  ],
+  "why": "یازده لنگه یعنی یکی تنها می‌مونه؛ جفتش هنوز پای مهمون پشت پرده بود.",
+  "joke": "مهمان: خداحافظی ما معمولاً یه ساعت طول می‌کشه!",
+  "solution": [
+    "pair-stripe-a",
+    "pair-dots-a",
+    "pair-bow-a",
+    "pair-lace-a",
+    "pair-boot-a"
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "party-photo-frame",
+  "chapter": "party",
+  "order": 4,
+  "mechanic": "frame",
+  "title": "قاب عکس",
+  "prompt": "همه رو توی قاب جا بده.",
+  "objects": [
+    {
+      "id": "frame",
+      "layer": 0,
+      "rect": {
+        "x": 0.34,
+        "y": 0.26,
+        "w": 0.44,
+        "h": 0.44
+      },
+      "initial": "small",
+      "states": {
+        "small": {
+          "sprite": "party-photo-frame-frame-small",
+          "label": "قاب عکس کوچک با دستگیره‌هایی در گوشه‌ها"
+        },
+        "medium": {
+          "sprite": "party-photo-frame-frame-medium",
+          "label": "قاب عکس متوسط با دستگیره‌هایی در گوشه‌ها",
+          "rect": {
+            "x": 0.1,
+            "y": 0.2,
+            "w": 0.7,
+            "h": 0.52
+          }
+        },
+        "big": {
+          "sprite": "party-photo-frame-frame-big",
+          "label": "قاب عکس بزرگ؛ همه داخلش هستند",
+          "rect": {
+            "x": 0.0,
+            "y": 0.05,
+            "w": 1.0,
+            "h": 0.95
+          }
+        }
+      }
+    },
+    {
+      "id": "mum",
+      "layer": 1,
+      "rect": {
+        "x": 0.52,
+        "y": 0.42,
+        "w": 0.2,
+        "h": 0.22
+      },
+      "initial": "here",
+      "states": {
+        "here": {
+          "sprite": "party-photo-frame-mum-here",
+          "label": "مامان"
+        }
+      }
+    },
+    {
+      "id": "uncle",
+      "layer": 1,
+      "rect": {
+        "x": 0.14,
+        "y": 0.42,
+        "w": 0.17,
+        "h": 0.24
+      },
+      "initial": "here",
+      "states": {
+        "here": {
+          "sprite": "party-photo-frame-uncle-here",
+          "label": "عمو"
+        }
+      }
+    },
+    {
+      "id": "aunt",
+      "layer": 1,
+      "rect": {
+        "x": 0.0,
+        "y": 0.73,
+        "w": 0.16,
+        "h": 0.26
+      },
+      "initial": "here",
+      "states": {
+        "here": {
+          "sprite": "party-photo-frame-aunt-here",
+          "label": "خاله"
+        }
+      }
+    },
+    {
+      "id": "grandpa",
+      "layer": 1,
+      "rect": {
+        "x": 0.82,
+        "y": 0.44,
+        "w": 0.17,
+        "h": 0.3
+      },
+      "initial": "here",
+      "states": {
+        "here": {
+          "sprite": "party-photo-frame-grandpa-here",
+          "label": "بابابزرگ"
+        }
+      }
+    },
+    {
+      "id": "tea",
+      "layer": 1,
+      "rect": {
+        "x": 0.4,
+        "y": 0.82,
+        "w": 0.24,
+        "h": 0.16
+      },
+      "initial": "away",
+      "states": {
+        "away": {
+          "sprite": "party-photo-frame-tea-away",
+          "label": "سینی چای روی زمین"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "grow",
+      "gesture": "scale",
+      "object": "frame",
+      "label": "بزرگ کردن قاب",
+      "when": {
+        "object": "frame",
+        "state": "small"
+      },
+      "set": {
+        "frame": "medium"
+      },
+      "feedback": "عمو: منم اومدم تو!"
+    },
+    {
+      "id": "grow-more",
+      "gesture": "scale",
+      "object": "frame",
+      "label": "بزرگ کردن قاب",
+      "when": {
+        "object": "frame",
+        "state": "medium"
+      },
+      "set": {
+        "frame": "big"
+      }
+    },
+    {
+      "id": "tilt",
+      "gesture": "rotate",
+      "object": "frame",
+      "label": "کج کردن قاب",
+      "feedback": "مامان: کج نکن، همه سُر خوردیم!"
+    },
+    {
+      "id": "push-aunt",
+      "gesture": "drag",
+      "object": "aunt",
+      "target": "frame",
+      "label": "هل دادن خاله به داخل قاب",
+      "feedback": "خاله: جا نیست! من نصفه توی عکس نمی‌افتم."
+    },
+    {
+      "id": "push-grandpa",
+      "gesture": "drag",
+      "object": "grandpa",
+      "target": "frame",
+      "label": "هل دادن بابابزرگ به داخل قاب",
+      "feedback": "بابابزرگ: جا نیست! من نصفه توی عکس نمی‌افتم."
+    },
+    {
+      "id": "tap-tea",
+      "gesture": "tap",
+      "object": "tea",
+      "label": "برداشتن سینی چای",
+      "feedback": "چای: من آخرین لحظه می‌رسم."
+    }
+  ],
+  "win": {
+    "object": "frame",
+    "state": "big"
+  },
+  "hints": [
+    "آدم‌ها جا به جا نمی‌شن. چی رو می‌شه تغییر داد؟",
+    "گوشهٔ قاب رو بکش تا قاب بزرگ بشه."
+  ],
+  "why": "به‌جای فشار دادن آدم‌ها، خود قاب بزرگ شد.",
+  "joke": "همون لحظه یکی با سینی چای رسید: من نیفتادم!",
+  "solution": [
+    "grow",
+    "grow-more"
+  ]
+}
