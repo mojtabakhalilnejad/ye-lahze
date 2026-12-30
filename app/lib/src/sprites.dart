@@ -4,6 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
 
+/// Draws one sprite id to fill the box it is given.
+typedef SpriteBuilder = Widget Function(String sprite);
+
+Widget placeholderSprite(String sprite) =>
+    CustomPaint(painter: SpritePainter(sprite));
+
 /// Placeholder drawings for the synthetic demo sprites. An unknown sprite is
 /// drawn as a plain box, so a missing picture is visible but never fatal.
 class SpritePainter extends CustomPainter {
