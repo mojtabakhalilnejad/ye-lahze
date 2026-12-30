@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "school-missing-letter",
   "chapter": "school",
-  "order": 4,
+  "order": 2,
   "mechanic": "language",
   "title": "جملهٔ ناقص",
   "prompt": "جمله رو با نقاشی کنارش جور کن.",

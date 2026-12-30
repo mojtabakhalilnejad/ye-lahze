@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "party-tea",
   "chapter": "party",
-  "order": 1,
+  "order": 2,
   "mechanic": "combine",
   "title": "چای مهمونی",
   "prompt": "چای مهمون رو شیرین کن.",

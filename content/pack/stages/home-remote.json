@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "home-remote",
   "chapter": "home",
-  "order": 2,
+  "order": 3,
   "mechanic": "spatial",
   "title": "کنترل قهر",
   "prompt": "کنترل کار نمی‌کنه. آشتیش بده.",

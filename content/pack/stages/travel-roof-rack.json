@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "travel-roof-rack",
   "chapter": "travel",
-  "order": 1,
+  "order": 2,
   "mechanic": "order",
   "title": "باربند",
   "prompt": "بارها رو بچین که چیزی له نشه.",

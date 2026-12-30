@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "school-heavy-bag",
   "chapter": "school",
-  "order": 6,
+  "order": 5,
   "mechanic": "search",
   "title": "کیف سنگین",
   "prompt": "فقط وسایل شنبه رو توی کیف نگه دار.",

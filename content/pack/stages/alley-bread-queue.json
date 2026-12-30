@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "alley-bread-queue",
   "chapter": "alley",
-  "order": 5,
+  "order": 6,
   "mechanic": "order",
   "title": "نوبت کیه؟",
   "prompt": "صف نونوایی رو درست کن. پیشخون سمت راسته.",

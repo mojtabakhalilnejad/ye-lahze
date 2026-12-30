@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "home-cockroach",
   "chapter": "home",
-  "order": 4,
+  "order": 6,
   "mechanic": "spatial",
   "title": "فرار سوسک",
   "prompt": "راه سوسک رو تا چاهک باز کن.",

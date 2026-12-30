@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "party-photo-frame",
   "chapter": "party",
-  "order": 4,
+  "order": 6,
   "mechanic": "frame",
   "title": "قاب عکس",
   "prompt": "همه رو توی قاب جا بده.",
@@ -11,10 +11,10 @@
       "id": "frame",
       "layer": 0,
       "rect": {
-        "x": 0.34,
-        "y": 0.26,
-        "w": 0.44,
-        "h": 0.44
+        "x": 0.36,
+        "y": 0.3,
+        "w": 0.42,
+        "h": 0.42
       },
       "initial": "small",
       "states": {
@@ -24,23 +24,77 @@
         },
         "medium": {
           "sprite": "party-photo-frame-frame-medium",
-          "label": "قاب عکس متوسط با دستگیره‌هایی در گوشه‌ها",
+          "label": "قاب عکس متوسط",
           "rect": {
-            "x": 0.1,
-            "y": 0.2,
-            "w": 0.7,
+            "x": 0.22,
+            "y": 0.24,
+            "w": 0.58,
             "h": 0.52
           }
         },
-        "big": {
-          "sprite": "party-photo-frame-frame-big",
-          "label": "قاب عکس بزرگ؛ همه داخلش هستند",
+        "tall": {
+          "sprite": "party-photo-frame-frame-tall",
+          "label": "قاب عکس بلند و باریک",
+          "rect": {
+            "x": 0.2,
+            "y": 0.06,
+            "w": 0.6,
+            "h": 0.84
+          }
+        },
+        "wide": {
+          "sprite": "party-photo-frame-frame-wide",
+          "label": "قاب عکس پهن؛ همه داخلش هستند",
           "rect": {
             "x": 0.0,
-            "y": 0.05,
+            "y": 0.22,
             "w": 1.0,
-            "h": 0.95
+            "h": 0.6
           }
+        }
+      }
+    },
+    {
+      "id": "clock",
+      "layer": 2,
+      "rect": {
+        "x": 0.66,
+        "y": 0.02,
+        "w": 0.2,
+        "h": 0.17
+      },
+      "initial": "wall",
+      "states": {
+        "wall": {
+          "sprite": "party-photo-frame-clock-wall",
+          "label": "ساعت دیواری، درست بالای قاب"
+        },
+        "table": {
+          "sprite": "party-photo-frame-clock-table",
+          "label": "ساعت کنار گذاشته شده",
+          "rect": {
+            "x": 0.68,
+            "y": 0.84,
+            "w": 0.2,
+            "h": 0.15
+          }
+        }
+      }
+    },
+    {
+      "id": "shelf",
+      "layer": 1,
+      "rect": {
+        "x": 0.64,
+        "y": 0.82,
+        "w": 0.34,
+        "h": 0.18
+      },
+      "initial": "wood",
+      "states": {
+        "wood": {
+          "sprite": "party-photo-frame-shelf-wood",
+          "label": "میز کوچک خالی"
         }
       }
     },
@@ -48,7 +102,7 @@
       "id": "mum",
       "layer": 1,
       "rect": {
-        "x": 0.52,
+        "x": 0.54,
         "y": 0.42,
         "w": 0.2,
         "h": 0.22
@@ -65,8 +119,8 @@
       "id": "uncle",
       "layer": 1,
       "rect": {
-        "x": 0.14,
-        "y": 0.42,
+        "x": 0.26,
+        "y": 0.44,
         "w": 0.17,
         "h": 0.24
       },
@@ -83,15 +137,15 @@
       "layer": 1,
       "rect": {
         "x": 0.0,
-        "y": 0.73,
-        "w": 0.16,
-        "h": 0.26
+        "y": 0.4,
+        "w": 0.17,
+        "h": 0.3
       },
       "initial": "here",
       "states": {
         "here": {
           "sprite": "party-photo-frame-aunt-here",
-          "label": "خاله"
+          "label": "خاله، دست‌هایش باز"
         }
       }
     },
@@ -99,8 +153,8 @@
       "id": "grandpa",
       "layer": 1,
       "rect": {
-        "x": 0.82,
-        "y": 0.44,
+        "x": 0.83,
+        "y": 0.4,
         "w": 0.17,
         "h": 0.3
       },
@@ -116,10 +170,10 @@
       "id": "tea",
       "layer": 1,
       "rect": {
-        "x": 0.4,
-        "y": 0.82,
+        "x": 0.06,
+        "y": 0.84,
         "w": 0.24,
-        "h": 0.16
+        "h": 0.15
       },
       "initial": "away",
       "states": {
@@ -146,40 +200,107 @@
       "feedback": "عمو: منم اومدم تو!"
     },
     {
+      "id": "grow-blocked",
+      "gesture": "scale",
+      "object": "frame",
+      "label": "بزرگ کردن قاب",
+      "when": {
+        "all": [
+          {
+            "object": "frame",
+            "state": "medium"
+          },
+          {
+            "object": "clock",
+            "state": "wall"
+          }
+        ]
+      },
+      "feedback": "ساعت: آخ! من اینجا آویزونم، کجا می‌آی؟"
+    },
+    {
       "id": "grow-more",
       "gesture": "scale",
       "object": "frame",
       "label": "بزرگ کردن قاب",
       "when": {
-        "object": "frame",
-        "state": "medium"
+        "all": [
+          {
+            "object": "frame",
+            "state": "medium"
+          },
+          {
+            "object": "clock",
+            "state": "table"
+          }
+        ]
       },
       "set": {
-        "frame": "big"
+        "frame": "tall"
+      },
+      "feedback": "قاب: قد کشیدم. ولی خاله و بابابزرگ هنوز بیرونن."
+    },
+    {
+      "id": "move-clock",
+      "gesture": "drag",
+      "object": "clock",
+      "target": "shelf",
+      "label": "گذاشتن ساعت روی میز",
+      "when": {
+        "object": "clock",
+        "state": "wall"
+      },
+      "set": {
+        "clock": "table"
       }
     },
     {
-      "id": "tilt",
+      "id": "turn",
       "gesture": "rotate",
       "object": "frame",
-      "label": "کج کردن قاب",
-      "feedback": "مامان: کج نکن، همه سُر خوردیم!"
+      "label": "چرخاندن قاب",
+      "when": {
+        "object": "frame",
+        "state": "tall"
+      },
+      "set": {
+        "frame": "wide"
+      }
+    },
+    {
+      "id": "turn-early",
+      "gesture": "rotate",
+      "object": "frame",
+      "label": "چرخاندن قاب",
+      "when": {
+        "any": [
+          {
+            "object": "frame",
+            "state": "small"
+          },
+          {
+            "object": "frame",
+            "state": "medium"
+          }
+        ]
+      },
+      "feedback": "مامان: هنوز کوچیکه، بچرخونیش همه سُر می‌خوریم!"
     },
     {
       "id": "push-aunt",
       "gesture": "drag",
       "object": "aunt",
-      "target": "frame",
-      "label": "هل دادن خاله به داخل قاب",
-      "feedback": "خاله: جا نیست! من نصفه توی عکس نمی‌افتم."
+      "target": "mum",
+      "label": "هل دادن خاله به وسط",
+      "feedback": "خاله: جا نیست! مامان رو له می‌کنی."
     },
     {
       "id": "push-grandpa",
       "gesture": "drag",
       "object": "grandpa",
-      "target": "frame",
-      "label": "هل دادن بابابزرگ به داخل قاب",
-      "feedback": "بابابزرگ: جا نیست! من نصفه توی عکس نمی‌افتم."
+      "target": "mum",
+      "label": "هل دادن بابابزرگ به وسط",
+      "feedback": "بابابزرگ: جا نیست! مامان رو له می‌کنی."
     },
     {
       "id": "tap-tea",
@@ -191,16 +312,18 @@
   ],
   "win": {
     "object": "frame",
-    "state": "big"
+    "state": "wide"
   },
   "hints": [
-    "آدم‌ها جا به جا نمی‌شن. چی رو می‌شه تغییر داد؟",
-    "گوشهٔ قاب رو بکش تا قاب بزرگ بشه."
+    "آدم‌ها کنار هم ایستادن، نه روی هم. قاب باید به کدوم طرف جا داشته باشه؟",
+    "قاب رو بزرگ کن، ساعت رو بردار، باز بزرگش کن و بعد بچرخونش."
   ],
-  "why": "به‌جای فشار دادن آدم‌ها، خود قاب بزرگ شد.",
+  "why": "بزرگ کردن کافی نبود؛ آدم‌ها در عرض ایستاده بودن، پس قاب باید پهن می‌شد.",
   "joke": "همون لحظه یکی با سینی چای رسید: من نیفتادم!",
   "solution": [
     "grow",
-    "grow-more"
+    "move-clock",
+    "grow-more",
+    "turn"
   ]
 }

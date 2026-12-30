@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "alley-push-car",
   "chapter": "alley",
-  "order": 6,
+  "order": 5,
   "mechanic": "spatial",
   "title": "هُل بده",
   "prompt": "ماشین تکون نمی‌خوره!",

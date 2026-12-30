@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "home-dad-sleeping",
   "chapter": "home",
-  "order": 3,
+  "order": 4,
   "mechanic": "order",
   "title": "بابا خوابه",
   "prompt": "کانال رو عوض کن، بابا بیدار نشه.",

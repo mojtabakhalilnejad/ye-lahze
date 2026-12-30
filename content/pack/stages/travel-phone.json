@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "travel-phone",
   "chapter": "travel",
-  "order": 4,
+  "order": 3,
   "mechanic": "order",
   "title": "تلفن راه دور",
   "prompt": "به مامان زنگ بزن.",

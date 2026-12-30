@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "home-close-the-shir",
   "chapter": "home",
-  "order": 6,
+  "order": 5,
   "mechanic": "language",
   "title": "شیر رو ببند",
   "prompt": "شیر داره چکه می‌کنه. ببندش!",
@@ -92,8 +92,18 @@
         "w": 0.2,
         "h": 0.14
       },
-      "initial": "free",
+      "initial": "held",
       "states": {
+        "held": {
+          "sprite": "clip-sock",
+          "label": "گیره لباس که یک جوراب را روی بند نگه داشته",
+          "rect": {
+            "x": 0.06,
+            "y": 0.5,
+            "w": 0.24,
+            "h": 0.24
+          }
+        },
         "free": {
           "sprite": "clip",
           "label": "گیره لباس روی میز"
@@ -102,9 +112,56 @@
           "hidden": true
         }
       }
+    },
+    {
+      "id": "sock",
+      "layer": 0,
+      "rect": {
+        "x": 0.06,
+        "y": 0.66,
+        "w": 0.18,
+        "h": 0.1
+      },
+      "initial": "none",
+      "states": {
+        "none": {
+          "hidden": true
+        },
+        "dropped": {
+          "sprite": "sock-floor",
+          "label": "جوراب افتاده"
+        }
+      }
     }
   ],
   "actions": [
+    {
+      "id": "take-clip",
+      "gesture": "tap",
+      "object": "clip",
+      "label": "برداشتن گیره",
+      "when": {
+        "object": "clip",
+        "state": "held"
+      },
+      "set": {
+        "clip": "free",
+        "sock": "dropped"
+      },
+      "feedback": "جوراب: ولم کردی؟! خیس نبودم که هنوز..."
+    },
+    {
+      "id": "clip-held",
+      "gesture": "drag",
+      "object": "clip",
+      "target": "milk",
+      "label": "بردن گیره به پاکت شیر",
+      "when": {
+        "object": "clip",
+        "state": "held"
+      },
+      "feedback": "گیره: دستم بنده، جورابه می‌افته!"
+    },
     {
       "id": "turn-tap",
       "gesture": "rotate",
@@ -118,7 +175,11 @@
       "object": "clip",
       "target": "tap",
       "label": "بردن گیره به شیر آب",
-      "feedback": "شیر آب: گیره برای چی؟ من که چکه نمی‌کنم."
+      "feedback": "شیر آب: گیره برای چی؟ من که چکه نمی‌کنم.",
+      "when": {
+        "object": "clip",
+        "state": "free"
+      }
     },
     {
       "id": "clip-lion",
@@ -126,7 +187,11 @@
       "object": "clip",
       "target": "lion",
       "label": "بردن گیره به شیر عروسکی",
-      "feedback": "شیر جنگل: با دماغ من شوخی نکن!"
+      "feedback": "شیر جنگل: با دماغ من شوخی نکن!",
+      "when": {
+        "object": "clip",
+        "state": "free"
+      }
     },
     {
       "id": "clip-milk",
@@ -138,6 +203,10 @@
         "clip": "used",
         "milk": "clipped",
         "puddle": "still"
+      },
+      "when": {
+        "object": "clip",
+        "state": "free"
       }
     }
   ],
@@ -147,11 +216,12 @@
   },
   "hints": [
     "توی فارسی چند جور «شیر» داریم. زیر کدومشون خیس شده؟",
-    "لکه روی میز سفیده! با گیره، گوشه پاکت رو ببند."
+    "اول گیره رو از جوراب بگیر، بعد گوشهٔ پاکت شیر رو باهاش ببند."
   ],
   "why": "لکه سفید بود، نه بی‌رنگ؛ پس شیری که چکه می‌کرد شیرِ خوردنی بود، نه شیر آب.",
   "joke": "شیر جنگل: خیالم راحت شد، فکر کردم با منید!",
   "solution": [
+    "take-clip",
     "clip-milk"
   ]
 }

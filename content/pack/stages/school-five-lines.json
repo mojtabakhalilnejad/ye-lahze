@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "school-five-lines",
   "chapter": "school",
-  "order": 2,
+  "order": 4,
   "mechanic": "combine",
   "title": "پنج خط مشق",
   "prompt": "پنج خط بنویس. وقتِ یه خط نوشتن داری!",

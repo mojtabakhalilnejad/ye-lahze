@@ -4,56 +4,64 @@ from itertools import permutations
 from dsl import *
 
 # 13
-s = Stage("alley-double-ball", "alley", 1, "combine", "توپ دولایه", "باد توپ رو می‌بره. سنگینش کن.")
+s = Stage("alley-double-ball", "alley", 3, "combine", "توپ دولایه", "باد توپ رو می‌بره. سنگینش کن.")
 s.obj("chalk", 0, R(0.06, 0.04, 0.4, 0.3), {"drawing": S("نقاشی گچی روی دیوار: برش توپی که دو پوسته روی هم دارد")})
 s.obj("wind", 1, R(0.62, 0.06, 0.32, 0.22), {"blowing": S("باد با لپ‌های پرباد فوت می‌کند"), "tired": S("باد نفسش گرفته")})
-s.obj("good", 1, R(0.14, 0.54, 0.3, 0.24), {
+s.obj("good", 1, R(0.14, 0.52, 0.3, 0.24), {
     "light": S("توپ پلاستیکی سالم که باد تکانش می‌دهد"), "double": S("توپ دولایه، محکم روی زمین")})
-s.obj("torn", 2, R(0.6, 0.6, 0.26, 0.2), {"flat": S("توپ کهنه با یک شکاف باز"), "used": HIDDEN})
-s.obj("stone", 2, R(0.4, 0.84, 0.2, 0.13), {"idle": S("یک سنگ")})
-s.act("wrap", DRAG, "torn", "کشیدن توپ کهنه روی توپ سالم", target="good",
+s.obj("torn", 2, R(0.6, 0.54, 0.26, 0.2), {
+    "flat": S("توپ کهنه با یک سوراخ کوچک"), "cut": S("توپ کهنه که تا نصف قاچ خورده و دهانه‌اش باز است"), "used": HIDDEN})
+s.obj("scissors", 2, R(0.68, 0.82, 0.24, 0.14), {"idle": S("قیچی")})
+s.obj("stone", 2, R(0.3, 0.83, 0.2, 0.13), {"idle": S("یک سنگ")})
+s.act("cut", DRAG, "scissors", "بردن قیچی روی توپ کهنه", target="torn", when=is_("torn", "flat"), set={"torn": "cut"})
+s.act("cut-good", DRAG, "scissors", "بردن قیچی روی توپ سالم", target="good", when=is_("good", "light"),
+      fb="توپ سالم: من رو پاره کنی، با چی بازی کنیم؟")
+s.act("wrap", DRAG, "torn", "کشیدن توپ کهنه روی توپ سالم", target="good", when=is_("torn", "cut"),
       set={"torn": "used", "good": "double", "wind": "tired"})
-s.act("stuff", DRAG, "good", "فرو کردن توپ سالم در توپ کهنه", target="torn", fb="توپ کهنه: من باید بیام روی تو، نه تو توی من با این هیکل!")
+s.act("wrap-early", DRAG, "torn", "کشیدن توپ کهنه روی توپ سالم", target="good", when=is_("torn", "flat"),
+      fb="توپ کهنه: با این سوراخ فسقلی که تو توی من نمی‌ری!")
 s.act("stone-ball", DRAG, "stone", "گذاشتن سنگ روی توپ", target="good", fb="بچه‌ها: با سنگ که نمی‌شه شوت زد!")
 s.act("kick", TAP, "good", "شوت کردن توپ", when=is_("good", "light"), fb="توپ رفت خونهٔ همسایه... و برگشت.")
 s.end(is_("good", "double"),
       ["نقاشی روی دیوار رو ببین. توپِ توی نقاشی چند تا پوسته داره؟",
-       "توپ کهنهٔ پاره رو بکش روی توپ سالم."],
-      "توپ دولایه: پوستهٔ توپ پاره رو روی توپ سالم می‌کشیدن تا سنگین و محکم بشه.",
+       "توپ کهنه رو با قیچی باز کن، بعد بکشش روی توپ سالم."],
+      "توپ دولایه: توپ پاره رو قاچ می‌کردن و روی توپ سالم می‌کشیدن تا سنگین و محکم بشه.",
       "باد: من دیگه حریف این نمی‌شم!",
-      ["wrap"])
+      ["cut", "wrap"])
 
 # 14
 s = Stage("alley-small-goal", "alley", 2, "spatial", "گل کوچیک", "دو تا دروازه رو هم‌اندازه کن.")
 s.obj("steps", 0, R(0.02, 0.84, 0.96, 0.12), {
-    "prints": S("رد کفش روی زمین: بین آجرهای دروازهٔ چپ چهار قدم و دروازهٔ راست سه قدم")})
-s.obj("keeper", 1, R(0.38, 0.1, 0.24, 0.28), {"waiting": S("دروازه‌بان منتظر است")})
-# left goal: outer brick at x=.02 (4 steps) or .18 (3); right goal: .66 (3) or .82 (4)
-for oid, side, outer, inner, start in [("left", "چپ", 0.02, 0.18, "outer"), ("right", "راست", 0.82, 0.66, "inner")]:
-    for spot, x in [("outer", outer), ("inner", inner)]:
-        s.obj(f"mark-{oid}-{spot}", 0, R(x, 0.55, 0.16, 0.14), {
-            "chalk": S(f"جای پای گچی {'بیرونی' if spot == 'outer' else 'داخلی'} دروازهٔ {side}")})
-    s.obj(f"brick-{oid}", 1, R(outer, 0.55, 0.16, 0.14), {
-        "outer": S(f"آجر دروازهٔ {side}؛ دهانه چهار قدم", sprite="brick"),
-        "inner": S(f"آجر دروازهٔ {side}؛ دهانه سه قدم", rect=R(inner, 0.55, 0.16, 0.14), sprite="brick")},
-        initial=start)
-    other = "inner" if start == "outer" else "outer"
-    for frm, to, verb in [(start, other, "یک قدم تنگ‌تر کردن" if other == "inner" else "یک قدم بازتر کردن")]:
-        s.act(f"{oid}-{to}", DRAG, f"brick-{oid}", f"{verb} دروازهٔ {side}", target=f"mark-{oid}-{to}",
-              when=is_(f"brick-{oid}", frm), set={f"brick-{oid}": to})
-    s.act(f"brick-{oid}-keeper", DRAG, f"brick-{oid}", f"دادن آجر دروازهٔ {side} به دروازه‌بان", target="keeper",
-          fb="دروازه‌بان: من آجر نمی‌گیرم، توپ می‌گیرم!")
+    "prints": S("رد کفش روی زمین: بین آجرهای دروازهٔ چپ چهار قدم و دروازهٔ راست دو قدم")})
+s.obj("keeper", 1, R(0.38, 0.06, 0.24, 0.26), {"waiting": S("دروازه‌بان منتظر است")})
+s.obj("wall", 1, R(0.82, 0.4, 0.17, 0.4), {"brick": S("دیوار، چسبیده به آجر دروازهٔ راست")})
+s.obj("right", 1, R(0.64, 0.6, 0.16, 0.14), {"fixed": S("آجر دروازهٔ راست؛ دهانه دو قدم")})
+s.obj("cat", 2, R(0.02, 0.4, 0.18, 0.18), {"asleep": S("گربه روی آجر دروازهٔ چپ لم داده و خوابیده"), "gone": HIDDEN})
+SPOTS = [("four", 0.02, "چهار"), ("three", 0.2, "سه"), ("two", 0.38, "دو")]
+for name, x, n in SPOTS:
+    s.obj(f"mark-{name}", 0, R(x, 0.6, 0.16, 0.14), {"chalk": S(f"جای پای گچی برای دهانهٔ {n} قدم")})
+s.obj("brick", 1, R(0.02, 0.6, 0.16, 0.14), {
+    name: S(f"آجر دروازهٔ چپ؛ دهانه {n} قدم", rect=R(x, 0.6, 0.16, 0.14), sprite="brick") for name, x, n in SPOTS},
+    initial="four")
+s.act("shoo", TAP, "cat", "بلند کردن گربه", set={"cat": "gone"}, fb="گربه: باشه، ولی گل بخورید دلم خنک می‌شه.")
+gone = is_("cat", "gone")
+for frm, to, verb in [("four", "three", "تنگ‌تر کردن"), ("three", "two", "تنگ‌تر کردن"), ("three", "four", "بازتر کردن")]:
+    s.act(f"move-{frm}-{to}", DRAG, "brick", f"یک قدم {verb} دروازهٔ چپ", target=f"mark-{to}",
+          when=all_(is_("brick", frm), gone), set={"brick": to})
+s.act("under-cat", DRAG, "brick", "یک قدم تنگ‌تر کردن دروازهٔ چپ", target="mark-three",
+      when=all_(is_("brick", "four"), not_(gone)), fb="گربه: من رو با آجر جابه‌جا نکن! اول بلندم کن.")
+s.act("widen-right", DRAG, "right", "یک قدم بازتر کردن دروازهٔ راست", target="wall",
+      fb="دیوار: من از جام تکون نمی‌خورم. اون طرف رو کاری کن.")
 s.act("tap-keeper", TAP, "keeper", "زدن روی دروازه‌بان", fb="دروازه‌بان: خودش تنگ شده بود، به من چه!")
-s.end(any_(all_(is_("brick-left", "outer"), is_("brick-right", "outer")),
-           all_(is_("brick-left", "inner"), is_("brick-right", "inner"))),
-      ["دروازه‌ها رو با چی اندازه گرفتن؟ رد کفش‌ها رو بشمر.",
-       "یکی از آجرها رو یه قدم جابه‌جا کن تا هر دو دهانه هم‌قدم بشن."],
-      "یک دروازه چهار قدم بود و دیگری سه قدم؛ با یک قدم برابر شدن.",
-      "دروازه‌بانِ دروازهٔ تنگ‌تر: من همینو می‌خوام!",
-      ["right-outer"])
+s.end(is_("brick", "two"),
+      ["رد کفش‌ها رو بشمر. کدوم دروازه می‌تونه عوض بشه؟",
+       "دروازهٔ راست به دیوار چسبیده. گربه رو بلند کن و آجر چپ رو دو قدم بیار تو."],
+      "دروازهٔ راست جا نداشت بزرگ بشه؛ پس چپی باید از چهار قدم به دو قدم می‌رسید.",
+      "دروازه‌بانِ چپ: آخیش، کارم نصف شد!",
+      ["shoo", "move-four-three", "move-three-two"])
 
 # 17
-s = Stage("alley-bread-queue", "alley", 5, "order", "نوبت کیه؟", "صف نونوایی رو درست کن. پیشخون سمت راسته.")
+s = Stage("alley-bread-queue", "alley", 6, "order", "نوبت کیه؟", "صف نونوایی رو درست کن. پیشخون سمت راسته.")
 SLOTS = [("p1", 0.03, "اول از چپ"), ("p2", 0.22, "دوم از چپ"), ("p3", 0.41, "سوم از چپ"), ("p4", 0.6, "چهارم از چپ")]
 PEOPLE = {  # id -> (name, speech, start)
     "first": ("خانم زنبیل‌دار", "من اولم", "p2"),
@@ -85,7 +93,7 @@ s.end(all_(is_("first", "p4"), is_("glasses", "p3"), is_("after", "p2"), is_("la
 s.tail["solution"] = ["swap-first-p2-last-p3", "swap-after-p1-last-p2", "swap-first-p3-glasses-p4"]
 
 # 18
-s = Stage("alley-push-car", "alley", 6, "spatial", "هُل بده", "ماشین تکون نمی‌خوره!")
+s = Stage("alley-push-car", "alley", 5, "spatial", "هُل بده", "ماشین تکون نمی‌خوره!")
 s.obj("front-zone", 0, R(0.0, 0.3, 0.4, 0.68), {"road": S("جلوی ماشین")})
 s.obj("rear-zone", 0, R(0.6, 0.3, 0.4, 0.68), {"road": S("پشت ماشین")})
 s.obj("car", 1, R(0.3, 0.02, 0.4, 0.24), {"stuck": S("ماشین وسط کوچه مانده"), "going": S("ماشین راه افتاده")})
@@ -125,7 +133,7 @@ s.end(is_("car", "going"),
       ["front-one-rear", "front-two-rear-go"])
 
 # 19
-s = Stage("party-tea", "party", 1, "combine", "چای مهمونی", "چای مهمون رو شیرین کن.")
+s = Stage("party-tea", "party", 2, "combine", "چای مهمونی", "چای مهمون رو شیرین کن.")
 s.obj("bowl", 1, R(0.06, 0.2, 0.3, 0.22), {"empty": S("قندان خالی")})
 s.obj("glass", 1, R(0.62, 0.22, 0.24, 0.3), {
     "bitter": S("استکان چای بدون قند"), "sweet": S("استکان چای شیرین‌شده")})
@@ -147,7 +155,7 @@ s.end(is_("glass", "sweet"),
       ["lift", "sweeten"])
 
 # 20
-s = Stage("party-shoes", "party", 2, "search", "کفش جلوی در", "لنگه‌ها رو جفت کن.")
+s = Stage("party-shoes", "party", 3, "search", "کفش جلوی در", "لنگه‌ها رو جفت کن.")
 pairs = [("stripe", "دمپایی راه‌راه"), ("dots", "کفش خال‌دار"), ("bow", "کفش پاپیون‌دار"),
          ("lace", "کتانی بنددار"), ("boot", "چکمهٔ ساده")]
 cells = [(x, y) for y in (0.3, 0.48, 0.66) for x in (0.03, 0.27, 0.51, 0.75)]
@@ -181,37 +189,42 @@ s.end(all_(*[is_(f"{k}-a", "paired") for k, _ in pairs]),
       [f"pair-{k}-a" for k, _ in pairs])
 
 # 22
-s = Stage("party-photo-frame", "party", 4, "frame", "قاب عکس", "همه رو توی قاب جا بده.")
-s.obj("frame", 0, R(0.34, 0.26, 0.44, 0.44), {
+s = Stage("party-photo-frame", "party", 6, "frame", "قاب عکس", "همه رو توی قاب جا بده.")
+s.obj("frame", 0, R(0.36, 0.3, 0.42, 0.42), {
     "small": S("قاب عکس کوچک با دستگیره‌هایی در گوشه‌ها"),
-    "medium": S("قاب عکس متوسط با دستگیره‌هایی در گوشه‌ها", rect=R(0.1, 0.2, 0.7, 0.52)),
-    "big": S("قاب عکس بزرگ؛ همه داخلش هستند", rect=R(0.0, 0.05, 1.0, 0.95))})
-people = [  # id, name, rect, state of frame from which they are inside
-    ("mum", "مامان", R(0.52, 0.42, 0.2, 0.22), "small"),
-    ("uncle", "عمو", R(0.14, 0.42, 0.17, 0.24), "medium"),
-    ("aunt", "خاله", R(0.0, 0.73, 0.16, 0.26), "big"),
-    ("grandpa", "بابابزرگ", R(0.82, 0.44, 0.17, 0.3), "big"),
-]
-for oid, name, rect, _ in people:
+    "medium": S("قاب عکس متوسط", rect=R(0.22, 0.24, 0.58, 0.52)),
+    "tall": S("قاب عکس بلند و باریک", rect=R(0.2, 0.06, 0.6, 0.84)),
+    "wide": S("قاب عکس پهن؛ همه داخلش هستند", rect=R(0.0, 0.22, 1.0, 0.6))})
+s.obj("clock", 2, R(0.66, 0.02, 0.2, 0.17), {
+    "wall": S("ساعت دیواری، درست بالای قاب"),
+    "table": S("ساعت کنار گذاشته شده", rect=R(0.68, 0.84, 0.2, 0.15))})
+s.obj("shelf", 1, R(0.64, 0.82, 0.34, 0.18), {"wood": S("میز کوچک خالی")})
+for oid, name, rect in [("mum", "مامان", R(0.54, 0.42, 0.2, 0.22)), ("uncle", "عمو", R(0.26, 0.44, 0.17, 0.24)),
+                        ("aunt", "خاله، دست‌هایش باز", R(0.0, 0.4, 0.17, 0.3)),
+                        ("grandpa", "بابابزرگ", R(0.83, 0.4, 0.17, 0.3))]:
     s.obj(oid, 1, rect, {"here": S(name)})
-s.obj("tea", 1, R(0.4, 0.82, 0.24, 0.16), {"away": S("سینی چای روی زمین")})
-s.act("grow", SCALE, "frame", "بزرگ کردن قاب", when=is_("frame", "small"), set={"frame": "medium"},
-      fb="عمو: منم اومدم تو!")
-s.act("grow-more", SCALE, "frame", "بزرگ کردن قاب", when=is_("frame", "medium"), set={"frame": "big"})
-s.act("tilt", ROTATE, "frame", "کج کردن قاب", fb="مامان: کج نکن، همه سُر خوردیم!")
-for oid, name, _, _ in people[2:]:
-    s.act(f"push-{oid}", DRAG, oid, f"هل دادن {name} به داخل قاب", target="frame",
-          fb=f"{name}: جا نیست! من نصفه توی عکس نمی‌افتم.")
+s.obj("tea", 1, R(0.06, 0.84, 0.24, 0.15), {"away": S("سینی چای روی زمین")})
+s.act("grow", SCALE, "frame", "بزرگ کردن قاب", when=is_("frame", "small"), set={"frame": "medium"}, fb="عمو: منم اومدم تو!")
+s.act("grow-blocked", SCALE, "frame", "بزرگ کردن قاب", when=all_(is_("frame", "medium"), is_("clock", "wall")),
+      fb="ساعت: آخ! من اینجا آویزونم، کجا می‌آی؟")
+s.act("grow-more", SCALE, "frame", "بزرگ کردن قاب", when=all_(is_("frame", "medium"), is_("clock", "table")), set={"frame": "tall"},
+      fb="قاب: قد کشیدم. ولی خاله و بابابزرگ هنوز بیرونن.")
+s.act("move-clock", DRAG, "clock", "گذاشتن ساعت روی میز", target="shelf", when=is_("clock", "wall"), set={"clock": "table"})
+s.act("turn", ROTATE, "frame", "چرخاندن قاب", when=is_("frame", "tall"), set={"frame": "wide"})
+s.act("turn-early", ROTATE, "frame", "چرخاندن قاب", when=any_(is_("frame", "small"), is_("frame", "medium")),
+      fb="مامان: هنوز کوچیکه، بچرخونیش همه سُر می‌خوریم!")
+for oid, name in [("aunt", "خاله"), ("grandpa", "بابابزرگ")]:
+    s.act(f"push-{oid}", DRAG, oid, f"هل دادن {name} به وسط", target="mum", fb=f"{name}: جا نیست! مامان رو له می‌کنی.")
 s.act("tap-tea", TAP, "tea", "برداشتن سینی چای", fb="چای: من آخرین لحظه می‌رسم.")
-s.end(is_("frame", "big"),
-      ["آدم‌ها جا به جا نمی‌شن. چی رو می‌شه تغییر داد؟",
-       "گوشهٔ قاب رو بکش تا قاب بزرگ بشه."],
-      "به‌جای فشار دادن آدم‌ها، خود قاب بزرگ شد.",
+s.end(is_("frame", "wide"),
+      ["آدم‌ها کنار هم ایستادن، نه روی هم. قاب باید به کدوم طرف جا داشته باشه؟",
+       "قاب رو بزرگ کن، ساعت رو بردار، باز بزرگش کن و بعد بچرخونش."],
+      "بزرگ کردن کافی نبود؛ آدم‌ها در عرض ایستاده بودن، پس قاب باید پهن می‌شد.",
       "همون لحظه یکی با سینی چای رسید: من نیفتادم!",
-      ["grow", "grow-more"])
+      ["grow", "move-clock", "grow-more", "turn"])
 
 # 23
-s = Stage("party-sofreh", "party", 5, "spatial", "سفره", "همهٔ ظرف‌ها رو روی سفره جا بده.")
+s = Stage("party-sofreh", "party", 4, "spatial", "سفره", "همهٔ ظرف‌ها رو روی سفره جا بده.")
 s.obj("sofreh", 0, R(0.02, 0.36, 0.96, 0.6), {"spread": S("سفرهٔ پهن با جای خالی ظرف‌ها به شکل‌های مختلف")})
 dishes = [  # id, name, needs turning, off x, on x
     ("fish", "دیس بلند ماهی", True, 0.04, 0.05),

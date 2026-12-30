@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "party-sofreh",
   "chapter": "party",
-  "order": 5,
+  "order": 4,
   "mechanic": "spatial",
   "title": "سفره",
   "prompt": "همهٔ ظرف‌ها رو روی سفره جا بده.",

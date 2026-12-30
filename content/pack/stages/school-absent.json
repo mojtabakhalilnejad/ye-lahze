@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "school-absent",
   "chapter": "school",
-  "order": 3,
+  "order": 1,
   "mechanic": "search",
   "title": "غایب کیه؟",
   "prompt": "کی امروز نیومده؟",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "alley-double-ball",
   "chapter": "alley",
-  "order": 1,
+  "order": 3,
   "mechanic": "combine",
   "title": "توپ دولایه",
   "prompt": "باد توپ رو می‌بره. سنگینش کن.",
@@ -50,7 +50,7 @@
       "layer": 1,
       "rect": {
         "x": 0.14,
-        "y": 0.54,
+        "y": 0.52,
         "w": 0.3,
         "h": 0.24
       },
@@ -71,7 +71,7 @@
       "layer": 2,
       "rect": {
         "x": 0.6,
-        "y": 0.6,
+        "y": 0.54,
         "w": 0.26,
         "h": 0.2
       },
@@ -79,7 +79,11 @@
       "states": {
         "flat": {
           "sprite": "alley-double-ball-torn-flat",
-          "label": "توپ کهنه با یک شکاف باز"
+          "label": "توپ کهنه با یک سوراخ کوچک"
+        },
+        "cut": {
+          "sprite": "alley-double-ball-torn-cut",
+          "label": "توپ کهنه که تا نصف قاچ خورده و دهانه‌اش باز است"
         },
         "used": {
           "hidden": true
@@ -87,11 +91,28 @@
       }
     },
     {
+      "id": "scissors",
+      "layer": 2,
+      "rect": {
+        "x": 0.68,
+        "y": 0.82,
+        "w": 0.24,
+        "h": 0.14
+      },
+      "initial": "idle",
+      "states": {
+        "idle": {
+          "sprite": "alley-double-ball-scissors-idle",
+          "label": "قیچی"
+        }
+      }
+    },
+    {
       "id": "stone",
       "layer": 2,
       "rect": {
-        "x": 0.4,
-        "y": 0.84,
+        "x": 0.3,
+        "y": 0.83,
         "w": 0.2,
         "h": 0.13
       },
@@ -106,11 +127,41 @@
   ],
   "actions": [
     {
+      "id": "cut",
+      "gesture": "drag",
+      "object": "scissors",
+      "target": "torn",
+      "label": "بردن قیچی روی توپ کهنه",
+      "when": {
+        "object": "torn",
+        "state": "flat"
+      },
+      "set": {
+        "torn": "cut"
+      }
+    },
+    {
+      "id": "cut-good",
+      "gesture": "drag",
+      "object": "scissors",
+      "target": "good",
+      "label": "بردن قیچی روی توپ سالم",
+      "when": {
+        "object": "good",
+        "state": "light"
+      },
+      "feedback": "توپ سالم: من رو پاره کنی، با چی بازی کنیم؟"
+    },
+    {
       "id": "wrap",
       "gesture": "drag",
       "object": "torn",
       "target": "good",
       "label": "کشیدن توپ کهنه روی توپ سالم",
+      "when": {
+        "object": "torn",
+        "state": "cut"
+      },
       "set": {
         "torn": "used",
         "good": "double",
@@ -118,12 +169,16 @@
       }
     },
     {
-      "id": "stuff",
+      "id": "wrap-early",
       "gesture": "drag",
-      "object": "good",
-      "target": "torn",
-      "label": "فرو کردن توپ سالم در توپ کهنه",
-      "feedback": "توپ کهنه: من باید بیام روی تو، نه تو توی من با این هیکل!"
+      "object": "torn",
+      "target": "good",
+      "label": "کشیدن توپ کهنه روی توپ سالم",
+      "when": {
+        "object": "torn",
+        "state": "flat"
+      },
+      "feedback": "توپ کهنه: با این سوراخ فسقلی که تو توی من نمی‌ری!"
     },
     {
       "id": "stone-ball",
@@ -151,11 +206,12 @@
   },
   "hints": [
     "نقاشی روی دیوار رو ببین. توپِ توی نقاشی چند تا پوسته داره؟",
-    "توپ کهنهٔ پاره رو بکش روی توپ سالم."
+    "توپ کهنه رو با قیچی باز کن، بعد بکشش روی توپ سالم."
   ],
-  "why": "توپ دولایه: پوستهٔ توپ پاره رو روی توپ سالم می‌کشیدن تا سنگین و محکم بشه.",
+  "why": "توپ دولایه: توپ پاره رو قاچ می‌کردن و روی توپ سالم می‌کشیدن تا سنگین و محکم بشه.",
   "joke": "باد: من دیگه حریف این نمی‌شم!",
   "solution": [
+    "cut",
     "wrap"
   ]
 }

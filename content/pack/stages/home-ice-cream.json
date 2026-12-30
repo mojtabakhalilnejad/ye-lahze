@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "home-ice-cream",
   "chapter": "home",
-  "order": 5,
+  "order": 2,
   "mechanic": "search",
   "title": "بستنی کجاست؟",
   "prompt": "بستنی رو پیدا کن.",

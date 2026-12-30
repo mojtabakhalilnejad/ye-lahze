@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "school-line-up",
   "chapter": "school",
-  "order": 5,
+  "order": 6,
   "mechanic": "order",
   "title": "صف قد",
   "prompt": "از کوتاه به بلند صف ببند.",

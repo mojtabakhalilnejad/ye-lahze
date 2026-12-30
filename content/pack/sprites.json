@@ -40,7 +40,13 @@
   "alley-double-ball-good-light": {
     "status": "planned"
   },
+  "alley-double-ball-scissors-idle": {
+    "status": "planned"
+  },
   "alley-double-ball-stone-idle": {
+    "status": "planned"
+  },
+  "alley-double-ball-torn-cut": {
     "status": "planned"
   },
   "alley-double-ball-torn-flat": {
@@ -182,28 +188,31 @@
     "author": "Ye Lahze (drawn by Claude)",
     "license": "All rights reserved"
   },
-  "alley-small-goal-brick-left-brick": {
+  "alley-small-goal-brick-brick": {
     "status": "planned"
   },
-  "alley-small-goal-brick-right-brick": {
+  "alley-small-goal-cat-asleep": {
     "status": "planned"
   },
   "alley-small-goal-keeper-waiting": {
     "status": "planned"
   },
-  "alley-small-goal-mark-left-inner-chalk": {
+  "alley-small-goal-mark-four-chalk": {
     "status": "planned"
   },
-  "alley-small-goal-mark-left-outer-chalk": {
+  "alley-small-goal-mark-three-chalk": {
     "status": "planned"
   },
-  "alley-small-goal-mark-right-inner-chalk": {
+  "alley-small-goal-mark-two-chalk": {
     "status": "planned"
   },
-  "alley-small-goal-mark-right-outer-chalk": {
+  "alley-small-goal-right-fixed": {
     "status": "planned"
   },
   "alley-small-goal-steps-prints": {
+    "status": "planned"
+  },
+  "alley-small-goal-wall-brick": {
     "status": "planned"
   },
   "cable-loose": {
@@ -226,6 +235,9 @@
     "sha256": "21ad5f28d7f0cae6712ac5f756823fb7c8afc4e56129dc2bc17729196eab2715",
     "author": "Ye Lahze (drawn by Claude)",
     "license": "All rights reserved"
+  },
+  "clip-sock": {
+    "status": "planned"
   },
   "home-cockroach-drain-empty": {
     "status": "planned"
@@ -405,6 +417,9 @@
     "author": "Ye Lahze (drawn by Claude)",
     "license": "All rights reserved"
   },
+  "party-birthday-candle-candle-lit": {
+    "status": "planned"
+  },
   "party-birthday-candle-candle-seven": {
     "status": "ready",
     "path": "sprites/party-birthday-candle-candle-seven.webp",
@@ -412,12 +427,11 @@
     "author": "Ye Lahze (drawn by Claude)",
     "license": "All rights reserved"
   },
-  "party-birthday-candle-candle-seven-lit": {
-    "status": "ready",
-    "path": "sprites/party-birthday-candle-candle-seven-lit.webp",
-    "sha256": "f0205a491e063075541a3b94ab31129485206d7514d57786cc83e40cfc53a467",
-    "author": "Ye Lahze (drawn by Claude)",
-    "license": "All rights reserved"
+  "party-birthday-candle-candle-wicked": {
+    "status": "planned"
+  },
+  "party-birthday-candle-match-box": {
+    "status": "planned"
   },
   "party-birthday-candle-shop-closed": {
     "status": "ready",
@@ -426,10 +440,16 @@
     "author": "Ye Lahze (drawn by Claude)",
     "license": "All rights reserved"
   },
+  "party-birthday-candle-thread-spool": {
+    "status": "planned"
+  },
   "party-photo-frame-aunt-here": {
     "status": "planned"
   },
-  "party-photo-frame-frame-big": {
+  "party-photo-frame-clock-table": {
+    "status": "planned"
+  },
+  "party-photo-frame-clock-wall": {
     "status": "planned"
   },
   "party-photo-frame-frame-medium": {
@@ -438,10 +458,19 @@
   "party-photo-frame-frame-small": {
     "status": "planned"
   },
+  "party-photo-frame-frame-tall": {
+    "status": "planned"
+  },
+  "party-photo-frame-frame-wide": {
+    "status": "planned"
+  },
   "party-photo-frame-grandpa-here": {
     "status": "planned"
   },
   "party-photo-frame-mum-here": {
+    "status": "planned"
+  },
+  "party-photo-frame-shelf-wood": {
     "status": "planned"
   },
   "party-photo-frame-tea-away": {
@@ -753,6 +782,9 @@
   "school-missing-letter-word-nar": {
     "status": "planned"
   },
+  "sock-floor": {
+    "status": "planned"
+  },
   "socket-empty": {
     "status": "ready",
     "path": "sprites/socket-empty.webp",
@@ -777,6 +809,12 @@
   "travel-folding-map-car-waiting": {
     "status": "planned"
   },
+  "travel-folding-map-cup-aside": {
+    "status": "planned"
+  },
+  "travel-folding-map-cup-on-map": {
+    "status": "planned"
+  },
   "travel-folding-map-left-open": {
     "status": "planned"
   },
@@ -786,7 +824,13 @@
   "travel-folding-map-map-folded": {
     "status": "planned"
   },
-  "travel-folding-map-right-open": {
+  "travel-folding-map-right-straight": {
+    "status": "planned"
+  },
+  "travel-folding-map-right-upside": {
+    "status": "planned"
+  },
+  "travel-folding-map-tray-empty": {
     "status": "planned"
   },
   "travel-phone-box-phone": {
@@ -904,12 +948,11 @@
     "author": "Ye Lahze (drawn by Claude)",
     "license": "All rights reserved"
   },
-  "travel-sun-in-eyes-ropes-tied": {
-    "status": "ready",
-    "path": "sprites/travel-sun-in-eyes-ropes-tied.webp",
-    "sha256": "290eddf2bab2bc35285e04fa6a846a23dc51332a2948c08428179c8c45da73fe",
-    "author": "Ye Lahze (drawn by Claude)",
-    "license": "All rights reserved"
+  "travel-sun-in-eyes-peg-left-peg": {
+    "status": "planned"
+  },
+  "travel-sun-in-eyes-peg-right-peg": {
+    "status": "planned"
   },
   "travel-sun-in-eyes-shade-cast": {
     "status": "ready",

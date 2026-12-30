@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "school-last-bell",
   "chapter": "school",
-  "order": 1,
+  "order": 3,
   "mechanic": "spatial",
   "title": "زنگ آخر",
   "prompt": "بدون دست زدن به زنگ، ساکتش کن.",

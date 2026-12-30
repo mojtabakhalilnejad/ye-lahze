@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "travel-picnic",
   "chapter": "travel",
-  "order": 2,
+  "order": 1,
   "mechanic": "spatial",
   "title": "پیک‌نیک",
   "prompt": "توپ رو از جوی رد کن.",

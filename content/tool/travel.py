@@ -2,7 +2,7 @@
 from dsl import *
 
 # 25
-s = Stage("travel-roof-rack", "travel", 1, "order", "باربند", "بارها رو بچین که چیزی له نشه.")
+s = Stage("travel-roof-rack", "travel", 2, "order", "باربند", "بارها رو بچین که چیزی له نشه.")
 s.obj("rack", 0, R(0.04, 0.04, 0.92, 0.58), {"car": S("باربند خالی روی سقف ماشین")})
 loads = [  # id, name, description, ground x
     ("melon", "هندوانه", "هندوانه با برچسب «هیچی روی من نذار»", 0.02),
@@ -32,7 +32,7 @@ s.end(all_(*[is_(o, "loaded") for o in ORDER]),
       ["load-case", "load-icebox", "load-blanket", "load-melon"])
 
 # 26
-s = Stage("travel-picnic", "travel", 2, "spatial", "پیک‌نیک", "توپ رو از جوی رد کن.")
+s = Stage("travel-picnic", "travel", 1, "spatial", "پیک‌نیک", "توپ رو از جوی رد کن.")
 s.obj("stream", 0, R(0.36, 0.0, 0.28, 0.72), {"water": S("جوی آب با دو سنگ پهن در کناره‌ها")})
 s.obj("gap", 1, R(0.34, 0.36, 0.32, 0.14), {
     "open": S("فاصلهٔ دو سنگ دو طرف جوی"), "bridged": S("مقوای بلند مثل پل روی جوی است")})
@@ -56,7 +56,7 @@ s.end(is_("ball", "there"),
       ["bridge", "cross"])
 
 # 28
-s = Stage("travel-phone", "travel", 4, "order", "تلفن راه دور", "به مامان زنگ بزن.")
+s = Stage("travel-phone", "travel", 3, "order", "تلفن راه دور", "به مامان زنگ بزن.")
 s.obj("box", 1, R(0.22, 0.2, 0.56, 0.66), {"phone": S("تلفن عمومی")})
 s.obj("note", 2, R(0.02, 0.04, 0.3, 0.14), {"paper": S("کاغذی با شمارهٔ خانه")})
 s.obj("cradle", 2, R(0.26, 0.24, 0.48, 0.14), {"empty": S("جای گوشی، خالی"), "busy": HIDDEN})
@@ -88,21 +88,32 @@ s = Stage("travel-folding-map", "travel", 5, "spatial", "نقشهٔ تاشو", "
 s.obj("map", 0, R(0.02, 0.08, 0.96, 0.62), {
     "flat": S("نقشهٔ باز با دو خط تا؛ راه دراز است و دو تکهٔ نیمه‌تمام در دو لبه دارد"),
     "folded": S("نقشهٔ تاشده؛ دو سر راه به هم رسیده")})
-s.obj("left", 1, R(0.04, 0.28, 0.22, 0.26), {"open": S("لبهٔ چپ نقشه، سرِ راهِ خانه"), "gone": HIDDEN})
-s.obj("right", 1, R(0.74, 0.28, 0.22, 0.26), {"open": S("لبهٔ راست نقشه، سرِ راهِ دریا"), "gone": HIDDEN})
+s.obj("left", 1, R(0.04, 0.28, 0.22, 0.26), {"open": S("لبهٔ چپ نقشه؛ سرِ راه پایین‌تر کشیده شده"), "gone": HIDDEN})
+s.obj("right", 1, R(0.74, 0.28, 0.22, 0.26), {
+    "upside": S("لبهٔ راست نقشه، وارونه؛ سرِ راه بالاست و نوشته‌اش سر و ته"),
+    "straight": S("لبهٔ راست نقشه، صاف؛ سرِ راه روبه‌روی لبهٔ چپ"), "gone": HIDDEN})
+s.obj("cup", 2, R(0.78, 0.2, 0.17, 0.14), {
+    "on-map": S("استکان چای روی گوشهٔ نقشه"), "aside": S("استکان کنار گذاشته شده", rect=R(0.74, 0.8, 0.17, 0.14))})
 s.obj("car", 1, R(0.04, 0.76, 0.26, 0.18), {"waiting": S("ماشین منتظر")})
+s.obj("tray", 0, R(0.68, 0.74, 0.3, 0.24), {"empty": S("سینی خالی")})
 done = {"map": "folded", "left": "gone", "right": "gone"}
-s.act("fold-left", DRAG, "left", "تا کردن لبهٔ چپ روی لبهٔ راست", target="right", set=done)
-s.act("fold-right", DRAG, "right", "تا کردن لبهٔ راست روی لبهٔ چپ", target="left", set=done)
+s.act("cup-aside", DRAG, "cup", "گذاشتن استکان در سینی", target="tray", when=is_("cup", "on-map"), set={"cup": "aside"})
+aside, on = is_("cup", "aside"), is_("cup", "on-map")
+s.act("turn-held", ROTATE, "right", "چرخاندن لبهٔ راست", when=on, fb="استکان: بچرخونی، چایی می‌ریزه روی جاده!")
+s.act("turn", ROTATE, "right", "چرخاندن لبهٔ راست", when=all_(aside, is_("right", "upside")), set={"right": "straight"})
+s.act("turn-back", ROTATE, "right", "چرخاندن لبهٔ راست", when=all_(aside, is_("right", "straight")), set={"right": "upside"},
+      fb="راننده: دوباره وارونه شد!")
+s.act("fold-crooked", DRAG, "left", "تا کردن لبهٔ چپ روی لبهٔ راست", target="right", when=is_("right", "upside"),
+      fb="نقشه: دو سر راه به هم نمی‌خورن، می‌ریم توی دره!")
+s.act("fold", DRAG, "left", "تا کردن لبهٔ چپ روی لبهٔ راست", target="right", when=all_(is_("right", "straight"), aside), set=done)
 s.act("car-right", DRAG, "car", "راندن ماشین تا لبهٔ راست", target="right", fb="ماشین: این همه راه؟ وسطش جوش آوردم!")
-s.act("turn-map", ROTATE, "map", "چرخاندن نقشه", fb="راننده: حالا داریم برعکس می‌ریم!")
 s.act("tap-car", TAP, "car", "بوق زدن", fb="ماشین: بوق! راه با بوق کوتاه نمی‌شه.")
 s.end(is_("map", "folded"),
-      ["نقشه رو کاغذ ببین. خط‌های روش برای چی‌ان؟",
-       "یک لبهٔ نقشه رو بکش روی لبهٔ دیگه تا دو سر راه به هم برسن."],
-      "نقشه از خط تا بسته شد و دو سرِ راه کنار هم افتادن.",
+      ["دو سر راه رو نگاه کن. همین‌جوری تا کنی به هم می‌رسن؟",
+       "استکان رو بردار، لبهٔ راست رو بچرخون تا راهش صاف بشه، بعد تا کن."],
+      "لبهٔ راست وارونه باز شده بود؛ تا صاف نمی‌شد، دو سر راه به هم نمی‌رسیدن.",
       "راننده: کاش جاده هم تا می‌شد!",
-      ["fold-left"])
+      ["cup-aside", "turn", "fold"])
 
 # 30
 s = Stage("travel-souvenir-photo", "travel", 6, "combine", "عکس یادگاری", "همه توی عکس باشن.")

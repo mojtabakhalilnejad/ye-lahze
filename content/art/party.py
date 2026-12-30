@@ -98,7 +98,6 @@ def candle(w, h, digit, lit):
 
 sprite(C + "candle-seven", .18, .32)(lambda w, h: candle(w, h, 7, False))
 sprite(C + "candle-eight", .18, .32)(lambda w, h: candle(w, h, 8, False))
-sprite(C + "candle-seven-lit", .18, .32)(lambda w, h: candle(w, h, 7, True))
 
 
 @sprite(C + "shop-closed", .3, .18)

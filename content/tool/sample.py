@@ -2,7 +2,7 @@
 from dsl import *
 
 # 5
-s = Stage("home-ice-cream", "home", 5, "search", "بستنی کجاست؟", "بستنی رو پیدا کن.")
+s = Stage("home-ice-cream", "home", 2, "search", "بستنی کجاست؟", "بستنی رو پیدا کن.")
 for oid, x, tub, leaf in [
     ("tub-herb", 0.05, "ظرف بستنی، از لبه‌اش برگ سبزی بیرون زده", "گول خوردی، سبزی آشم!"),
     ("tub-split", 0.37, "ظرف بستنی، چند دانه لپه روی درش چسبیده", "گول خوردی، لپه‌ام!"),
@@ -26,7 +26,7 @@ s.end(is_("pack", "open"),
       ["open-pack"])
 
 # 15
-s = Stage("alley-ring-and-run", "alley", 3, "language", "زنگ بزن در رو", "زنگ بزن، در رو!")
+s = Stage("alley-ring-and-run", "alley", 1, "language", "زنگ بزن در رو", "زنگ بزن، در رو!")
 s.obj("door", 1, R(0.06, 0.22, 0.28, 0.46), {"shut": S("در چوبی خانه، بسته")})
 s.obj("bell", 2, R(0.36, 0.34, 0.16, 0.13), {
     "quiet": S("زنگ کنار در"), "ringing": S("زنگ کنار در در حال زنگ خوردن")})
@@ -82,7 +82,7 @@ s.end(is_("kite", "flying"),
       ["pull-loop-tr", "pull-loop-bl", "pull-loop-tl", "pull-loop-br"])
 
 # 21
-s = Stage("party-taarof", "party", 3, "order", "تعارف", "مهمان: «نه مرسی، میل ندارم.» یه کاری کن میوه برداره.")
+s = Stage("party-taarof", "party", 1, "order", "تعارف", "مهمان: «نه مرسی، میل ندارم.» یه کاری کن میوه برداره.")
 s.obj("guest", 1, R(0.04, 0.2, 0.36, 0.5), {
     "n0": S("مهمان دست‌به‌سینه نشسته و زیرچشمی سیب را نگاه می‌کند"),
     "n1": S("مهمان عرق کرده، دستش کمی جلو آمده"),
@@ -109,43 +109,59 @@ s.end(is_("guest", "n3"),
       ["offer-1", "offer-2", "offer-3"])
 
 # 24
-s = Stage("party-birthday-candle", "party", 6, "spatial", "شمع تولد", "تولد ۸ سالگیه! شمعش رو درست کن.")
-s.obj("cake", 1, R(0.2, 0.5, 0.6, 0.34), {"plain": S("کیک تولد، رد گرد پایهٔ شمع رویش مانده")})
+s = Stage("party-birthday-candle", "party", 5, "spatial", "شمع تولد", "تولد ۸ سالگیه! شمعش رو درست و روشن کن.")
+s.obj("cake", 1, R(0.2, 0.5, 0.6, 0.26), {"plain": S("کیک تولد، رد گرد پایهٔ شمع رویش مانده")})
 s.obj("candle", 2, R(0.41, 0.24, 0.18, 0.32), {
-    "seven": S("شمع عدد ۷، خاموش"), "eight": S("شمع عدد ۸، خاموش"),
-    "seven-lit": S("شمع عدد ۷، روشن")})
+    "seven": S("شمع عدد ۷ با فتیله‌ای بالای آن"), "eight": S("شمع سر و ته شده؛ عدد ۸، فتیله‌اش زیر مانده"),
+    "wicked": S("شمع عدد ۸ با یک نخ تازه بالای آن"), "lit": S("شمع عدد ۸، روشن")})
 s.obj("shop", 1, R(0.66, 0.06, 0.3, 0.18), {"closed": S("جعبهٔ قنادی، خالی")})
+s.obj("thread", 2, R(0.08, 0.8, 0.24, 0.14), {"spool": S("قرقرهٔ نخ"), "used": HIDDEN})
+s.obj("match", 2, R(0.66, 0.8, 0.26, 0.14), {"box": S("قوطی کبریت")})
 s.act("flip", ROTATE, "candle", "سر و ته کردن شمع", when=is_("candle", "seven"), set={"candle": "eight"})
-s.act("light", TAP, "candle", "روشن کردن شمع", when=is_("candle", "seven"), set={"candle": "seven-lit"},
-      fb="بچه: من که پارسال ۷ ساله بودم!")
-s.act("blow", TAP, "candle", "فوت کردن شمع", when=is_("candle", "seven-lit"), set={"candle": "seven"},
-      fb="همه: تولدت مبارک! ...وایسا، عددش اشتباهه.")
+s.act("flip-back", ROTATE, "candle", "سر و ته کردن شمع", when=is_("candle", "eight"), set={"candle": "seven"},
+      fb="شمع: دوباره جوون شدم!")
+s.act("wick", DRAG, "thread", "بردن نخ روی شمع", target="candle", when=is_("candle", "eight"),
+      set={"candle": "wicked", "thread": "used"})
+s.act("wick-early", DRAG, "thread", "بردن نخ روی شمع", target="candle", when=is_("candle", "seven"),
+      fb="شمع: من خودم فتیله دارم، عددم اشتباهه.")
+s.act("light-seven", DRAG, "match", "بردن کبریت روی شمع", target="candle", when=is_("candle", "seven"),
+      fb="بچه: من که پارسال ۷ ساله بودم! فوت!")
+s.act("light-no-wick", DRAG, "match", "بردن کبریت روی شمع", target="candle", when=is_("candle", "eight"),
+      fb="کبریت: چی رو روشن کنم؟ فتیله‌اش اون زیره.")
+s.act("light", DRAG, "match", "بردن کبریت روی شمع", target="candle", when=is_("candle", "wicked"), set={"candle": "lit"})
 s.act("poke-cake", TAP, "cake", "انگشت زدن به کیک", fb="مامان: دست نزن تا شمع درست بشه!")
 s.act("open-shop", TAP, "shop", "گشتن جعبهٔ قنادی", fb="قناد: شمع دیگه‌ای نداریم، همینه که هست.")
-s.end(is_("candle", "eight"),
-      ["شمع تازه نداریم. همین رو از یه طرف دیگه نگاه کن.",
-       "شمع ۷ رو بچرخون تا سر و ته بشه."],
-      "عدد ۷ فارسی وقتی سر و ته بشه همون ۸ می‌شه.",
+s.end(is_("candle", "lit"),
+      ["همین شمع رو از یه طرف دیگه نگاه کن. بعدش چی کم داره؟",
+       "شمع رو سر و ته کن، از قرقره براش فتیله بذار و با کبریت روشنش کن."],
+      "عدد ۷ سر و ته می‌شه ۸، ولی فتیله می‌ره زیر؛ پس یه فتیلهٔ تازه لازم بود.",
       "شمع: یه‌دفعه یه سال پیر شدم!",
-      ["flip"])
+      ["flip", "wick", "light"])
 
 # 27
-s = Stage("travel-sun-in-eyes", "travel", 3, "frame", "آفتاب تو چشم", "آفتاب چشم راننده رو می‌زنه. کمکش کن.")
+s = Stage("travel-sun-in-eyes", "travel", 4, "frame", "آفتاب تو چشم", "آفتاب چشم راننده رو می‌زنه. کمکش کن.")
 s.obj("sun", 1, R(0.66, 0.06, 0.24, 0.2), {
     "glaring": S("خورشید تند در آسمان"), "covered": HIDDEN})
 s.obj("card", 3, R(0.12, 0.03, 0.46, 0.14), {
     "hanging": S("کارت سؤال با دو بند آویزان است و سایه‌اش روی جاده افتاده", sprite="card"),
     "on-sun": S("کارت سؤال جلوی خورشید را گرفته", rect=R(0.54, 0.07, 0.46, 0.18), sprite="card")},
     role="prompt")
-# The app draws the prompt card itself, so what it hangs from is separate art.
-s.obj("ropes", 2, R(0.12, 0.0, 0.46, 0.06), {"tied": S("دو بند که کارت سؤال از آن‌ها آویزان است"), "gone": HIDDEN})
+# The app draws the prompt card itself, so what holds it is separate art.
+for side, x in [("left", 0.08), ("right", 0.47)]:
+    s.obj(f"peg-{side}", 4, R(x, 0.0, 0.15, 0.12), {
+        "on": S(f"گیرهٔ {'چپ' if side == 'left' else 'راست'} که کارت سؤال را به بند نگه داشته", sprite="peg"), "off": HIDDEN})
 s.obj("shade", 0, R(0.12, 0.84, 0.46, 0.1), {"cast": S("سایهٔ کارت سؤال روی جاده"), "gone": HIDDEN})
 s.obj("driver", 1, R(0.3, 0.42, 0.34, 0.3), {
     "squint": S("راننده چشم‌هایش را تنگ کرده"), "happy": S("راننده با لبخند رانندگی می‌کند")})
 s.obj("visor", 2, R(0.66, 0.42, 0.28, 0.13), {"broken": S("آفتابگیر ماشین، کنده و آویزان")})
 s.obj("glasses", 2, R(0.66, 0.62, 0.26, 0.13), {"broken": S("عینک آفتابی با یک شیشهٔ افتاده")})
-s.act("card-sun", DRAG, "card", "بردن کارت سؤال جلوی خورشید", target="sun",
-      set={"card": "on-sun", "sun": "covered", "driver": "happy", "ropes": "gone", "shade": "gone"})
+off = all_(is_("peg-left", "off"), is_("peg-right", "off"))
+for side, name in [("left", "چپ"), ("right", "راست")]:
+    s.act(f"unpeg-{side}", TAP, f"peg-{side}", f"باز کردن گیرهٔ {name}", set={f"peg-{side}": "off"}, fb="گیره: تق!")
+s.act("card-sun", DRAG, "card", "بردن کارت سؤال جلوی خورشید", target="sun", when=off,
+      set={"card": "on-sun", "sun": "covered", "driver": "happy", "shade": "gone"})
+s.act("card-held", DRAG, "card", "بردن کارت سؤال جلوی خورشید", target="sun", when=not_(off),
+      fb="کارت: دارم میام... آخ، گیره‌ها نمی‌ذارن!")
 s.act("card-driver", DRAG, "card", "بردن کارت سؤال جلوی راننده", target="driver", fb="راننده: من باید جاده رو ببینم!")
 s.act("visor-sun", DRAG, "visor", "بردن آفتابگیر جلوی خورشید", target="sun", fb="آفتابگیر: من از جام کنده بشم، دیگه برنمی‌گردم!")
 s.act("visor-driver", DRAG, "visor", "بردن آفتابگیر جلوی راننده", target="driver", fb="آفتابگیر: تق! باز افتادم.")
@@ -153,7 +169,7 @@ s.act("glasses-driver", DRAG, "glasses", "دادن عینک به راننده", 
 s.act("tap-sun", TAP, "sun", "زدن روی خورشید", fb="خورشید: من سر کارم، مزاحم نشو.")
 s.end(is_("sun", "covered"),
       ["چیزهای توی ماشین خرابن. توی صحنه دیگه چی آویزونه و سایه داره؟",
-       "خود کارت سؤال رو بکش جلوی خورشید."],
+       "هر دو گیرهٔ کارت سؤال رو باز کن، بعد خود کارت رو بکش جلوی خورشید."],
       "کارت سؤال هم با بند آویزون بود و سایه داشت؛ پس می‌شد باهاش سایه ساخت.",
       "خورشید: این که مالِ بازی بود!",
-      ["card-sun"])
+      ["unpeg-left", "unpeg-right", "card-sun"])

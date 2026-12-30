@@ -4,7 +4,7 @@ from itertools import permutations
 from dsl import *
 
 # 2
-s = Stage("home-remote", "home", 2, "spatial", "کنترل قهر", "کنترل کار نمی‌کنه. آشتیش بده.")
+s = Stage("home-remote", "home", 3, "spatial", "کنترل قهر", "کنترل کار نمی‌کنه. آشتیش بده.")
 s.obj("remote", 0, R(0.1, 0.34, 0.8, 0.44), {
     "sulk": S("کنترل با جاباتری باز، دست‌به‌سینه؛ علامت‌های + و − داخلش حک شده"),
     "happy": S("کنترل خندان است")})
@@ -30,7 +30,7 @@ s.end(is_("remote", "happy"),
       ["turn-top", "finish-bottom"])
 
 # 3
-s = Stage("home-dad-sleeping", "home", 3, "order", "بابا خوابه", "کانال رو عوض کن، بابا بیدار نشه.")
+s = Stage("home-dad-sleeping", "home", 4, "order", "بابا خوابه", "کانال رو عوض کن، بابا بیدار نشه.")
 s.obj("tv", 1, R(0.06, 0.34, 0.4, 0.3), {
     "one": S("تلویزیون فوتبال پخش می‌کند و موج صدایش تا حباب خواب بابا می‌رود"),
     "two": S("تلویزیون کارتون پخش می‌کند")})
@@ -56,7 +56,7 @@ s.end(is_("tv", "two"),
       ["radio-on", "switch-quiet"])
 
 # 4
-s = Stage("home-cockroach", "home", 4, "spatial", "فرار سوسک", "راه سوسک رو تا چاهک باز کن.")
+s = Stage("home-cockroach", "home", 6, "spatial", "فرار سوسک", "راه سوسک رو تا چاهک باز کن.")
 s.obj("roach", 1, R(0.0, 0.2, 0.18, 0.2), {
     "waiting": S("سوسک حوله به دوش، کنار کاشی اول منتظر است"), "home": HIDDEN})
 s.obj("drain", 1, R(0.5, 0.82, 0.3, 0.16), {
@@ -92,7 +92,7 @@ s.end(is_("roach", "home"),
       ["turn-tile-a-v", "turn-tile-b-ne", "turn-tile-b-es", "turn-tile-c-h", "send"])
 
 # 7
-s = Stage("school-last-bell", "school", 1, "spatial", "زنگ آخر", "بدون دست زدن به زنگ، ساکتش کن.")
+s = Stage("school-last-bell", "school", 3, "spatial", "زنگ آخر", "بدون دست زدن به زنگ، ساکتش کن.")
 s.obj("bell", 1, R(0.08, 0.06, 0.24, 0.2), {
     "ringing": S("زنگ مدرسه می‌لرزد؛ سیمِ خط‌چین از آن پایین می‌رود"), "quiet": S("زنگ ساکت است")})
 s.obj("fan", 1, R(0.38, 0.06, 0.24, 0.2), {
@@ -119,7 +119,7 @@ s.end(is_("bell", "quiet"),
       ["off-bell"])
 
 # 8
-s = Stage("school-five-lines", "school", 2, "combine", "پنج خط مشق", "پنج خط بنویس. وقتِ یه خط نوشتن داری!")
+s = Stage("school-five-lines", "school", 4, "combine", "پنج خط مشق", "پنج خط بنویس. وقتِ یه خط نوشتن داری!")
 s.obj("book", 1, R(0.18, 0.12, 0.64, 0.42), {
     "empty": S("دفتر مشق با پنج خط خالی"), "one": S("دفتر مشق، فقط یک خط نوشته شده"),
     "five": S("دفتر مشق، هر پنج خط نوشته شده")})
@@ -147,7 +147,7 @@ s.end(is_("book", "five"),
       ["tie", "five-from-empty"])
 
 # 9
-s = Stage("school-absent", "school", 3, "search", "غایب کیه؟", "کی امروز نیومده؟")
+s = Stage("school-absent", "school", 1, "search", "غایب کیه؟", "کی امروز نیومده؟")
 desks = [
     ("desk-a", R(0.08, 0.2, 0.36, 0.26), "نیمکت بالا چپ، دانش‌آموز نشسته و کیفش کنار آن است", "دانش‌آموز: من که اینجام!"),
     ("desk-b", R(0.56, 0.2, 0.36, 0.26), "نیمکت بالا راست، کسی پشتش نیست؛ کیف آویزان و دو پا زیر میز پیداست", "صدای زیر میز: حاضر! دارم مدادم رو پیدا می‌کنم."),
@@ -171,7 +171,7 @@ s.end(is_("desk-c", "marked"),
       ["mark-desk-c"])
 
 # 10
-s = Stage("school-missing-letter", "school", 4, "language", "جملهٔ ناقص", "جمله رو با نقاشی کنارش جور کن.")
+s = Stage("school-missing-letter", "school", 2, "language", "جملهٔ ناقص", "جمله رو با نقاشی کنارش جور کن.")
 s.obj("board", 0, R(0.04, 0.06, 0.92, 0.5), {"plain": S("تخته‌سیاه با این جمله: «روی درخت حیاط، نار رسیده»")})
 s.obj("drawing", 1, R(0.08, 0.16, 0.26, 0.24), {"fruit": S("نقاشی یک انار")})
 s.obj("slot", 1, R(0.66, 0.24, 0.18, 0.14), {
@@ -191,7 +191,7 @@ s.end(is_("slot", "filled"),
       ["chalk-slot"])
 
 # 11: three children, a brick under the short one and a tall hat on the middle one.
-s = Stage("school-line-up", "school", 5, "order", "صف قد", "از کوتاه به بلند صف ببند.")
+s = Stage("school-line-up", "school", 6, "order", "صف قد", "از کوتاه به بلند صف ببند.")
 SLOTS = [("p1", 0.06, "چپ"), ("p2", 0.39, "وسط"), ("p3", 0.72, "راست")]
 KIDS = {  # id -> (name, {variant: description})
     "kid-a": ("بچهٔ راه‌راه", {"up": "ریزنقش، روی آجر ایستاده", "down": "ریزنقش، روی زمین ایستاده"}),
@@ -250,7 +250,7 @@ s.end(sorted_line,
 s.tail["solution"].append("swap-bp3down-cp2down")
 
 # 12
-s = Stage("school-heavy-bag", "school", 6, "search", "کیف سنگین", "فقط وسایل شنبه رو توی کیف نگه دار.")
+s = Stage("school-heavy-bag", "school", 5, "search", "کیف سنگین", "فقط وسایل شنبه رو توی کیف نگه دار.")
 s.obj("plan", 1, R(0.04, 0.02, 0.5, 0.14), {"wall": S("برنامهٔ دیواری: شنبه دایره، مربع و مثلث دارد")})
 s.obj("bag", 0, R(0.04, 0.18, 0.92, 0.48), {"open": S("کیف مدرسه، باز")})
 s.obj("desk", 0, R(0.04, 0.68, 0.92, 0.3), {"wood": S("روی میز")})

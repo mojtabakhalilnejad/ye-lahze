@@ -138,10 +138,12 @@ def _(w, h):
     return b + circ(30, 16, 3, INK, None) + circ(w - 36, 16, 3, INK, None)
 
 
-@sprite(T + "ropes-tied", .46, .06)
+@sprite(T + "peg-peg", .15, .12)
 def _(w, h):
-    b = line(16, 0, 32, h - 2, sw=3) + line(w - 16, 0, w - 32, h - 2, sw=3)
-    return b + circ(16, 3, 3, INK, None) + circ(w - 16, 3, 3, INK, None)
+    cx = w / 2
+    b = line(0, 8, w, 4, GREY_D, 3)
+    b += group(rect(-7, -18, 14, 38, ORANGE, r=4) + circ(0, -2, 4, GREY) + line(0, 4, 0, 20, sw=1.5), f"translate({cx} {h*.55})")
+    return b + face(cx, h * .72, .45, "happy")
 
 
 @sprite(T + "shade-cast", .46, .1)
