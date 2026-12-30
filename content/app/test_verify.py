@@ -29,7 +29,16 @@ def main():
     included = {line.split("  ", 1)[1] for line in listing.read_text().splitlines()}
     other = next(f for f in sorted((tree / "content/pack/stages").glob("*.json")) if f.name not in included)
     stage_file = PREFIX + "private/pack.json"
+    # Same files listed in another order: every asset still matches, so only
+    # the compiled pack marker can give it away.
+    with zipfile.ZipFile(apk) as z:
+        assert z.testzip() is None
+    lines = listing.read_text().splitlines(keepends=True)
     cases = {
+        "another pack's marker": dict(listing="".join(reversed(lines))),
+        "a duplicate entry": dict(extra=[(stage_file, b"{}")]),
+        "a missing font": dict(drop=PREFIX + "fonts/Vazirmatn-Bold.ttf"),
+        "a changed font": dict(change=PREFIX + "fonts/OFL.txt"),
         "another commit's marker": dict(sha="0" * 40),
         "a left-out stage file": dict(extra=[(PREFIX + "private/" + other.name, other.read_bytes())]),
         "a left-out stage hidden elsewhere": dict(extra=[("assets/notes.bin", other.read_bytes())]),
@@ -40,9 +49,16 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         for label, case in cases.items():
             expected_sha = case.pop("sha", sha)
+            expected = listing
+            if "listing" in case:
+                expected = pathlib.Path(d, "listing")
+                expected.write_text(case.pop("listing"))
             out = pathlib.Path(d, "t.apk")
             variant(apk, out, **case)
-            assert problems(out, abi, expected_sha, listing, tree), f"accepted {label}"
+            found = problems(out, abi, expected_sha, expected, tree)
+            assert found, f"accepted {label}"
+            if label == "another pack's marker":
+                assert all(p.startswith("no pack marker") for p in found), found
     print(f"negative checks: {len(cases)} of {len(cases)} refused")
 
 

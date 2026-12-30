@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Private test APK with the 8 sample stages.
 #   content/app/build.sh OUT_DIR             build, verify and release the APKs
+#                                            as OUT_DIR/yelahze-<sha12>/
 #   content/app/build.sh OUT_DIR --screens   render screenshots only
 # Every input comes from `git archive HEAD`, so what is on disk but not
 # committed cannot get in. Needs flutter 3.50.4 on PATH and ANDROID_HOME.
@@ -15,11 +16,18 @@ if [[ -n $(git -C "$repo" status --porcelain) ]]; then
   exit 1
 fi
 sha="$(git -C "$repo" rev-parse HEAD)"
-rm -f "$out"/yelahze-*.apk "$out/BUILD_INFO.txt" "$out/PACK_MANIFEST.txt"
 work="$(mktemp -d)"
-trap 'rm -rf "$work"' EXIT
-tree="$work/tree" staging="$work/staging" listing="$work/staging/PACK_MANIFEST.txt"
-mkdir -p "$tree" "$staging"
+# Staging sits inside OUT_DIR so that the release is a rename, not a copy.
+staging=""
+trap 'rm -rf "$work" ${staging:+"$staging"}' EXIT
+if [[ ${2:-} != --screens ]]; then
+  release="$out/yelahze-${sha:0:12}"
+  # An older build must not be left looking like this one.
+  rm -rf "$out"/yelahze-* "$out"/.staging-*
+  staging="$(mktemp -d "$out/.staging-XXXXXX")"
+fi
+tree="$work/tree" listing="$work/PACK_MANIFEST.txt"
+mkdir -p "$tree"
 git -C "$repo" archive "$sha" app packages content | tar -x -C "$tree"
 
 app="$tree/app"
@@ -54,5 +62,8 @@ for abi in arm64-v8a armeabi-v7a; do
   info+=$'\n'"$(cd "$staging" && sha256sum "$name")"
 done
 echo "$info" >"$staging/BUILD_INFO.txt"
-cp "$staging"/* "$out/"
-cat "$out/BUILD_INFO.txt"
+cp "$listing" "$staging/"
+chmod 755 "$staging"
+# One rename: the whole release appears, or nothing does.
+mv -T "$staging" "$release"
+cat "$release/BUILD_INFO.txt"
