@@ -8,6 +8,23 @@
   "prompt": "بدون دست زدن به زنگ، ساکتش کن.",
   "objects": [
     {
+      "id": "wires",
+      "layer": 0,
+      "rect": {
+        "x": 0.0,
+        "y": 0.27,
+        "w": 1.0,
+        "h": 0.42
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "school-last-bell-wires-plain",
+          "label": "سه سیم درهم از وسیله‌ها به کلیدها: خط‌چین، ساده و نقطه‌چین"
+        }
+      }
+    },
+    {
       "id": "bell",
       "layer": 1,
       "rect": {

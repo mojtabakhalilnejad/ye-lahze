@@ -40,7 +40,7 @@
           "label": "هندوانه با برچسب «هیچی روی من نذار»، روی زمین"
         },
         "loaded": {
-          "sprite": "travel-roof-rack-melon-item",
+          "sprite": "travel-roof-rack-melon-flat",
           "label": "هندوانه روی باربند",
           "rect": {
             "x": 0.14,
@@ -67,7 +67,7 @@
           "label": "چمدان بزرگ با نشان وزن ۲۰، روی زمین"
         },
         "loaded": {
-          "sprite": "travel-roof-rack-case-item",
+          "sprite": "travel-roof-rack-case-flat",
           "label": "چمدان روی باربند",
           "rect": {
             "x": 0.14,
@@ -94,7 +94,7 @@
           "label": "بقچهٔ پتو با نشان وزن ۴، روی زمین"
         },
         "loaded": {
-          "sprite": "travel-roof-rack-blanket-item",
+          "sprite": "travel-roof-rack-blanket-flat",
           "label": "بقچهٔ پتو روی باربند",
           "rect": {
             "x": 0.14,
@@ -121,7 +121,7 @@
           "label": "یخدان با نشان وزن ۱۲، روی زمین"
         },
         "loaded": {
-          "sprite": "travel-roof-rack-icebox-item",
+          "sprite": "travel-roof-rack-icebox-flat",
           "label": "یخدان روی باربند",
           "rect": {
             "x": 0.14,

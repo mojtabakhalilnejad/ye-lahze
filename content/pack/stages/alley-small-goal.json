@@ -42,6 +42,23 @@
       }
     },
     {
+      "id": "post",
+      "layer": 0,
+      "rect": {
+        "x": 0.55,
+        "y": 0.6,
+        "w": 0.08,
+        "h": 0.14
+      },
+      "initial": "stone",
+      "states": {
+        "stone": {
+          "sprite": "alley-small-goal-post-stone",
+          "label": "سنگ وسط، تیرک مشترک دو دروازه"
+        }
+      }
+    },
+    {
       "id": "wall",
       "layer": 1,
       "rect": {

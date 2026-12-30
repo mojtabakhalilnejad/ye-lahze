@@ -88,8 +88,9 @@ def candle(w, h, digit, lit):
     d = (f"M10 {top}L{cx} {bot}L{w-10} {top}" if digit == 7 else f"M10 {bot}L{cx} {top}L{w-10} {bot}")
     b = path(d, stroke=INK, sw=17) + path(d, stroke=ORANGE, sw=12) + path(d, stroke=CARD, sw=3, extra='stroke-dasharray="4 9"')
     b += rect(cx - 9, h - 13, 18, 11, GREY, r=3)
-    wick_x, wick_y = (10, top - 8) if digit == 7 else (cx, top - 8)
-    b += line(wick_x, wick_y, wick_x, wick_y - 7, sw=2)
+    # The wick sits at the tip of the 7, so turning the candle puts it underneath.
+    wick_x, wick_y = (10, top - 8) if digit == 7 else (10, bot + 8)
+    b += line(wick_x, wick_y, wick_x, wick_y + (-7 if digit == 7 else 7), sw=2.5)
     if lit:
         x, y = wick_x, wick_y - 7
         b += path(f"M{x} {y}q-9 -8 0 -22q9 14 0 22z", YELLOW, sw=2) + ell(x, y - 7, 2.5, 5, ORANGE, None)

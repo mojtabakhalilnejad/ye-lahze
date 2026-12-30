@@ -15,7 +15,7 @@ level = {oid: 0.46 - 0.13 * i for i, oid in enumerate(ORDER)}
 for oid, name, look, x in loads:
     s.obj(oid, 1, R(x, 0.72, 0.21, 0.2), {
         "ground": S(f"{look}، روی زمین", sprite="item"),
-        "loaded": S(f"{name} روی باربند", rect=R(0.14, level[oid], 0.5, 0.12), sprite="item")})
+        "loaded": S(f"{name} روی باربند", rect=R(0.14, level[oid], 0.5, 0.12), sprite="flat")})
     i = ORDER.index(oid)
     ok = is_(ORDER[i - 1], "loaded") if i else None
     s.act(f"load-{oid}", DRAG, oid, f"گذاشتن {name} روی باربند", target="rack",

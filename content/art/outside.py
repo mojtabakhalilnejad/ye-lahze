@@ -138,12 +138,15 @@ def _(w, h):
     return b + circ(30, 16, 3, INK, None) + circ(w - 36, 16, 3, INK, None)
 
 
-@sprite(T + "peg-peg", .15, .12)
-def _(w, h):
+def _peg(w, h):
     cx = w / 2
     b = line(0, 8, w, 4, GREY_D, 3)
     b += group(rect(-7, -18, 14, 38, ORANGE, r=4) + circ(0, -2, 4, GREY) + line(0, 4, 0, 20, sw=1.5), f"translate({cx} {h*.55})")
     return b + face(cx, h * .72, .45, "happy")
+
+
+sprite(T + "peg-left-peg", .15, .12)(_peg)
+sprite(T + "peg-right-peg", .15, .12)(_peg)
 
 
 @sprite(T + "shade-cast", .46, .1)

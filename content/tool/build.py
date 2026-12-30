@@ -50,7 +50,9 @@ def outputs():
         stages[i] = json.loads((PACK / "stages" / f"{i}.json").read_text("utf-8"))
     sprites = sorted({st["sprite"] for s in stages.values() for o in s["objects"]
                       for st in o["states"].values() if "sprite" in st})
-    files[PACK / "sprites.json"] = dump({i: sprite_entry(i) for i in sprites})
+    # One compact line per drawing: the engine refuses a manifest over 64 KiB.
+    lines = [json.dumps({i: sprite_entry(i)}, ensure_ascii=False, separators=(",", ":"))[1:-1] for i in sprites]
+    files[PACK / "sprites.json"] = "{\n" + ",\n".join(lines) + "\n}\n"
     return stages, files
 
 
