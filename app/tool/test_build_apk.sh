@@ -20,6 +20,7 @@ for abi in arm64-v8a armeabi-v7a; do
   mkdir -p "$d/lib/$abi" "$d/assets/flutter_assets/assets" "$out"
   echo "code $sha" >"$d/lib/$abi/libapp.so"
   cp lib/*.dart "$d/assets/flutter_assets/assets/"
+  [ "${DIFFER_ABI:-}" != "$abi" ] || echo more >>"$d/assets/flutter_assets/assets/main.dart"
   (cd "$d" && python3 -m zipfile -c "$out/app-$abi-release.apk" lib assets)
   rm -rf "$d"
 done
@@ -56,6 +57,18 @@ check "PREPARE runs inside the export" \
   'PREPARE=tools/prepare.sh build && grep -q generated.dart "$result/BUILD_INFO.txt" && [ ! -e app/lib/generated.dart ]'
 check "a bad second ABI publishes nothing and removes the old build" \
   '! FAIL_ABI=armeabi-v7a build && [ -z "$(ls -A "$root/out")" ]'
+check "ABIs with different assets are rejected" \
+  '! DIFFER_ABI=armeabi-v7a build && grep -q "different assets" "$root/log" && [ -z "$(ls -A "$root/out")" ]'
+mkdir -p "$root/out/yelahze-000000000000" "$root/out/.staging.other"
+echo keep >"$root/out/yelahze-notes.txt"
+echo keep >"$root/out/BUILD_INFO.txt"
+others() { [ -d "$root/out/yelahze-000000000000" ] && [ -d "$root/out/.staging.other" ] && [ -f "$root/out/yelahze-notes.txt" ] && [ -f "$root/out/BUILD_INFO.txt" ]; }
+check "other outputs survive a build" 'build && others'
+check "refused inputs delete nothing" \
+  '! TARGET=lib/none.dart build && ! PREPARE=missing.sh build && others && [ -d "$result" ]'
+check "a failed build removes only its own result" \
+  '! FAIL_ABI=armeabi-v7a build && others && [ ! -e "$result" ]'
+rm -rf "$root/out" && mkdir "$root/out"
 for bad in "$root/outside.sh" ../outside.sh tools/../../outside.sh tools/link.sh missing.sh; do
   check "PREPARE=$bad is refused" \
     '! PREPARE="$bad" build && grep -q "refusing to build" "$root/log" && [ ! -e "$root/ran" ]'
@@ -67,6 +80,7 @@ check "a TARGET written by PREPARE is accepted" \
   'echo "cp app/lib/main.dart app/lib/own.dart" >tools/own.sh && git add tools/own.sh && git -c user.name=t -c user.email=t@example.invalid commit -qm two && PREPARE=tools/own.sh TARGET=lib/own.dart build'
 rm app/lib/ignored.dart
 echo change >>app/lib/main.dart
+rm -rf "$root/out" && mkdir "$root/out"
 check "a dirty tree is refused" '! build && [ -z "$(ls -A "$root/out")" ]'
 
 [ "$failures" = 0 ]

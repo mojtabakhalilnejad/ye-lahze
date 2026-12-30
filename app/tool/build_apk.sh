@@ -2,7 +2,8 @@
 # Builds release APKs from the files of one commit, marks them with its SHA and
 # records their SHA-256. The result is the directory OUT_DIR/yelahze-<sha12>,
 # holding both APKs and BUILD_INFO.txt. One rename creates it, so it is either
-# complete or not there, and an older build is never left in OUT_DIR.
+# complete or not there. Once the inputs are accepted, an earlier build of the
+# same commit is removed; nothing else in OUT_DIR is touched.
 #
 #   tool/build_apk.sh OUT_DIR [APP_DIR]
 #
@@ -18,8 +19,6 @@ set -euo pipefail
 [ $# -ge 1 ] || { echo "usage: $0 OUT_DIR [APP_DIR]" >&2; exit 2; }
 mkdir -p "$1"
 out=$(cd "$1" && pwd)
-rm -rf "$out"/yelahze-* "$out/BUILD_INFO.txt" "$out"/.staging.*
-
 refuse() {
   echo "refusing to build: $1" >&2
   exit 1
@@ -60,6 +59,10 @@ case "$(realpath -e -- "$work/src/$dir${TARGET:-lib/main.dart}" 2>/dev/null)" in
   "$work/src"/*) ;;
   *) refuse "TARGET is not a file inside the export" ;;
 esac
+# This run's own result, and only that: a failure must not leave an earlier
+# build of this commit looking like the new one.
+result="$out/yelahze-${sha:0:12}"
+rm -rf -- "$result"
 
 (cd "$work/src/$dir" &&
   flutter pub get --enforce-lockfile &&
@@ -78,16 +81,22 @@ for abi in arm64-v8a armeabi-v7a; do
   info+=$'\n'"apk $(cd "$stage" && sha256sum "$name")"
 done
 
-# What the app's own assets are inside the file, to check which pack shipped.
-apk="$stage/yelahze-${sha:0:12}-arm64-v8a.apk"
+# What the app's own assets are inside each file, to check which pack shipped.
 prefix=assets/flutter_assets/assets/
-while IFS= read -r entry; do
-  digest=$(unzip -p "$apk" "$entry" | sha256sum)
-  info+=$'\n'"asset ${digest%% *}  ${entry#"$prefix"}"
-done < <(unzip -Z1 "$apk" "$prefix*" | LC_ALL=C sort)
+assets() {
+  local entry digest
+  unzip -Z1 "$1" "$prefix*" | LC_ALL=C sort | while IFS= read -r entry; do
+    digest=$(unzip -p "$1" "$entry" | sha256sum)
+    echo "asset ${digest%% *}  ${entry#"$prefix"}"
+  done
+}
+arm64=$(assets "$stage/yelahze-${sha:0:12}-arm64-v8a.apk")
+arm32=$(assets "$stage/yelahze-${sha:0:12}-armeabi-v7a.apk")
+[ "$arm64" = "$arm32" ] || { echo "the two APKs hold different assets" >&2; exit 1; }
+info+=$'\n'"$arm64"
 
 echo "$info" >"$stage/BUILD_INFO.txt"
 chmod 755 "$stage"
 sync
-mv -T "$stage" "$out/yelahze-${sha:0:12}"
-cat "$out/yelahze-${sha:0:12}/BUILD_INFO.txt"
+mv -T "$stage" "$result"
+cat "$result/BUILD_INFO.txt"
