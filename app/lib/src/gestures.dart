@@ -4,7 +4,7 @@
 library;
 
 import 'dart:math' as math;
-import 'dart:ui' show Offset;
+import 'dart:ui' show Offset, Rect;
 
 import 'package:stage_contract/stage_contract.dart' show GestureType;
 
@@ -21,20 +21,22 @@ const double pinchThreshold = 1.25;
 const double handleScaleThreshold = 24;
 
 /// A one finger control shown beside an object that can be rotated or scaled.
-class Handle {
-  const Handle({
+/// Where it goes is decided by `handlesIn` in the contract.
+class ScreenHandle {
+  const ScreenHandle({
     required this.object,
     required this.gesture,
-    required this.centre,
+    required this.area,
     required this.pivot,
   });
   final String object;
   final GestureType gesture;
 
-  /// Where the handle is drawn, and the centre of its object.
-  final Offset centre, pivot;
+  /// Where the handle is drawn and touched.
+  final Rect area;
 
-  static const double radius = 24;
+  /// Centre of its object.
+  final Offset pivot;
 }
 
 class Gesture {
@@ -53,7 +55,7 @@ class GestureInterpreter {
   final _down = <int, Offset>{};
   final _now = <int, Offset>{};
   _Mode _mode = _Mode.idle;
-  Handle? _handle;
+  ScreenHandle? _handle;
   double _travel = 0;
   double _turn = 0;
   double _lastAngle = 0;
@@ -64,7 +66,7 @@ class GestureInterpreter {
       ? (_down.values.single, _now.values.single)
       : null;
 
-  void down(int pointer, Offset p, {Handle? handle}) {
+  void down(int pointer, Offset p, {ScreenHandle? handle}) {
     if (_mode == _Mode.spent) {
       _down[pointer] = _now[pointer] = p;
       return;

@@ -100,9 +100,7 @@ class _SceneViewState extends State<SceneView> {
             _gestures.down(
               e.pointer,
               p,
-              handle: handles
-                  .where((h) => (h.centre - p).distance <= Handle.radius)
-                  .firstOrNull,
+              handle: handles.where((h) => h.area.contains(p)).firstOrNull,
             );
           },
           onPointerMove: (e) {
@@ -125,7 +123,7 @@ class _SceneViewState extends State<SceneView> {
               for (final h in handles)
                 Positioned.fromRect(
                   key: ValueKey('handle-${h.object}-${h.gesture.name}'),
-                  rect: Rect.fromCircle(center: h.centre, radius: 18),
+                  rect: h.area.deflate(h.area.width / 8),
                   // The action list is the screen reader's route.
                   child: ExcludeSemantics(child: _HandleIcon(h.gesture)),
                 ),

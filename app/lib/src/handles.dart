@@ -12,46 +12,48 @@ Rect pixelRect(RelRect r, Size scene) => Rect.fromLTWH(
   r.h * scene.height,
 );
 
-/// Handles for every available rotate and scale action. Each one sits on a
-/// corner of its object, preferring a corner that covers no other object and
-/// no earlier handle, so that it does not steal their touches.
-List<Handle> placeHandles(Stage s, World w, Size scene) {
-  final handles = <Handle>[];
-  for (final a in availableActions(s, w)) {
-    if (a.gesture != GestureType.rotate && a.gesture != GestureType.scale) {
-      continue;
-    }
-    final rect = pixelRect(stateOf(s, w, a.object).rect, scene);
-    const r = Handle.radius;
-    final others = [
-      for (final id in s.objects.keys)
-        if (id != a.object && !stateOf(s, w, id).hidden)
-          pixelRect(stateOf(s, w, id).rect, scene),
-    ];
-    Offset clamp(Offset c) => Offset(
-      c.dx.clamp(r, math.max(r, scene.width - r)),
-      c.dy.clamp(r, math.max(r, scene.height - r)),
-    );
-    final corners = [
-      rect.bottomLeft,
-      rect.bottomRight,
-      rect.topLeft,
-      rect.topRight,
-    ].map(clamp).toList();
-    bool free(Offset c) {
-      final box = Rect.fromCircle(center: c, radius: r);
-      return others.every((o) => !o.overlaps(box)) &&
-          handles.every((h) => (h.centre - c).distance >= 2 * r);
-    }
+const _reference = Size(referenceWidthDp, referenceHeightDp);
 
-    handles.add(
-      Handle(
-        object: a.object,
-        gesture: a.gesture,
-        centre: corners.firstWhere(free, orElse: () => corners.first),
+/// The contract's handles on a scene of any size. It picks the corner at the
+/// reference size; here the handle is drawn around that same corner. A handle
+/// is 48dp, and shrinks with a scene smaller than the reference so that it can
+/// never reach further than the contract checked. A handle with no free corner
+/// is left out: two fingers and the action list still work.
+List<ScreenHandle> placeHandles(Stage s, World w, Size scene) {
+  final side = minTouchDp * math.min(1.0, scene.width / referenceWidthDp);
+  Offset inside(Offset c, Size box, double size) => Offset(
+    c.dx.clamp(size / 2, math.max(size / 2, box.width - size / 2)),
+    c.dy.clamp(size / 2, math.max(size / 2, box.height - size / 2)),
+  );
+  List<Offset> corners(Rect r) => [
+    r.bottomLeft,
+    r.bottomRight,
+    r.topLeft,
+    r.topRight,
+  ];
+
+  final result = <ScreenHandle>[];
+  for (final h in handlesIn(s, w)) {
+    final spot = h.rect;
+    if (spot == null) continue;
+    final object = stateOf(s, w, h.object).rect;
+    final chosen = pixelRect(spot, _reference).center;
+    final corner = corners(pixelRect(object, _reference)).indexWhere(
+      (c) => (inside(c, _reference, minTouchDp) - chosen).distance < .01,
+    );
+    final rect = pixelRect(object, scene);
+    result.add(
+      ScreenHandle(
+        object: h.object,
+        gesture: h.gesture,
+        area: Rect.fromCenter(
+          center: inside(corners(rect)[corner], scene, side),
+          width: side,
+          height: side,
+        ),
         pivot: rect.center,
       ),
     );
   }
-  return handles;
+  return result;
 }

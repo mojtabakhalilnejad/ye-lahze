@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show Offset, Rect;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stage_contract/stage_contract.dart' show GestureType;
@@ -93,10 +94,10 @@ void main() {
         ..down(
           1,
           start,
-          handle: Handle(
+          handle: ScreenHandle(
             object: 'x',
             gesture: type,
-            centre: start,
+            area: Rect.fromCircle(center: start, radius: 24),
             pivot: start - const Offset(50, 0),
           ),
         );
