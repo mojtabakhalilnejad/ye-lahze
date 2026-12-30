@@ -96,8 +96,9 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'Vazirmatn',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
-    yield LicenseEntryWithLineBreaks(['Ye Lahze'], 'pack $packSha');
   });
+  // Also keeps the marker in the compiled code, where verify.py looks.
+  debugPrint('pack $packSha');
   final (pack, art) = await loadSamplePack(rootBundle);
   runApp(
     YeLahzeApp(
