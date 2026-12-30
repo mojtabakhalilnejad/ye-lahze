@@ -144,7 +144,7 @@
   "actions": [
     {
       "id": "turn-fish",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "fish",
       "label": "چرخاندن دیس بلند ماهی",
       "when": {
@@ -157,7 +157,7 @@
     },
     {
       "id": "unturn-fish",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "fish",
       "label": "چرخاندن دیس بلند ماهی",
       "when": {
@@ -196,7 +196,7 @@
     },
     {
       "id": "turn-bread",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "bread",
       "label": "چرخاندن سبد نان مثلثی",
       "when": {
@@ -209,7 +209,7 @@
     },
     {
       "id": "unturn-bread",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "bread",
       "label": "چرخاندن سبد نان مثلثی",
       "when": {
@@ -248,7 +248,7 @@
     },
     {
       "id": "turn-soup",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "soup",
       "label": "چرخاندن کاسهٔ گرد آش",
       "when": {
@@ -273,7 +273,7 @@
     },
     {
       "id": "turn-greens",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "greens",
       "label": "چرخاندن سبزی خوردن",
       "when": {
@@ -319,7 +319,7 @@
   },
   "hints": [
     "شکلِ جای خالی روی سفره رو با ظرف‌ها مقایسه کن.",
-    "دیس ماهی و سبد نان رو بچرخون، بعد همه رو بذار روی سفره."
+    "روی دیس ماهی و سبد نان بزن تا بچرخن، بعد همه رو بذار روی سفره."
   ],
   "why": "دو تا از ظرف‌ها باید می‌چرخیدن تا با جای خودشون جور بشن.",
   "joke": "سبزی خوردن: من همیشه یه گوشه جا پیدا می‌کنم!",

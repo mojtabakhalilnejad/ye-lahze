@@ -227,17 +227,17 @@ for oid, name, turns, off, on in dishes:
     states["on"] = S(f"{name}، روی سفره", rect=R(on, 0.72, 0.19, 0.2), sprite="straight")
     s.obj(oid, 1, R(off, 0.06, 0.19, 0.2), states)
     if turns:
-        s.act(f"turn-{oid}", ROTATE, oid, f"چرخاندن {name}", when=is_(oid, "off"), set={oid: "ready"})
-        s.act(f"unturn-{oid}", ROTATE, oid, f"چرخاندن {name}", when=is_(oid, "ready"), set={oid: "off"})
+        s.act(f"turn-{oid}", TAP, oid, f"چرخاندن {name}", when=is_(oid, "off"), set={oid: "ready"})
+        s.act(f"unturn-{oid}", TAP, oid, f"چرخاندن {name}", when=is_(oid, "ready"), set={oid: "off"})
         s.act(f"misfit-{oid}", DRAG, oid, f"گذاشتن {name} روی سفره", target="sofreh", when=is_(oid, "off"),
               fb=f"{name}: این‌جوری توی جام نمی‌شینم!")
     else:
-        s.act(f"turn-{oid}", ROTATE, oid, f"چرخاندن {name}", when=is_(oid, "ready"),
+        s.act(f"turn-{oid}", TAP, oid, f"چرخاندن {name}", when=is_(oid, "ready"),
               fb=f"{name}: من از همه طرف یه شکلم.")
     s.act(f"place-{oid}", DRAG, oid, f"گذاشتن {name} روی سفره", target="sofreh", when=is_(oid, "ready"), set={oid: "on"})
 s.end(all_(*[is_(d[0], "on") for d in dishes]),
       ["شکلِ جای خالی روی سفره رو با ظرف‌ها مقایسه کن.",
-       "دیس ماهی و سبد نان رو بچرخون، بعد همه رو بذار روی سفره."],
+       "روی دیس ماهی و سبد نان بزن تا بچرخن، بعد همه رو بذار روی سفره."],
       "دو تا از ظرف‌ها باید می‌چرخیدن تا با جای خودشون جور بشن.",
       "سبزی خوردن: من همیشه یه گوشه جا پیدا می‌کنم!",
       ["turn-fish", "turn-bread", "place-fish", "place-bread", "place-soup", "place-greens"])

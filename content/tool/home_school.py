@@ -79,14 +79,14 @@ for oid, rect, kind, start, goal, where in tiles:
     s.obj(oid, 0, rect, {n: S(f"کاشی {where}، {d}") for n, d in turns}, initial=start)
     for i, (n, _) in enumerate(turns):
         nxt = turns[(i + 1) % len(turns)][0]
-        s.act(f"turn-{oid}-{n}", ROTATE, oid, f"چرخاندن کاشی {where}", when=is_(oid, n), set={oid: nxt})
+        s.act(f"turn-{oid}-{n}", TAP, oid, f"چرخاندن کاشی {where}", when=is_(oid, n), set={oid: nxt})
 s.act("send", TAP, "roach", "راهی کردن سوسک", when=open_path, set={"roach": "home", "drain": "happy"})
 s.act("blocked", TAP, "roach", "راهی کردن سوسک", when=not_(open_path), fb="سوسک: راه بسته‌ست، با حوله که نمی‌تونم بپرم!")
 s.act("slipper-roach", DRAG, "slipper", "بردن دمپایی سمت سوسک", target="roach", fb="سوسک: نزن! دارم خودم می‌رم حموم.")
 s.act("slipper-drain", DRAG, "slipper", "بردن دمپایی روی چاهک", target="drain", fb="دمپایی: من شیرجه بلد نیستم.")
 s.end(is_("roach", "home"),
       ["سوسک فقط از روی خط رد می‌شه. خط کاشی‌ها رو تا چاهک دنبال کن.",
-       "سه کاشیِ بالا چپ، بالا راست و پایین راست رو به هم وصل کن، بعد روی سوسک بزن."],
+       "روی کاشی بزنی می‌چرخه. بالا چپ، بالا راست و پایین راست رو وصل کن، بعد سوسک رو بزن."],
       "وقتی خط‌ها پشت هم شدن، راه از کنار سوسک تا چاهک باز شد.",
       "سوسک: آخیش! آب هم که گرمه.",
       ["turn-tile-a-v", "turn-tile-b-ne", "turn-tile-b-es", "turn-tile-c-h", "send"])

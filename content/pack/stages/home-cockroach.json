@@ -169,7 +169,7 @@
   "actions": [
     {
       "id": "turn-tile-a-h",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-a",
       "label": "چرخاندن کاشی بالا چپ",
       "when": {
@@ -182,7 +182,7 @@
     },
     {
       "id": "turn-tile-a-v",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-a",
       "label": "چرخاندن کاشی بالا چپ",
       "when": {
@@ -195,7 +195,7 @@
     },
     {
       "id": "turn-tile-b-wn",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-b",
       "label": "چرخاندن کاشی بالا راست",
       "when": {
@@ -208,7 +208,7 @@
     },
     {
       "id": "turn-tile-b-ne",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-b",
       "label": "چرخاندن کاشی بالا راست",
       "when": {
@@ -221,7 +221,7 @@
     },
     {
       "id": "turn-tile-b-es",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-b",
       "label": "چرخاندن کاشی بالا راست",
       "when": {
@@ -234,7 +234,7 @@
     },
     {
       "id": "turn-tile-b-sw",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-b",
       "label": "چرخاندن کاشی بالا راست",
       "when": {
@@ -247,7 +247,7 @@
     },
     {
       "id": "turn-tile-c-h",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-c",
       "label": "چرخاندن کاشی پایین راست",
       "when": {
@@ -260,7 +260,7 @@
     },
     {
       "id": "turn-tile-c-v",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-c",
       "label": "چرخاندن کاشی پایین راست",
       "when": {
@@ -273,7 +273,7 @@
     },
     {
       "id": "turn-tile-d-wn",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-d",
       "label": "چرخاندن کاشی پایین چپ",
       "when": {
@@ -286,7 +286,7 @@
     },
     {
       "id": "turn-tile-d-ne",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-d",
       "label": "چرخاندن کاشی پایین چپ",
       "when": {
@@ -299,7 +299,7 @@
     },
     {
       "id": "turn-tile-d-es",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-d",
       "label": "چرخاندن کاشی پایین چپ",
       "when": {
@@ -312,7 +312,7 @@
     },
     {
       "id": "turn-tile-d-sw",
-      "gesture": "rotate",
+      "gesture": "tap",
       "object": "tile-d",
       "label": "چرخاندن کاشی پایین چپ",
       "when": {
@@ -397,7 +397,7 @@
   },
   "hints": [
     "سوسک فقط از روی خط رد می‌شه. خط کاشی‌ها رو تا چاهک دنبال کن.",
-    "سه کاشیِ بالا چپ، بالا راست و پایین راست رو به هم وصل کن، بعد روی سوسک بزن."
+    "روی کاشی بزنی می‌چرخه. بالا چپ، بالا راست و پایین راست رو وصل کن، بعد سوسک رو بزن."
   ],
   "why": "وقتی خط‌ها پشت هم شدن، راه از کنار سوسک تا چاهک باز شد.",
   "joke": "سوسک: آخیش! آب هم که گرمه.",
