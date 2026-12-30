@@ -18,6 +18,7 @@ class SceneView extends StatefulWidget {
     required this.world,
     required this.onAction,
     this.interactive = true,
+    this.spriteBuilder = placeholderSprite,
   });
   final Stage stage;
   final World world;
@@ -26,6 +27,7 @@ class SceneView extends StatefulWidget {
   /// False draws a picture only: no touches and no handles. Used where the
   /// scene would be too small for 48dp targets.
   final bool interactive;
+  final SpriteBuilder spriteBuilder;
 
   @override
   State<SceneView> createState() => _SceneViewState();
@@ -192,7 +194,7 @@ class _SceneViewState extends State<SceneView> {
                     ),
                   ),
                 )
-              : CustomPaint(painter: SpritePainter(state.sprite!)),
+              : widget.spriteBuilder(state.sprite!),
         ),
       ),
     );
