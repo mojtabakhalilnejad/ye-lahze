@@ -22,6 +22,11 @@ for abi in arm64-v8a armeabi-v7a; do
   cp lib/*.dart "$d/assets/flutter_assets/assets/"
   [ "${DIFFER_ABI:-}" != "$abi" ] || echo more >>"$d/assets/flutter_assets/assets/main.dart"
   (cd "$d" && python3 -m zipfile -c "$out/app-$abi-release.apk" lib assets)
+  if [ "${REPEAT_ABI:-}" = "$abi" ]; then
+    python3 -W ignore -c 'import sys, zipfile
+zipfile.ZipFile(sys.argv[1], "a").writestr(sys.argv[2], "other")' \
+      "$out/app-$abi-release.apk" "lib/$abi/libapp.so"
+  fi
   rm -rf "$d"
 done
 FAKE
@@ -57,6 +62,10 @@ check "PREPARE runs inside the export" \
   'PREPARE=tools/prepare.sh build && grep -q generated.dart "$result/BUILD_INFO.txt" && [ ! -e app/lib/generated.dart ]'
 check "a bad second ABI publishes nothing and removes the old build" \
   '! FAIL_ABI=armeabi-v7a build && [ -z "$(ls -A "$root/out")" ]'
+for abi in arm64-v8a armeabi-v7a; do
+  check "a repeated entry name in $abi is rejected" \
+    '! REPEAT_ABI=$abi build && grep -q "repeated entry" "$root/log" && [ -z "$(ls -A "$root/out")" ]'
+done
 check "ABIs with different assets are rejected" \
   '! DIFFER_ABI=armeabi-v7a build && grep -q "different assets" "$root/log" && [ -z "$(ls -A "$root/out")" ]'
 mkdir -p "$root/out/yelahze-000000000000" "$root/out/.staging.other"

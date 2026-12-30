@@ -73,6 +73,9 @@ rm -rf -- "$result"
 info="source_sha $sha"
 for abi in arm64-v8a armeabi-v7a; do
   apk="$work/src/${dir}build/app/outputs/flutter-apk/app-$abi-release.apk"
+  # Two entries of one name would make what is hashed below ambiguous.
+  repeated=$(unzip -Z1 "$apk" | LC_ALL=C sort | uniq -d)
+  [ -z "$repeated" ] || { echo "repeated entry names in $apk" >&2; exit 1; }
   # The marker must be inside the compiled code of this very file.
   marked=$(unzip -p "$apk" "lib/$abi/libapp.so" | grep -a -c -- "$sha" || true)
   [ "$marked" != 0 ] || { echo "no source marker in $apk" >&2; exit 1; }
