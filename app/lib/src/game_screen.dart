@@ -105,69 +105,169 @@ class GameScreenState extends State<GameScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final won = _stars != null;
-    final promptInScene = _stage.objects.values.any(
-      (o) => o.role == ObjectRole.prompt,
-    );
-    return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, box) {
-            // The scene keeps its 4:5 box first; text scrolls in what is left.
-            // Contract touch sizes assume at least 320 x 400 here.
-            const chrome = 56 + 56 + 56;
-            final height = math.min(
-              box.maxWidth * 1.25,
-              math.max(0.0, box.maxHeight - chrome),
-            );
-            return Column(
-              children: [
-                SizedBox(height: 56, child: _header()),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_feedback case final text?)
-                          Semantics(
-                            liveRegion: true,
-                            child: _Card(text, key: const Key('feedback')),
-                          ),
-                        if (won) ...[
-                          _Card(
-                            '${'★' * _stars!}${'☆' * (3 - _stars!)}',
-                            key: const Key('stars'),
-                          ),
-                          _Card(_stage.joke),
-                          _Card('چرا این بود؟ ${_stage.why}'),
-                        ] else if (!promptInScene)
-                          _Card(_stage.prompt),
-                      ],
-                    ),
-                  ),
-                ),
-                Center(
-                  child: SizedBox(
-                    width: height * 0.8,
-                    height: height,
-                    child: SceneView(
-                      key: const Key('scene'),
-                      stage: _stage,
-                      world: world,
-                      onAction: _act,
-                    ),
-                  ),
-                ),
-                SizedBox(height: 56, child: won ? _resultBar() : _playBar()),
-              ],
-            );
-          },
+  Widget build(BuildContext context) => Scaffold(
+    body: SafeArea(
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final w = box.maxWidth, h = box.maxHeight;
+          if (w >= _sideWidth && h >= referenceHeightDp) return _wide(w, h);
+          if (w >= referenceWidthDp && h >= _scrollHeight) {
+            return h >= _fixedHeight ? _tall(w, h) : _scrolling(w, h);
+          }
+          return _compact(w);
+        },
+      ),
+    ),
+  );
+
+  // Every layout with a touchable scene keeps it at least 320 x 400, the size
+  // the contract checks 48dp targets at. Where that cannot be done the scene
+  // is only a picture and the moves are listed as buttons.
+
+  static const _bar = 56.0;
+
+  /// Room for the header, one card, the reference scene and the bar.
+  static const _fixedHeight = referenceHeightDp + 3 * _bar;
+
+  /// Below this a scrolled page could be all scene, with nothing to drag.
+  static const _scrollHeight = referenceHeightDp + 64;
+
+  /// Narrowest side column next to a reference scene.
+  static const _sideColumn = 200.0;
+  static const _sideWidth = referenceWidthDp + _sideColumn;
+
+  Widget _scene(double height) => Center(
+    child: SizedBox(
+      width: height * referenceWidthDp / referenceHeightDp,
+      height: height,
+      child: SceneView(
+        key: const Key('scene'),
+        stage: _stage,
+        world: world,
+        onAction: _act,
+      ),
+    ),
+  );
+
+  Widget _textArea() => SingleChildScrollView(
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: _cards(),
+    ),
+  );
+
+  Widget _controls() =>
+      SizedBox(height: _bar, child: _stars == null ? _playBar() : _resultBar());
+
+  /// Scene first; text scrolls in what is left.
+  Widget _tall(double width, double height) => Column(
+    children: [
+      SizedBox(height: _bar, child: _header()),
+      Expanded(child: _textArea()),
+      _scene(math.min(width * 1.25, height - 3 * _bar)),
+      _controls(),
+    ],
+  );
+
+  /// Landscape and large screens: scene beside the text.
+  Widget _wide(double width, double height) => Row(
+    children: [
+      Expanded(
+        child: Column(
+          children: [
+            SizedBox(height: _bar, child: _header()),
+            Expanded(child: _textArea()),
+            _controls(),
+          ],
         ),
       ),
-    );
-  }
+      SizedBox(
+        width:
+            math.min(height, (width - _sideColumn) * 1.25) *
+            referenceWidthDp /
+            referenceHeightDp,
+        child: _scene(math.min(height, (width - _sideColumn) * 1.25)),
+      ),
+    ],
+  );
+
+  /// Short portrait: the whole page scrolls, except by dragging the scene.
+  Widget _scrolling(double width, double height) => SingleChildScrollView(
+    key: const Key('page'),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(height: _bar, child: _header()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: _cards(),
+          ),
+        ),
+        _scene(math.min(width * 1.25, height - 64)),
+        _controls(),
+      ],
+    ),
+  );
+
+  /// Too small for a touchable scene: every move is a full size button.
+  Widget _compact(double width) => ListView(
+    key: const Key('compact'),
+    padding: const EdgeInsets.all(8),
+    children: [
+      SizedBox(height: _bar, child: _header()),
+      ..._cards(),
+      Center(
+        child: SizedBox(
+          width: math.max(0, math.min(width - 16, 192)),
+          height: math.max(0, math.min(width - 16, 192)) * 1.25,
+          child: SceneView(
+            key: const Key('picture'),
+            stage: _stage,
+            world: world,
+            onAction: _act,
+            interactive: false,
+          ),
+        ),
+      ),
+      if (_stars == null) ...[
+        for (final a in availableActions(_stage, world))
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: OutlinedButton(
+              key: ValueKey('action-${a.id}'),
+              onPressed: () => _act(a),
+              child: Text(a.label, textAlign: TextAlign.center),
+            ),
+          ),
+      ],
+      const SizedBox(height: 16),
+      Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 12,
+        runSpacing: 8,
+        children: _stars == null
+            ? [_hintButton(), _skipButton()]
+            : _resultButtons(),
+      ),
+    ],
+  );
+
+  List<Widget> _cards() => [
+    if (_feedback case final text?)
+      Semantics(
+        liveRegion: true,
+        child: _Card(text, key: const Key('feedback')),
+      ),
+    if (_stars case final stars?) ...[
+      _Card('${'★' * stars}${'☆' * (3 - stars)}', key: const Key('stars')),
+      _Card(_stage.joke),
+      _Card('چرا این بود؟ ${_stage.why}'),
+    ] else if (!_stage.objects.values.any((o) => o.role == ObjectRole.prompt))
+      _Card(_stage.prompt),
+  ];
 
   Widget _header() => Row(
     children: [
@@ -193,19 +293,24 @@ class GameScreenState extends State<GameScreen> {
     ],
   );
 
-  Widget _playBar() => _bar([
-    FilledButton(onPressed: _showHints, child: const Text('راهنما')),
+  Widget _hintButton() =>
+      FilledButton(onPressed: _showHints, child: const Text('راهنما'));
+
+  Widget _skipButton() => OutlinedButton(
+    onPressed: () {
+      widget.progress.skip(_stage.id);
+      Navigator.pop(context, GameExit.back);
+    },
+    child: const Text('رد کردن'),
+  );
+
+  Widget _playBar() => _row([
+    _hintButton(),
     OutlinedButton(onPressed: _showActions, child: const Text('کارها')),
-    OutlinedButton(
-      onPressed: () {
-        widget.progress.skip(_stage.id);
-        Navigator.pop(context, GameExit.back);
-      },
-      child: const Text('رد کردن'),
-    ),
+    _skipButton(),
   ]);
 
-  Widget _resultBar() => _bar([
+  List<Widget> _resultButtons() => [
     if (widget.hasNext)
       FilledButton(
         onPressed: () => Navigator.pop(context, GameExit.next),
@@ -215,20 +320,16 @@ class GameScreenState extends State<GameScreen> {
       onPressed: () => Navigator.pop(context, GameExit.back),
       child: const Text('مراحل'),
     ),
-  ]);
+  ];
 
-  /// Scales down instead of clipping at large text sizes.
-  Widget _bar(List<Widget> buttons) => Center(
-    child: FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 12,
-          children: buttons,
-        ),
-      ),
+  Widget _resultBar() => _row(_resultButtons());
+
+  /// Scrolls sideways at large text sizes; buttons are never scaled down.
+  Widget _row(List<Widget> buttons) => Center(
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(spacing: 12, children: buttons),
     ),
   );
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:stage_contract/stage_contract.dart';
 
@@ -16,10 +17,15 @@ class SceneView extends StatefulWidget {
     required this.stage,
     required this.world,
     required this.onAction,
+    this.interactive = true,
   });
   final Stage stage;
   final World world;
   final ValueChanged<StageAction> onAction;
+
+  /// False draws a picture only: no touches and no handles. Used where the
+  /// scene would be too small for 48dp targets.
+  final bool interactive;
 
   @override
   State<SceneView> createState() => _SceneViewState();
@@ -81,7 +87,10 @@ class _SceneViewState extends State<SceneView> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
-        final handles = placeHandles(s, w, size);
+        if (size.isEmpty) return const SizedBox.shrink();
+        final handles = widget.interactive
+            ? placeHandles(s, w, size)
+            : const <ScreenHandle>[];
         final visible = [
           for (final o in s.objects.values)
             if (!stateOf(s, w, o.id).hidden) o,
@@ -93,7 +102,7 @@ class _SceneViewState extends State<SceneView> {
             ..remove(dragged)
             ..add(dragged);
         }
-        return Listener(
+        final scene = Listener(
           behavior: HitTestBehavior.opaque,
           onPointerDown: (e) {
             final p = e.localPosition;
@@ -129,6 +138,19 @@ class _SceneViewState extends State<SceneView> {
                 ),
             ],
           ),
+        );
+        if (!widget.interactive) return IgnorePointer(child: scene);
+        // A touch that starts on the scene is never a page scroll.
+        return RawGestureDetector(
+          gestures: {
+            EagerGestureRecognizer:
+                GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+                  EagerGestureRecognizer.new,
+                  (_) {},
+                ),
+          },
+          excludeFromSemantics: true,
+          child: scene,
         );
       },
     );

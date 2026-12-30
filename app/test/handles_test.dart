@@ -118,4 +118,77 @@ void main() {
     expect(worldOf(tester)['middle'], 'b');
     expect(validateStage(s), isNotEmpty);
   });
+
+  testWidgets('two handles on one object leave the object its own touch', (
+    tester,
+  ) async {
+    useScreen(tester, const Size(360, 780));
+    final s = twoHandles();
+    expect(validateStage(s), isEmpty);
+    final w = s.initialWorld;
+    await pumpGame(tester, s);
+    final rotate = tester.getRect(
+      find.byKey(const ValueKey('handle-middle-rotate')),
+    );
+    final scale = tester.getRect(
+      find.byKey(const ValueKey('handle-middle-scale')),
+    );
+    expect(rotate.overlaps(scale), isFalse);
+    for (final a in availableActions(s, w)) {
+      await pumpGame(tester, s);
+      switch (a.gesture) {
+        case GestureType.tap:
+          final at = touchPoint(s, w, a.object)!;
+          await tester.tapAt(onScene(tester, at));
+          await tester.pump();
+        case GestureType.rotate || GestureType.scale:
+          await useHandle(tester, a);
+        case GestureType.drag:
+          fail('no drag here');
+      }
+      expect(worldOf(tester), perform(s, w, a), reason: a.id);
+    }
+  });
+}
+
+/// One object that can be tapped, turned and resized, and a neighbour.
+Stage twoHandles() {
+  Map<String, Object> object(String id, double x) => {
+    'id': id,
+    'layer': 1,
+    'rect': {'x': x, 'y': 0.4, 'w': 0.3, 'h': 0.24},
+    'initial': 'a',
+    'states': {
+      for (final s in ['a', 'b', 'c', 'd'])
+        s: {'sprite': 'square', 'label': '$id $s'},
+    },
+  };
+  Map<String, Object> action(String object, String gesture, String to) => {
+    'id': '$gesture-$object',
+    'gesture': gesture,
+    'object': object,
+    'label': '$gesture $object',
+    'set': {object: to},
+  };
+  return parseStage(<String, Object?>{
+    'schemaVersion': 1,
+    'id': 'two-handles',
+    'chapter': 'demo',
+    'order': 1,
+    'mechanic': 'gestures',
+    'title': 'دو دستگیره',
+    'prompt': 'بچرخان.',
+    'objects': <Object?>[object('middle', 0.3), object('side', 0.68)],
+    'actions': <Object?>[
+      action('middle', 'rotate', 'b'),
+      action('middle', 'scale', 'c'),
+      action('middle', 'tap', 'd'),
+      action('side', 'tap', 'b'),
+    ],
+    'win': {'object': 'middle', 'state': 'b'},
+    'hints': ['یک', 'دو'],
+    'why': 'آزمایش.',
+    'joke': 'تمام.',
+    'solution': ['rotate-middle'],
+  });
 }
