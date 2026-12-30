@@ -4,7 +4,15 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:stage_contract/stage_contract.dart' show isValidId;
+
+// The saved layout is a fixed contract:
+//   {"version":1,"stars":{id:1..3},"hints":{id:1..2},"skipped":[id]}
+// An id is a stage id of the contract. An app ships one pack, in which ids are
+// unique, so there is no pack namespace: renaming a stage id loses its
+// progress, and reusing one hands the old progress to the new stage.
 
 /// Version of the saved layout. A file with any other version is not read.
 const saveVersion = 1;
@@ -46,9 +54,10 @@ class SaveData {
       'skipped': final List<Object?> skipped,
     }) {
       bool within(Object? v, int max) => v is int && v >= 1 && v <= max;
-      if (stars.values.every((v) => within(v, 3)) &&
+      if ([...stars.keys, ...hints.keys].every(isValidId) &&
+          stars.values.every((v) => within(v, 3)) &&
           hints.values.every((v) => within(v, 2)) &&
-          skipped.every((v) => v is String)) {
+          skipped.every((v) => v is String && isValidId(v))) {
         return SaveData(
           stars: stars.cast<String, int>(),
           hints: hints.cast<String, int>(),
@@ -66,11 +75,21 @@ class ProgressStore {
   ProgressStore(this.directory);
   final Directory directory;
 
+  /// Lets a test stop a save halfway.
+  @visibleForTesting
+  void Function()? betweenRenames;
+
   File get file => File('${directory.path}/progress.json');
   File get backup => File('${directory.path}/progress.json.bak');
   File get _temporary => File('${directory.path}/progress.json.tmp');
 
-  SaveData load() => _read(file) ?? _read(backup) ?? SaveData();
+  /// With no main file a save was stopped between its two renames, and the
+  /// temporary file is complete and newer than the backup.
+  SaveData load() =>
+      _read(file) ??
+      (file.existsSync() ? null : _read(_temporary)) ??
+      _read(backup) ??
+      SaveData();
 
   SaveData? _read(File f) {
     try {
@@ -82,12 +101,16 @@ class ProgressStore {
     }
   }
 
-  /// False when the disk refused; the game keeps the progress in memory.
+  /// False when the disk refused or the data is over the size that [load]
+  /// accepts. The last good file then stays, and the game goes on in memory.
   bool save(SaveData data) {
+    final bytes = utf8.encode(data.encode());
+    if (bytes.length > _maxBytes) return false;
     try {
-      _temporary.writeAsStringSync(data.encode(), flush: true);
+      _temporary.writeAsBytesSync(bytes, flush: true);
       // A damaged file must not replace a good backup.
       if (_read(file) != null) file.renameSync(backup.path);
+      betweenRenames?.call();
       _temporary.renameSync(file.path);
       return true;
     } on FileSystemException {

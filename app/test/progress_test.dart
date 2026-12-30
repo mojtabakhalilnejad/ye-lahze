@@ -56,12 +56,47 @@ void main() {
     expect(store().load().stars, {'c': 1});
   });
 
-  test('a stop between the two renames loses only the last change', () {
+  test('a stop between the two renames keeps the change being saved', () {
+    Progress(store()).solve('a');
+    final stopping = store()..betweenRenames = () => throw StateError('killed');
+    expect(() => Progress(stopping).solve('b'), throwsStateError);
+    expect(store().file.existsSync(), isFalse);
+    expect(store().backup.existsSync(), isTrue);
+    final p = Progress(store());
+    expect((p.starsOf('a'), p.starsOf('b')), (3, 3));
+    p.solve('c');
+    expect(Progress(store()).starsOf('b'), 3);
+  });
+
+  test('a half written temporary file falls back to the backup', () {
     Progress(store())
       ..solve('a')
       ..solve('b');
     store().file.deleteSync();
+    File('${dir.path}/progress.json.tmp').writeAsStringSync('{"version":1,');
     expect(Progress(store()).starsOf('a'), 3);
+  });
+
+  test('a save too big to be read back is not written', () {
+    Progress(store()).solve('a');
+    final big = SaveData(skipped: {for (var i = 0; i < 9000; i++) 'stage-$i'});
+    expect(store().save(big), isFalse);
+    expect(store().load().stars, {'a': 3});
+  });
+
+  test('only ids and levels of the saved contract get in', () {
+    final p = Progress(store())..solve('a');
+    expect(() => p.solve('Not An Id'), throwsArgumentError);
+    expect(() => p.skip(''), throwsArgumentError);
+    expect(() => p.seeHint('a', 3), throwsRangeError);
+    expect(() => p.seeHint('a', 0), throwsRangeError);
+    expect(Progress(store()).starsOf('a'), 3);
+    for (final bad in [
+      '{"version":1,"stars":{"A B":1},"hints":{},"skipped":[]}',
+      '{"version":1,"stars":{},"hints":{},"skipped":["../x"]}',
+    ]) {
+      expect(SaveData.decode(bad), isNull);
+    }
   });
 
   test('nothing saved, or nowhere to save, starts empty and keeps playing', () {
