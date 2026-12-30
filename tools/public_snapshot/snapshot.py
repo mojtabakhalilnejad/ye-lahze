@@ -59,6 +59,8 @@ URLS = {
     "https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.4/sdk/dartsdk-linux-x64-release.zip",
     "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz",
 }
+# Four-word runs that private text and public code may share: button names only.
+SHARED_OK = {"راهنما کارها رد کردن"}
 # Engine and app files that are deliberately left out.
 SKIPPED = ("app/.metadata", "app/README.md", "app/tool/")
 
@@ -215,7 +217,7 @@ def scan(files, secrets, pins=None):
         )
         if hit:
             problems.append(f"{path}: {hit} private stage or sprite id(s)")
-        hit = len(grams(w) & four)
+        hit = len(grams(w) & four - grams(words(" ".join(SHARED_OK))))
         if hit:
             problems.append(f"{path}: {hit} four-word run(s) shared with private text")
     return problems
