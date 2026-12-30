@@ -35,13 +35,13 @@ Stage parseStage(Object? json) {
   }
   final stage = Stage(
     id: r.id('id'),
-    chapter: r.oneOf('chapter', Chapter.values),
+    chapter: r.id('chapter'),
     order: r.integer('order'),
-    mechanic: r.oneOf('mechanic', Mechanic.values),
+    mechanic: r.id('mechanic'),
     title: r.text('title', max: 30),
     prompt: r.text('prompt', max: 90),
-    objects: objects,
-    actions: actions,
+    objects: Map.unmodifiable(objects),
+    actions: List.unmodifiable(actions),
     win: _condition(r.take('win'), r'$.win', 0),
     hints: r.strings('hints', max: 160),
     why: r.text('why', max: 220),
@@ -115,7 +115,7 @@ StageAction _action(_Obj a) {
     when: a.has('when')
         ? _condition(a.take('when'), '${a.path}.when', 0)
         : null,
-    set: set,
+    set: Map.unmodifiable(set),
     feedback: a.optionalText('feedback', max: 120),
   );
   a.done();

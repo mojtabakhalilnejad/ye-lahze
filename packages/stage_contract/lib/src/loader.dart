@@ -12,6 +12,39 @@ const int maxNodes = 5000;
 
 Stage loadStage(List<int> bytes) => parseStage(decodeStrict(bytes));
 
+class PackInfo {
+  const PackInfo({required this.chapters, required this.mechanics});
+
+  /// In display order.
+  final List<String> chapters, mechanics;
+}
+
+/// Reads `pack.json`: `{"chapters": [ids], "mechanics": [ids]}`.
+PackInfo loadPackInfo(List<int> bytes) {
+  final json = decodeStrict(bytes);
+  if (json is! Map<String, Object?> || json.length != 2) {
+    throw const ContractException(
+      r'$',
+      'must hold exactly "chapters" and "mechanics"',
+    );
+  }
+  List<String> ids(String key) {
+    final v = json[key];
+    if (v is! List || v.isEmpty || v.toSet().length != v.length) {
+      throw ContractException('\$.$key', 'must be a non-empty unique list');
+    }
+    return [
+      for (final id in v)
+        if (id is String && isValidId(id))
+          id
+        else
+          throw ContractException('\$.$key', 'has an invalid id'),
+    ];
+  }
+
+  return PackInfo(chapters: ids('chapters'), mechanics: ids('mechanics'));
+}
+
 /// Sprite id -> true once the real file is present, false while planned.
 Map<String, bool> loadManifest(List<int> bytes) {
   final json = decodeStrict(bytes);

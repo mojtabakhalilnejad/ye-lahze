@@ -219,8 +219,56 @@ void main() {
 
   test('pack rejects repeated ids and slots', () {
     final s = parseStage(base());
-    expect(validatePack([s, s]), hasLength(2));
+    const info = PackInfo(chapters: ['home'], mechanics: ['order']);
+    expect(validatePack(info, [s, s]), hasLength(2));
+    const other = PackInfo(chapters: ['x'], mechanics: ['y']);
+    expect(validatePack(other, [s]), hasLength(2));
   });
+
+  for (final (name, json) in <(String, Object?)>[
+    (
+      'a missing list',
+      {
+        'chapters': ['a'],
+      },
+    ),
+    (
+      'an extra key',
+      {
+        'chapters': ['a'],
+        'mechanics': ['b'],
+        'c': 1,
+      },
+    ),
+    (
+      'an empty list',
+      {
+        'chapters': <String>[],
+        'mechanics': ['b'],
+      },
+    ),
+    (
+      'a repeated id',
+      {
+        'chapters': ['a', 'a'],
+        'mechanics': ['b'],
+      },
+    ),
+    (
+      'a bad id',
+      {
+        'chapters': ['A'],
+        'mechanics': ['b'],
+      },
+    ),
+  ]) {
+    test('pack.json with $name is refused', () {
+      expect(
+        () => loadPackInfo(utf8.encode(jsonEncode(json))),
+        throwsA(isA<ContractException>()),
+      );
+    });
+  }
 
   group('availability', () {
     // b is hidden until a is pressed; b has no guard of its own.
@@ -260,6 +308,37 @@ void main() {
       act(json, 0)['set'] = {'a': 'on', 'b': 'off'};
       act(json, 0)['when'] = {'object': 'a', 'state': 'off'};
       expect(validateStage(parseStage(json)), isEmpty);
+    });
+
+    test('an action made outside the stage is refused', () {
+      final s = parseStage(base());
+      const forged = StageAction(
+        id: 'press-a',
+        gesture: GestureType.tap,
+        object: 'a',
+        target: null,
+        label: 'x',
+        when: null,
+        set: {'a': 'on', 'b': 'on'},
+        feedback: null,
+      );
+      expect(isAvailable(s, s.initialWorld, forged), isFalse);
+      expect(() => perform(s, s.initialWorld, forged), throwsStateError);
+    });
+
+    test('an action of another stage with the same objects is refused', () {
+      final s = parseStage(base());
+      final other = parseStage(base()..['id'] = 'other-stage');
+      final a = other.actions.first;
+      expect(isAvailable(other, other.initialWorld, a), isTrue);
+      expect(isAvailable(s, s.initialWorld, a), isFalse);
+      expect(() => perform(s, s.initialWorld, a), throwsStateError);
+    });
+
+    test('a parsed action cannot be edited afterwards', () {
+      final s = parseStage(base());
+      expect(() => s.actions.first.set['b'] = 'on', throwsUnsupportedError);
+      expect(() => s.actions.clear(), throwsUnsupportedError);
     });
 
     test('nothing is available after the goal', () {
