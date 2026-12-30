@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "sample-two-switches",
+  "chapter": "home",
+  "order": 2,
+  "mechanic": "order",
+  "title": "نمونهٔ دو کلید",
+  "prompt": "دادهٔ ساختگی: هر دو کلید را روشن کن.",
+  "objects": [
+    {
+      "id": "first",
+      "layer": 1,
+      "rect": { "x": 0.1, "y": 0.3, "w": 0.3, "h": 0.25 },
+      "initial": "off",
+      "states": {
+        "off": { "sprite": "shape-switch-off", "label": "کلید اول، خاموش" },
+        "on": { "sprite": "shape-switch-on", "label": "کلید اول، روشن" }
+      }
+    },
+    {
+      "id": "second",
+      "layer": 1,
+      "rect": { "x": 0.6, "y": 0.3, "w": 0.3, "h": 0.25 },
+      "initial": "off",
+      "states": {
+        "off": { "sprite": "shape-switch-off", "label": "کلید دوم، خاموش" },
+        "on": { "sprite": "shape-switch-on", "label": "کلید دوم، روشن" }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "press-first",
+      "gesture": "tap",
+      "object": "first",
+      "label": "زدن کلید اول",
+      "set": { "first": "on" }
+    },
+    {
+      "id": "press-second",
+      "gesture": "tap",
+      "object": "second",
+      "label": "زدن کلید دوم",
+      "when": { "object": "first", "state": "on" },
+      "set": { "second": "on" }
+    },
+    {
+      "id": "turn-second",
+      "gesture": "rotate",
+      "object": "second",
+      "label": "چرخاندن کلید دوم",
+      "feedback": "این کلید نمی‌چرخد."
+    }
+  ],
+  "win": {
+    "all": [
+      { "object": "first", "state": "on" },
+      { "object": "second", "state": "on" }
+    ]
+  },
+  "hints": ["راهنمای اول نمونه", "راهنمای دوم نمونه"],
+  "why": "توضیح نمونه.",
+  "joke": "پایان نمونه.",
+  "solution": ["press-first", "press-second"]
+}

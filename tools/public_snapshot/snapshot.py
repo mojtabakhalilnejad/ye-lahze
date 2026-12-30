@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Builds the public engine snapshot from one private commit. Pushes nothing.
+
+    python3 tools/public_snapshot/snapshot.py --ref <commit> --out <new dir>
+
+Every byte comes from that commit (never from the working tree), only paths in
+allowlist.txt are copied, and the result is scanned before it is committed. The
+output is a new git repository with a single commit and no private history.
+The commit SHA depends only on file contents and the source commit's date.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ALLOWLIST = "tools/public_snapshot/allowlist.txt"
+# Private material the snapshot is compared against. A path that ends in "/"
+# means every file under it. Add new private level folders here or --private.
+PRIVATE = [
+    "docs/DESIGN.md",
+    "docs/LEVELS.md",
+    "docs/PROJECT_BRIEF.md",
+    "docs/ROADMAP.md",
+    "packages/stage_contract/example/",
+]
+AUTHOR = ("Ye Lahze", "noreply@example.invalid")
+MESSAGE = "Initial public snapshot of the stage contract engine\n"
+
+FORBIDDEN = {
+    "token": r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|xox[abposr]-[\w-]{10,}"
+    r"|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|sk-[\w-]{20,}",
+    "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY",
+    "email address": r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}",
+    "Slack or chat reference": r"(?i)slack\.com|#ye-lahze|claude\.ai|\b[CU]0[A-Z0-9]{8,}\b"
+    r"|\b(?:session|chan|cmsg)_[A-Za-z0-9]{10,}",
+    "private repository name": r"mojtabakhalilnejad/ye-lahze(?!-engine)",
+    "pull request link": r"/pull/\d+",
+}
+URL_OK = (
+    "https://pub.dev",
+    "https://storage.googleapis.com/dart-archive/",
+)
+
+
+class Refused(Exception):
+    pass
+
+
+def git(repo, *args, env=None, data=None):
+    return subprocess.run(
+        ["git", "-C", str(repo), *args],
+        check=True,
+        capture_output=True,
+        env=env,
+        input=data,
+    ).stdout
+
+
+def tree(repo, ref):
+    """path -> mode for every file in the commit."""
+    out = git(repo, "ls-tree", "-r", "-z", "--full-tree", ref).decode()
+    return {
+        line.split("\t", 1)[1]: line.split()[0] for line in out.split("\0") if line
+    }
+
+
+def blob(repo, ref, path):
+    return git(repo, "cat-file", "blob", f"{ref}:{path}")
+
+
+def read_allowlist(text):
+    entries = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        dest, _, src = (p.strip() for p in line.partition("<-"))
+        src = src or dest
+        for p in (dest, src):
+            if p.startswith("/") or ".." in p.split("/") or "*" in p or p.endswith("/"):
+                raise Refused(f"allowlist: not a plain file path: {p}")
+        if dest in entries:
+            raise Refused(f"allowlist: {dest} is listed twice")
+        entries[dest] = src
+    return entries
+
+
+def words(text):
+    """Persian words with spelling variants folded together."""
+    text = re.sub("[\u064b-\u065f\u0670\u200c]", "", text)
+    text = text.translate(str.maketrans("يكىۀة", "یکیهه"))
+    return re.findall("[\u0621-\u063a\u0641-\u064a\u0671-\u06d3\u06f0-\u06f9]+", text)
+
+
+def grams(w, n=4):
+    return {" ".join(w[i : i + n]) for i in range(len(w) - n + 1)}
+
+
+def strings_in(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from strings_in(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from strings_in(v)
+
+
+def secrets_of(files):
+    """What must not appear: phrases, ids and whole files of private content."""
+    phrases, ids, four, hashes = set(), set(), set(), set()
+    for path, data in files.items():
+        hashes.add(hashlib.sha256(data).hexdigest())
+        text = data.decode("utf-8", "replace")
+        four |= grams(words(text))
+        if path.endswith(".md"):
+            # Stage names are bold, on-screen lines are in guillemets.
+            if path.endswith("LEVELS.md"):
+                for m in re.findall(r"\*\*(.+?)\*\*|«(.+?)»", text):
+                    w = words(m[0] or m[1])
+                    if len(w) > 1 or (m[0] and w and len(w[0]) > 4):
+                        phrases.add(" ".join(w))
+        elif path.endswith(".json"):
+            doc = json.loads(data)
+            if "/stages/" in path:
+                ids.add(doc["id"])
+                for s in strings_in(doc):
+                    if len(words(s)) > 1:
+                        phrases.add(" ".join(words(s)))
+            elif isinstance(doc, dict):
+                ids |= {k for k in doc if "-" in k}
+    # Mechanic names are public: they are an enum in the engine.
+    return phrases, ids, four, hashes
+
+
+def scan(files, secrets):
+    """Returns a list of problems; empty means clean."""
+    phrases, ids, four, hashes = secrets
+    problems = []
+    for path, data in sorted(files.items()):
+        if hashlib.sha256(data).hexdigest() in hashes:
+            problems.append(f"{path}: is identical to a private file")
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            problems.append(f"{path}: binary file")
+            continue
+        if "\0" in text:
+            problems.append(f"{path}: binary file")
+        for name, pattern in FORBIDDEN.items():
+            if re.search(pattern, text):
+                problems.append(f"{path}: contains a {name}")
+        for url in re.findall(r"https?://[^\s\"')>\]]+", text):
+            if not url.startswith(URL_OK):
+                problems.append(f"{path}: URL not on the allowed list: {url}")
+        w = words(text)
+        joined = f" {' '.join(w)} "
+        # Report where, not what: the report itself may be shared.
+        hit = sum(f" {p} " in joined for p in phrases)
+        if hit:
+            problems.append(f"{path}: {hit} phrase(s) from private stage content")
+        hit = sum(
+            bool(re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", text + "\n" + path))
+            for i in ids
+        )
+        if hit:
+            problems.append(f"{path}: {hit} private stage or sprite id(s)")
+        hit = len(grams(w) & four)
+        if hit:
+            problems.append(f"{path}: {hit} four-word run(s) shared with private text")
+    return problems
+
+
+def collect(repo, ref, extra_private=()):
+    listing = tree(repo, ref)
+    if ALLOWLIST not in listing:
+        raise Refused(f"{ALLOWLIST} is not in {ref}")
+    files = {}
+    for dest, src in read_allowlist(blob(repo, ref, ALLOWLIST).decode()).items():
+        if listing.get(src) != "100644":
+            raise Refused(f"{src}: missing, or not a plain file (mode {listing.get(src)})")
+        files[dest] = blob(repo, ref, src)
+    # New engine code must be reviewed into the allowlist, not dropped silently.
+    for path in listing:
+        if re.match(r"packages/stage_contract/(lib|bin|test)/", path) and path not in files:
+            raise Refused(f"{path}: engine file that the allowlist does not mention")
+    private = {}
+    for entry in [*PRIVATE, *extra_private]:
+        found = [p for p in listing if p == entry or (entry.endswith("/") and p.startswith(entry))]
+        if not found:
+            raise Refused(f"private source {entry} is not in {ref}; the scan would be blind")
+        for p in found:
+            private[p] = blob(repo, ref, p)
+    return files, private
+
+
+def build(repo, ref, out, extra_private=()):
+    ref = git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
+    files, private = collect(repo, ref, extra_private)
+    problems = scan(files, secrets_of(private))
+    if problems:
+        raise Refused("scan failed:\n  " + "\n  ".join(problems))
+
+    out = Path(out)
+    if out.exists() and any(out.iterdir()):
+        raise Refused(f"{out} is not empty")
+    out.mkdir(parents=True, exist_ok=True)
+    date = git(repo, "show", "-s", "--format=%cI", ref).decode().strip()
+    env = {
+        "PATH": os.environ["PATH"],
+        "HOME": str(out),
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_AUTHOR_NAME": AUTHOR[0],
+        "GIT_AUTHOR_EMAIL": AUTHOR[1],
+        "GIT_COMMITTER_NAME": AUTHOR[0],
+        "GIT_COMMITTER_EMAIL": AUTHOR[1],
+        "GIT_AUTHOR_DATE": date,
+        "GIT_COMMITTER_DATE": date,
+    }
+    git(out, "init", "-q", "-b", "main", "--template=", env=env)
+    for path, data in files.items():
+        target = out / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        oid = git(out, "hash-object", "-w", "--no-filters", "--stdin", env=env, data=data)
+        git(out, "update-index", "--add", "--cacheinfo", f"100644,{oid.decode().strip()},{path}", env=env)
+    git(out, "commit", "-q", "-F", "-", env=env, data=MESSAGE.encode())
+    commit = git(out, "rev-parse", "HEAD", env=env).decode().strip()
+    manifest = [
+        (p, len(d), hashlib.sha256(d).hexdigest()) for p, d in sorted(files.items())
+    ]
+    return ref, commit, manifest
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--repo", default=".")
+    ap.add_argument("--ref", default="HEAD")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--private", action="append", default=[], help="extra private path")
+    a = ap.parse_args()
+    try:
+        ref, commit, manifest = build(a.repo, a.ref, a.out, a.private)
+    except Refused as e:
+        print(f"REFUSED: {e}", file=sys.stderr)
+        return 1
+    print(f"source commit   {ref}\nsnapshot commit {commit}\n")
+    print("| file | bytes | sha256 |\n|---|---|---|")
+    for p, n, h in manifest:
+        print(f"| {p} | {n} | {h} |")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
