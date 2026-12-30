@@ -8,6 +8,13 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 mkdir -p "$1"
 out="$(cd "$1" && pwd)"
+# The APK is marked with this commit, so it must be exactly what is on disk.
+if [[ ${2:-} != --screens && -n $(git -C "$repo" status --porcelain) ]]; then
+  echo "refusing to build: the working tree has uncommitted changes" >&2
+  exit 1
+fi
+sha="$(git -C "$repo" rev-parse HEAD)"
+rm -f "$out"/yelahze-*.apk "$out/BUILD_INFO.txt"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
@@ -35,6 +42,15 @@ if [[ ${2:-} == --screens ]]; then
   flutter test --update-goldens tool/screens_test.dart
   cp build/screenshots/*.png "$out/"
 else
-  flutter build apk --release --split-per-abi --target-platform android-arm64,android-arm -t lib/main_private.dart
-  cp build/app/outputs/flutter-apk/app-*-release.apk "$out/"
+  flutter build apk --release --split-per-abi --target-platform android-arm64,android-arm -t lib/main_private.dart --dart-define=SOURCE_SHA="$sha"
+  info="source_sha $sha"
+  for abi in arm64-v8a armeabi-v7a; do
+    apk="build/app/outputs/flutter-apk/app-$abi-release.apk"
+    marked=$(unzip -p "$apk" "lib/$abi/libapp.so" | grep -a -c -- "$sha" || true)
+    [[ $marked != 0 ]] || { echo "no source marker in $apk" >&2; exit 1; }
+    name="yelahze-${sha:0:12}-$abi.apk"
+    cp "$apk" "$out/$name"
+    info+=$'\n'"$(cd "$out" && sha256sum "$name")"
+  done
+  echo "$info" | tee "$out/BUILD_INFO.txt"
 fi

@@ -7,6 +7,7 @@ import 'package:stage_contract/stage_contract.dart';
 
 import 'main.dart' show YeLahzeApp;
 import 'src/pack.dart';
+import 'src/progress.dart';
 import 'src/sprites.dart';
 
 const sampleStages = [
@@ -94,6 +95,7 @@ Future<void> main() async {
       pack: pack,
       chapterNames: chapterNames,
       spriteBuilder: artBuilder(art),
+      progress: await loadProgress(),
     ),
   );
 }
