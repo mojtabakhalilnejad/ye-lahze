@@ -10,6 +10,7 @@ class ContractException implements Exception {
 }
 
 /// Parses decoded JSON strictly: unknown keys and wrong types are errors.
+/// Every collection in the result is unmodifiable.
 Stage parseStage(Object? json) {
   final r = _Obj(json, r'$');
   final version = r.integer('schemaVersion');
@@ -77,7 +78,7 @@ SceneObject _object(_Obj o) {
     role: o.has('role') ? o.oneOf('role', ObjectRole.values) : ObjectRole.scene,
     layer: o.integer('layer'),
     initial: o.id('initial'),
-    states: states,
+    states: Map.unmodifiable(states),
   );
   o.done();
   return result;
@@ -129,10 +130,10 @@ Condition _condition(Object? json, String path, int depth) {
     final v = o.take(key);
     if (v is! List || v.isEmpty) o.fail('"$key" must be a non-empty list');
     if (v.length > 16) o.fail('"$key" has more than 16 entries');
-    return [
+    return List.unmodifiable([
       for (var i = 0; i < v.length; i++)
         _condition(v[i], '$path.$key[$i]', depth + 1),
-    ];
+    ]);
   }
 
   final Condition c;
@@ -190,7 +191,9 @@ class _Obj {
     final v = take(key);
     if (v is! List) _bad(key, 'must be a list');
     if (v.length > 200) _bad(key, 'has more than 200 entries');
-    return [for (var i = 0; i < v.length; i++) _text(v[i], '$key[$i]', max)];
+    return List.unmodifiable([
+      for (var i = 0; i < v.length; i++) _text(v[i], '$key[$i]', max),
+    ]);
   }
 
   String _text(Object? v, String key, int max) {

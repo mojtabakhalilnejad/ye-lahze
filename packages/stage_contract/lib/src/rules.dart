@@ -38,7 +38,7 @@ World perform(Stage s, World w, StageAction a) {
   if (!isAvailable(s, w, a)) {
     throw StateError('action "${a.id}" is not available');
   }
-  return {...w, ...a.set};
+  return Map.unmodifiable({...w, ...a.set});
 }
 
 /// The visible object under a point: the highest layer wins, and it blocks
