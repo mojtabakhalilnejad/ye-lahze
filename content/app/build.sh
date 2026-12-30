@@ -22,8 +22,6 @@ staging=""
 trap 'rm -rf "$work" ${staging:+"$staging"}' EXIT
 if [[ ${2:-} != --screens ]]; then
   release="$out/yelahze-${sha:0:12}"
-  # An older build must not be left looking like this one.
-  rm -rf "$out"/yelahze-* "$out"/.staging-*
   staging="$(mktemp -d "$out/.staging-XXXXXX")"
 fi
 tree="$work/tree" listing="$work/PACK_MANIFEST.txt"
@@ -64,6 +62,10 @@ done
 echo "$info" >"$staging/BUILD_INFO.txt"
 cp "$listing" "$staging/"
 chmod 755 "$staging"
-# One rename: the whole release appears, or nothing does.
+# Nothing else in OUT_DIR is ours to delete: only an earlier build of this very
+# commit, and only once the new one has passed. Then one rename: the whole
+# release appears, or nothing does.
+sync
+rm -rf "$release"
 mv -T "$staging" "$release"
 cat "$release/BUILD_INFO.txt"
