@@ -4,7 +4,7 @@ Stage contract, validator and solver for a small puzzle game. Pure Dart, no Flut
 
 A stage is plain JSON: objects with a finite set of states, actions that change them, and a win condition. The validator visits every reachable world and reports unsolvable stages, dead ends and ambiguous touches. The format is described in [docs/STAGE_CONTRACT.md](docs/STAGE_CONTRACT.md).
 
-The stages in `example/` are made-up test data. Game content is not part of this repository.
+The pack in `example/` is made-up demo data. Game content is not part of this repository.
 
 ## Run
 

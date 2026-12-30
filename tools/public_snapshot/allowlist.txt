@@ -16,11 +16,14 @@ packages/stage_contract/lib/src/solver.dart
 packages/stage_contract/lib/src/validator.dart
 packages/stage_contract/test/contract_test.dart
 
-# Written for the public copy: docs, CI and made-up sample stages
+# The made-up demo pack. Real stages live in content/, which is never listed.
+packages/stage_contract/example/pack.json
+packages/stage_contract/example/sprites.json
+packages/stage_contract/example/stages/demo-layers.json
+packages/stage_contract/example/stages/demo-shapes.json
+
+# Written for the public copy: docs and CI
 README.md <- tools/public_snapshot/overlay/README.md
 .gitignore <- tools/public_snapshot/overlay/gitignore
 .github/workflows/ci.yml <- tools/public_snapshot/overlay/.github/workflows/ci.yml
 docs/STAGE_CONTRACT.md <- tools/public_snapshot/overlay/docs/STAGE_CONTRACT.md
-packages/stage_contract/example/sprites.json <- tools/public_snapshot/overlay/packages/stage_contract/example/sprites.json
-packages/stage_contract/example/stages/sample-open-box.json <- tools/public_snapshot/overlay/packages/stage_contract/example/stages/sample-open-box.json
-packages/stage_contract/example/stages/sample-two-switches.json <- tools/public_snapshot/overlay/packages/stage_contract/example/stages/sample-two-switches.json

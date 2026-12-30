@@ -9,8 +9,8 @@ Every object is in exactly one **state** out of a finite list. An **action** cha
 | Field | Meaning |
 |---|---|
 | `schemaVersion` | `1`. Unknown versions are refused. |
-| `id`, `chapter`, `order` | unique id, chapter, unique place inside the chapter |
-| `mechanic` | one of a closed list, see `model.dart` |
+| `id`, `chapter`, `order` | unique id, a chapter from `pack.json`, unique place inside the chapter |
+| `mechanic` | from `pack.json`; the engine gives the name no meaning |
 | `title`, `prompt` | at most 30 and 90 characters |
 | `objects[]` | `id`, `layer`, relative `rect` (0 to 1, origin top left), `initial`, `states`, optional `role` |
 | `states.*` | `sprite`, screen reader `label`, optional `rect`, `hidden` |
@@ -19,9 +19,11 @@ Every object is in exactly one **state** out of a finite list. An **action** cha
 | `hints`, `why`, `joke` | exactly two hints, the explanation and the closing line |
 | `solution` | one winning path of action ids, replayed by the validator |
 
+A pack is `pack.json` (chapter and mechanic ids), `sprites.json` and `stages/*.json`, each stage file named after its `id`.
+
 ## Rules
 
-`lib/src/rules.dart` is the only definition of an allowed move. An action is available while the stage is not won, its object (and target) are visible, and its `when` holds. A touch goes to the highest visible layer.
+`lib/src/rules.dart` is the only definition of an allowed move. Only the stage's own actions are accepted. An action is available while the stage is not won, its object (and target) are visible, and its `when` holds. A touch goes to the highest visible layer.
 
 ## What the validator checks
 

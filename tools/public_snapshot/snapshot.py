@@ -25,7 +25,7 @@ PRIVATE = [
     "docs/LEVELS.md",
     "docs/PROJECT_BRIEF.md",
     "docs/ROADMAP.md",
-    "packages/stage_contract/example/",
+    "content/",
 ]
 AUTHOR = ("Ye Lahze", "noreply@example.invalid")
 MESSAGE = "Initial public snapshot of the stage contract engine\n"
@@ -35,13 +35,14 @@ FORBIDDEN = {
     r"|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|sk-[\w-]{20,}",
     "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY",
     "email address": r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}",
-    "Slack or chat reference": r"(?i)slack\.com|#ye-lahze|claude\.ai|\b[CU]0[A-Z0-9]{8,}\b"
+    "Slack or chat reference": r"(?i:slack\.com|#ye-lahze|claude\.ai)|\b[CU]0[A-Z0-9]{8,}\b"
     r"|\b(?:session|chan|cmsg)_[A-Za-z0-9]{10,}",
     "private repository name": r"mojtabakhalilnejad/ye-lahze(?!-engine)",
     "pull request link": r"/pull/\d+",
 }
 URL_OK = (
     "https://pub.dev",
+    "https://dart.dev/tools/pub/glossary#lockfile",  # pub writes this
     "https://storage.googleapis.com/dart-archive/",
 )
 
@@ -187,7 +188,7 @@ def collect(repo, ref, extra_private=()):
         files[dest] = blob(repo, ref, src)
     # New engine code must be reviewed into the allowlist, not dropped silently.
     for path in listing:
-        if re.match(r"packages/stage_contract/(lib|bin|test)/", path) and path not in files:
+        if re.match(r"packages/stage_contract/(lib|bin|test|example)/", path) and path not in files:
             raise Refused(f"{path}: engine file that the allowlist does not mention")
     private = {}
     for entry in [*PRIVATE, *extra_private]:
