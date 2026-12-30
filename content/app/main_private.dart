@@ -30,6 +30,9 @@ const chapterNames = {
 
 const _root = 'assets/private';
 
+/// Hash of the list of pack files, set by build.sh and checked in the APK.
+const packSha = String.fromEnvironment('PACK_SHA', defaultValue: 'unmarked');
+
 Future<(Pack, Map<String, String>)> loadSamplePack(AssetBundle bundle) async {
   Future<List<int>> read(String name) async {
     final data = await bundle.load('$_root/$name');
@@ -53,16 +56,21 @@ Future<(Pack, Map<String, String>)> loadSamplePack(AssetBundle bundle) async {
     for (final e in ready.entries)
       if (e.value) e.key: (manifest[e.key] as Map)['path'] as String,
   };
+  final drawn = {
+    for (final s in stages)
+      for (final o in s.objects.values)
+        // The app draws the prompt card itself.
+        if (o.role != ObjectRole.prompt)
+          for (final st in o.states.values)
+            if (st.sprite case final name?) (s.id, name),
+  };
   final errors = [
     ...validatePack(info, stages),
-    for (final s in stages) ...[
+    for (final s in stages)
       for (final e in validateStage(s, knownSprites: ready.keys.toSet()))
         '${s.id}: $e',
-      for (final o in s.objects.values)
-        for (final st in o.states.values)
-          if (st.sprite case final name? when !art.containsKey(name))
-            '${s.id}: no art for $name',
-    ],
+    for (final (id, name) in drawn)
+      if (!art.containsKey(name)) '$id: no art for $name',
   ];
   if (errors.isNotEmpty) throw StateError(errors.join('\n'));
   stages.sort((a, b) {
@@ -88,6 +96,7 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'Vazirmatn',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+    yield LicenseEntryWithLineBreaks(['Ye Lahze'], 'pack $packSha');
   });
   final (pack, art) = await loadSamplePack(rootBundle);
   runApp(
