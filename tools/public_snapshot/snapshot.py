@@ -12,10 +12,12 @@ import argparse
 import hashlib
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ALLOWLIST = "tools/public_snapshot/allowlist.txt"
 # Private material the snapshot is compared against. A path that ends in "/"
@@ -40,11 +42,24 @@ FORBIDDEN = {
     "private repository name": r"mojtabakhalilnejad/ye-lahze(?!-engine)",
     "pull request link": r"/pull/\d+",
 }
-URL_OK = (
-    "https://pub.dev",
-    "https://dart.dev/tools/pub/glossary#lockfile",  # pub writes this
-    "https://storage.googleapis.com/dart-archive/",
-)
+def url_allowed(url):
+    """Exact scheme, host and path. No user, port, query or dot segments."""
+    try:
+        u = urlsplit(url)
+    except ValueError:
+        return False
+    if u.scheme != "https" or u.query or "%" in url or "\\" in url:
+        return False
+    if u.netloc == "pub.dev":
+        return u.path in ("", "/") and not u.fragment
+    if u.netloc == "dart.dev":  # pub writes this one into the lockfile
+        return u.path == "/tools/pub/glossary" and u.fragment == "lockfile"
+    return (
+        u.netloc == "storage.googleapis.com"
+        and u.path.startswith("/dart-archive/")
+        and posixpath.normpath(u.path) == u.path
+        and not u.fragment
+    )
 
 
 class Refused(Exception):
@@ -82,12 +97,31 @@ def read_allowlist(text):
         dest, _, src = (p.strip() for p in line.partition("<-"))
         src = src or dest
         for p in (dest, src):
-            if p.startswith("/") or ".." in p.split("/") or "*" in p or p.endswith("/"):
-                raise Refused(f"allowlist: not a plain file path: {p}")
+            if not plain_path(p):
+                raise Refused(f"allowlist: not a plain file path: {p!r}")
         if dest in entries:
             raise Refused(f"allowlist: {dest} is listed twice")
         entries[dest] = src
+    # Compared without case, as some file systems would merge the two.
+    seen = {d.casefold() for d in entries}
+    if len(seen) != len(entries):
+        raise Refused("allowlist: two destinations differ only in case")
+    for d in seen:
+        parts = d.split("/")
+        if any("/".join(parts[:i]) in seen for i in range(1, len(parts))):
+            raise Refused(f"allowlist: {d} is inside another destination file")
     return entries
+
+
+def plain_path(p):
+    """A normal relative path with no .git, backslash, colon or wildcard."""
+    return (
+        p.isprintable()
+        and not set("\\:*?[") & set(p)
+        and not p.startswith("/")
+        and p == posixpath.normpath(p)
+        and not {".", "..", ".git"} & {c.casefold() for c in p.split("/")}
+    )
 
 
 def words(text):
@@ -156,9 +190,10 @@ def scan(files, secrets):
         for name, pattern in FORBIDDEN.items():
             if re.search(pattern, text):
                 problems.append(f"{path}: contains a {name}")
-        for url in re.findall(r"https?://[^\s\"')>\]]+", text):
-            if not url.startswith(URL_OK):
-                problems.append(f"{path}: URL not on the allowed list: {url}")
+        urls = re.findall(r"(?i)https?://[^\s\"'<>)`]+", text)
+        bad = sum(not url_allowed(u) for u in urls)
+        if bad:  # The URL itself may be private, so it is not repeated.
+            problems.append(f"{path}: {bad} URL(s) not on the allowed list")
         w = words(text)
         joined = f" {' '.join(w)} "
         # Report where, not what: the report itself may be shared.

@@ -67,9 +67,44 @@ class Leaks(unittest.TestCase):
         self.refused(b"\x89PNG\r\n\x1a\n\0", "binary")
 
     def test_allowlist_rejects_wildcards_and_escapes(self):
-        for line in ("docs/", "a/*.md", "../x", "/etc/passwd", "a <- ../b", "a\na"):
+        bad = [
+            "docs/", "a/*.md", "../x", "/etc/passwd", "a <- ../b", "a\na",
+            ".git/config", "a/.GIT/x", "a <- .git/x", "a\\b", "c:x", "./a",
+            "a//b", "a/./b", ". <- a", "a\tb", "a\na/b", "a/b\na", "A\na",
+            "README <- x\nreadme/y <- z",
+        ]
+        for line in bad:
             with self.subTest(line), self.assertRaises(s.Refused):
                 s.read_allowlist(line)
+        ok = ".gitignore\n.github/workflows/ci.yml <- x/ci.yml"
+        self.assertEqual(len(s.read_allowlist(ok)), 2)
+
+    def test_urls_match_host_and_path_exactly_and_are_not_echoed(self):
+        h = "https:" + "//"
+        for ok in (
+            "pub.dev",
+            "dart.dev/tools/pub/glossary#lockfile",
+            "storage.googleapis.com/dart-archive/channels/x.zip",
+        ):
+            self.assertTrue(s.url_allowed(h + ok), ok)
+        for bad in (
+            "pub.dev.internal.test/x",
+            "pub.dev@internal.test",
+            "pub.dev:8443",
+            "pub.dev/secret-path",
+            "pub.dev?q=x",
+            "dart.dev/tools/pub/glossary/x",
+            "storage.googleapis.com/dart-archive-x/y",
+            "storage.googleapis.com/dart-archive/../bucket",
+            "storage.googleapis.com/dart-archive/%2e%2e/bucket",
+            "internal.test/x",
+        ):
+            with self.subTest(bad):
+                problems = s.scan({"x.md": (h + bad).encode()}, self.secrets)
+                self.assertTrue(any("URL(s)" in p for p in problems), problems)
+                self.assertNotIn("internal.test", str(problems))
+                self.assertNotIn(bad, str(problems))
+        self.assertFalse(s.url_allowed("http:" + "//pub.dev"))
 
 
 class Output(unittest.TestCase):
