@@ -1,3 +1,4 @@
+import 'loader.dart';
 import 'model.dart';
 import 'rules.dart';
 import 'solver.dart';
@@ -82,15 +83,22 @@ List<String> validateStage(Stage s, {Set<String>? knownSprites}) {
   return errors;
 }
 
-/// Checks for a whole pack: unique ids and unique order inside a chapter.
-List<String> validatePack(Iterable<Stage> stages) {
+/// Checks for a whole pack: declared chapters and mechanics, unique ids and
+/// unique order inside a chapter.
+List<String> validatePack(PackInfo pack, Iterable<Stage> stages) {
   final errors = <String>[];
   final ids = <String>{};
-  final slots = <(Chapter, int)>{};
+  final slots = <(String, int)>{};
   for (final s in stages) {
+    if (!pack.chapters.contains(s.chapter)) {
+      errors.add('${s.id}: chapter "${s.chapter}" is not in pack.json');
+    }
+    if (!pack.mechanics.contains(s.mechanic)) {
+      errors.add('${s.id}: mechanic "${s.mechanic}" is not in pack.json');
+    }
     if (!ids.add(s.id)) errors.add('duplicate stage id "${s.id}"');
     if (!slots.add((s.chapter, s.order))) {
-      errors.add('duplicate order ${s.order} in chapter ${s.chapter.name}');
+      errors.add('duplicate order ${s.order} in chapter ${s.chapter}');
     }
   }
   return errors;

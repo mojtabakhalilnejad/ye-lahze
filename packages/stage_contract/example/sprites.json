@@ -1,50 +1,35 @@
 {
-  "tv-snow": {
+  "button-off": {
     "status": "planned"
   },
-  "tv-snow-tilted": {
+  "button-on": {
     "status": "planned"
   },
-  "tv-cartoon": {
+  "arrow-down": {
     "status": "planned"
   },
-  "aerial-left": {
+  "arrow-up": {
     "status": "planned"
   },
-  "aerial-right": {
+  "square": {
     "status": "planned"
   },
-  "socket-empty": {
+  "slot": {
     "status": "planned"
   },
-  "socket-plugged": {
+  "disc": {
     "status": "planned"
   },
-  "cable-loose": {
+  "star-off": {
     "status": "planned"
   },
-  "cable-plugged": {
+  "star-on": {
     "status": "planned"
   },
-  "tap-dry": {
+  "panel": {
     "status": "planned"
   },
-  "lion-toy": {
-    "status": "planned"
-  },
-  "milk-leaking": {
-    "status": "planned"
-  },
-  "milk-clipped": {
-    "status": "planned"
-  },
-  "puddle-white": {
-    "status": "planned"
-  },
-  "puddle-white-smiling": {
-    "status": "planned"
-  },
-  "clip": {
+  "card": {
     "status": "planned"
   }
 }

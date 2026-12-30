@@ -16,7 +16,12 @@ ObjectState stateOf(Stage s, World w, String object) =>
 /// A won world is terminal: nothing is available in it.
 bool isWon(Stage s, World w) => s.win.eval(w);
 
-bool isAvailable(Stage s, World w, StageAction a) {
+/// Only this stage's own action objects count. An action built elsewhere, or
+/// taken from another stage or another parse, is never available.
+bool isAvailable(Stage s, World w, StageAction a) =>
+    s.actions.any((own) => identical(own, a)) && _allowed(s, w, a);
+
+bool _allowed(Stage s, World w, StageAction a) {
   if (isWon(s, w)) return false;
   if (stateOf(s, w, a.object).hidden) return false;
   if (a.target case final t? when stateOf(s, w, t).hidden) return false;
@@ -26,7 +31,7 @@ bool isAvailable(Stage s, World w, StageAction a) {
 /// Also the content of the accessible action list, in file order.
 List<StageAction> availableActions(Stage s, World w) => [
   for (final a in s.actions)
-    if (isAvailable(s, w, a)) a,
+    if (_allowed(s, w, a)) a,
 ];
 
 World perform(Stage s, World w, StageAction a) {

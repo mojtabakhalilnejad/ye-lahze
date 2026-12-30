@@ -4,7 +4,7 @@ import 'package:stage_contract/stage_contract.dart';
 
 /// Usage: dart run bin/validate.dart [--release] PACK_DIR
 ///
-/// PACK_DIR holds `sprites.json` and `stages/*.json`. `--release` also
+/// PACK_DIR holds `pack.json`, `sprites.json` and `stages/*.json`. `--release` also
 /// refuses sprites that are only planned. Exits 1 on any error.
 void main(List<String> args) {
   final release = args.contains('--release');
@@ -64,8 +64,13 @@ void main(List<String> args) {
       report(name, e);
     }
   }
-  for (final e in validatePack(stages)) {
-    report('pack', e);
+  try {
+    final info = loadPackInfo(File('$dir/pack.json').readAsBytesSync());
+    for (final e in validatePack(info, stages)) {
+      report('pack', e);
+    }
+  } on ContractException catch (e) {
+    report('pack.json', e);
   }
   exit(failed ? 1 : 0);
 }

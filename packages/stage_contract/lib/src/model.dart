@@ -1,14 +1,10 @@
 /// The only schema version this build understands.
 const int schemaVersion = 1;
 
-enum Chapter { home, school, alley, party, travel }
-
 /// Closed list; adding a value is a contract change, not a data change.
-enum Mechanic { search, combine, order, spatial, language, frame }
-
 enum GestureType { tap, drag, rotate, scale }
 
-/// Prompt objects are the question card itself, for stages that use the frame.
+/// A prompt object is drawn as the question card, inside the scene box.
 enum ObjectRole { scene, prompt }
 
 /// Position relative to the scene box, every value in 0..1.
@@ -150,9 +146,10 @@ class Stage {
     required this.solution,
   });
   final String id, title, prompt, why, joke;
-  final Chapter chapter;
+
+  /// Ids from the pack's own `pack.json`; the engine gives them no meaning.
+  final String chapter, mechanic;
   final int order;
-  final Mechanic mechanic;
   final Map<String, SceneObject> objects;
   final List<StageAction> actions;
   final Condition win;

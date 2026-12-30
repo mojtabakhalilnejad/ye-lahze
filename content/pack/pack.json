@@ -1,0 +1,17 @@
+{
+  "chapters": [
+    "home",
+    "school",
+    "alley",
+    "party",
+    "travel"
+  ],
+  "mechanics": [
+    "search",
+    "combine",
+    "order",
+    "spatial",
+    "language",
+    "frame"
+  ]
+}

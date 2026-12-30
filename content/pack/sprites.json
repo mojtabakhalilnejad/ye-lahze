@@ -1,0 +1,50 @@
+{
+  "tv-snow": {
+    "status": "planned"
+  },
+  "tv-snow-tilted": {
+    "status": "planned"
+  },
+  "tv-cartoon": {
+    "status": "planned"
+  },
+  "aerial-left": {
+    "status": "planned"
+  },
+  "aerial-right": {
+    "status": "planned"
+  },
+  "socket-empty": {
+    "status": "planned"
+  },
+  "socket-plugged": {
+    "status": "planned"
+  },
+  "cable-loose": {
+    "status": "planned"
+  },
+  "cable-plugged": {
+    "status": "planned"
+  },
+  "tap-dry": {
+    "status": "planned"
+  },
+  "lion-toy": {
+    "status": "planned"
+  },
+  "milk-leaking": {
+    "status": "planned"
+  },
+  "milk-clipped": {
+    "status": "planned"
+  },
+  "puddle-white": {
+    "status": "planned"
+  },
+  "puddle-white-smiling": {
+    "status": "planned"
+  },
+  "clip": {
+    "status": "planned"
+  }
+}
