@@ -133,6 +133,18 @@ class Output(unittest.TestCase):
         self.assertLessEqual(len(blobs), len(listed))
         self.assertEqual(self.run_in(a, "git", "status", "--porcelain"), "")
 
+    def test_an_update_is_one_child_of_the_published_commit(self):
+        _, first, _ = s.build(REPO, "HEAD", self.dir / "a")
+        _, second, manifest = s.build(
+            REPO, "HEAD", self.dir / "b", parent=(self.dir / "a", first)
+        )
+        b = self.dir / "b"
+        self.assertEqual(self.run_in(b, "git", "rev-parse", "HEAD^"), f"{first}\n")
+        self.assertEqual(self.run_in(b, "git", "rev-list", "--count", "HEAD"), "2\n")
+        self.assertEqual(
+            self.run_in(b, "git", "ls-files").split(), [p for p, _, _ in manifest]
+        )
+
     @unittest.skipUnless(shutil.which("dart"), "dart is not installed")
     def test_snapshot_works_on_its_own(self):
         s.build(REPO, "HEAD", self.dir / "a")

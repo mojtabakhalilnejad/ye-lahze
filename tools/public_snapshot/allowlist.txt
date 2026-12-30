@@ -51,12 +51,14 @@ app/assets/fonts/OFL.txt
 app/assets/fonts/Vazirmatn-Bold.ttf sha256=f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723
 app/assets/fonts/Vazirmatn-Regular.ttf sha256=b69fd4c680b8f3f225feabcc655a2c585d97627b8f5f5c0f9985e894069f3a56
 app/lib/main.dart
+app/lib/src/build_info.dart
 app/lib/src/game_screen.dart
 app/lib/src/gestures.dart
 app/lib/src/handles.dart
 app/lib/src/home_screen.dart
 app/lib/src/pack.dart
 app/lib/src/progress.dart
+app/lib/src/progress_store.dart
 app/lib/src/scene_view.dart
 app/lib/src/sprites.dart
 app/lib/src/theme.dart
@@ -67,7 +69,10 @@ app/test/gestures_test.dart
 app/test/handles_test.dart
 app/test/layout_test.dart
 app/test/parity_test.dart
+app/test/progress_test.dart
 app/test/support.dart
+app/tool/build_apk.sh
+app/tool/test_build_apk.sh
 
 # Written for the public copy: docs and CI
 README.md <- tools/public_snapshot/overlay/README.md

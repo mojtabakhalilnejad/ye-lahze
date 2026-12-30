@@ -13,6 +13,10 @@ The scan is a safety net, not a proof: a paraphrased answer or a code comment in
 
 Private level files kept outside the paths in `PRIVATE` must be added there or passed with `--private`. Levels that live on another branch are compared with `--private-ref <commit>`; always pass the newest level commit before publishing.
 
+## Updating the public repository
+
+Pass `--parent <published sha> --parent-repo <url or bundle>`, so the new commit is a child of the published one and the push is a plain fast-forward.
+
 ## Publishing, only after review and the owner's approval
 
 1. The owner creates an empty public repository `ye-lahze-engine` (no README, licence or .gitignore) and gives the Claude GitHub App access to it.

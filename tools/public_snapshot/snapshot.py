@@ -30,12 +30,14 @@ PRIVATE = [
 ]
 AUTHOR = ("Ye Lahze", "noreply@example.invalid")
 MESSAGE = "Initial public snapshot of the stage contract engine\n"
+UPDATE_MESSAGE = "Update the public snapshot\n"
 
 FORBIDDEN = {
     "token": r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|xox[abposr]-[\w-]{10,}"
     r"|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|sk-[\w-]{20,}",
     "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY",
-    "email address": r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}",
+    # example.invalid is reserved for made-up addresses in tests.
+    "email address": r"[\w.+-]+@(?!example\.invalid\b)[\w-]+\.[A-Za-z]{2,}",
     "Slack or chat reference": r"(?i:slack\.com|#ye-lahze|claude\.ai)|\b[CU]0[A-Z0-9]{8,}\b"
     r"|\b(?:session|chan|cmsg)_[A-Za-z0-9]{10,}",
     "private repository name": r"mojtabakhalilnejad/ye-lahze(?!-engine)",
@@ -62,7 +64,7 @@ URLS = {
 # Four-word runs that private text and public code may share: button names only.
 SHARED_OK = {"راهنما کارها رد کردن"}
 # Engine and app files that are deliberately left out.
-SKIPPED = ("app/.metadata", "app/README.md", "app/tool/")
+SKIPPED = ("app/.metadata", "app/README.md", "app/tool/screenshots_test.dart")
 
 
 class Refused(Exception):
@@ -261,7 +263,8 @@ def private_from(repo, ref):
     }
 
 
-def build(repo, ref, out, extra_private=(), private_refs=()):
+def build(repo, ref, out, extra_private=(), private_refs=(), parent=None):
+    """`parent` = (repository, sha) of the published commit to build on."""
     ref = git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
     pins = {}
     files, private = collect(repo, ref, extra_private, pins)
@@ -289,13 +292,17 @@ def build(repo, ref, out, extra_private=(), private_refs=()):
         "GIT_COMMITTER_DATE": date,
     }
     git(out, "init", "-q", "-b", "main", "--template=", env=env)
+    if parent:  # A child of the published commit, so the push is a fast-forward.
+        git(out, "fetch", "-q", "--no-tags", str(parent[0]), parent[1], env=env)
+        git(out, "update-ref", "refs/heads/main", parent[1], env=env)
     for path, data in files.items():
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         oid = git(out, "hash-object", "-w", "--no-filters", "--stdin", env=env, data=data)
         git(out, "update-index", "--add", "--cacheinfo", f"100644,{oid.decode().strip()},{path}", env=env)
-    git(out, "commit", "-q", "-F", "-", env=env, data=MESSAGE.encode())
+    message = UPDATE_MESSAGE if parent else MESSAGE
+    git(out, "commit", "-q", "-F", "-", env=env, data=message.encode())
     commit = git(out, "rev-parse", "HEAD", env=env).decode().strip()
     manifest = [
         (p, len(d), hashlib.sha256(d).hexdigest()) for p, d in sorted(files.items())
@@ -312,9 +319,16 @@ def main():
     ap.add_argument(
         "--private-ref", action="append", default=[], help="also compare with this commit"
     )
+    ap.add_argument("--parent", help="published commit the new one builds on")
+    ap.add_argument("--parent-repo", help="repository or bundle that holds --parent")
     a = ap.parse_args()
+    if bool(a.parent) != bool(a.parent_repo):
+        ap.error("--parent and --parent-repo go together")
     try:
-        ref, commit, manifest = build(a.repo, a.ref, a.out, a.private, a.private_ref)
+        ref, commit, manifest = build(
+            a.repo, a.ref, a.out, a.private, a.private_ref,
+            (a.parent_repo, a.parent) if a.parent else None,
+        )
     except Refused as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 1
