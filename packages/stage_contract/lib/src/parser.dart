@@ -1,3 +1,4 @@
+import 'loader.dart';
 import 'model.dart';
 
 /// Structural error with a JSON path, e.g. `$.actions[2].target`.
@@ -61,7 +62,7 @@ SceneObject _object(_Obj o) {
     final hidden = s.boolean('hidden', orElse: false);
     states[name] = ObjectState(
       hidden: hidden,
-      sprite: hidden ? s.optionalText('sprite', max: 80) : s.id('sprite'),
+      sprite: hidden && !s.has('sprite') ? null : s.id('sprite'),
       label: hidden
           ? s.optionalText('label', max: 100) ?? ''
           : s.text('label', max: 100),
@@ -70,6 +71,7 @@ SceneObject _object(_Obj o) {
     s.done();
   }
   if (states.isEmpty) raw.fail('at least one state is required');
+  if (states.length > 16) raw.fail('has more than 16 states');
   final result = SceneObject(
     id: o.id('id'),
     role: o.has('role') ? o.oneOf('role', ObjectRole.values) : ObjectRole.scene,
@@ -126,6 +128,7 @@ Condition _condition(Object? json, String path, int depth) {
   List<Condition> list(String key) {
     final v = o.take(key);
     if (v is! List || v.isEmpty) o.fail('"$key" must be a non-empty list');
+    if (v.length > 16) o.fail('"$key" has more than 16 entries');
     return [
       for (var i = 0; i < v.length; i++)
         _condition(v[i], '$path.$key[$i]', depth + 1),
@@ -147,6 +150,8 @@ Condition _condition(Object? json, String path, int depth) {
 }
 
 final _idPattern = RegExp(r'^[a-z][a-z0-9_-]{0,47}$');
+
+bool isValidId(String s) => _idPattern.hasMatch(s);
 
 /// JSON object reader that remembers which keys were consumed.
 class _Obj {
@@ -184,12 +189,14 @@ class _Obj {
   List<String> strings(String key, {required int max}) {
     final v = take(key);
     if (v is! List) _bad(key, 'must be a list');
+    if (v.length > 200) _bad(key, 'has more than 200 entries');
     return [for (var i = 0; i < v.length; i++) _text(v[i], '$key[$i]', max)];
   }
 
   String _text(Object? v, String key, int max) {
     if (v is! String || v.trim().isEmpty) _bad(key, 'must be non-empty text');
     if (v.runes.length > max) _bad(key, 'is longer than $max characters');
+    if (unsafeCharacter(v) case final c?) _bad(key, 'contains $c');
     return v;
   }
 

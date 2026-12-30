@@ -1,9 +1,6 @@
 import 'model.dart';
+import 'rules.dart';
 import 'solver.dart';
-
-/// Smallest supported scene: 320dp wide, 4:5 box (320 x 400 dp).
-const double referenceWidthDp = 320, referenceHeightDp = 400;
-const double minTouchDp = 48;
 
 /// Semantic checks for one parsed stage. An empty list means valid.
 List<String> validateStage(Stage s, {Set<String>? knownSprites}) {
@@ -58,9 +55,9 @@ List<String> validateStage(Stage s, {Set<String>? knownSprites}) {
   // Later checks assume every reference resolves.
   if (errors.isNotEmpty) return errors;
 
-  errors.addAll(_touchErrors(s));
+  errors.addAll(_sizeErrors(s));
 
-  if (s.win.eval(s.initialWorld)) {
+  if (isWon(s, s.initialWorld)) {
     errors.add('stage is already won at the start');
     return errors;
   }
@@ -80,6 +77,7 @@ List<String> validateStage(Stage s, {Set<String>? knownSprites}) {
       errors.add('action ${a.id}: can never be performed');
     }
   }
+  errors.addAll(_ambiguityErrors(s, r.openWorlds));
   if (_replay(s) case final problem?) errors.add('solution: $problem');
   return errors;
 }
@@ -98,7 +96,7 @@ List<String> validatePack(Iterable<Stage> stages) {
   return errors;
 }
 
-List<String> _touchErrors(Stage s) {
+List<String> _sizeErrors(Stage s) {
   final errors = <String>{};
   final touchable = {
     for (final a in s.actions) ...[a.object, ?a.target],
@@ -113,17 +111,42 @@ List<String> _touchErrors(Stage s) {
       }
     }
   }
-  // Same-layer overlap makes the touch ambiguous at the start.
-  final list = touchable.toList()..sort();
-  for (var i = 0; i < list.length; i++) {
-    for (var j = i + 1; j < list.length; j++) {
-      final a = s.objects[list[i]]!, b = s.objects[list[j]]!;
-      final sa = a.states[a.initial]!, sb = b.states[b.initial]!;
-      if (a.layer == b.layer &&
-          !sa.hidden &&
-          !sb.hidden &&
-          sa.rect.overlaps(sb.rect)) {
-        errors.add('objects ${a.id} and ${b.id} overlap on layer ${a.layer}');
+  return errors.toList();
+}
+
+/// Checks every reachable, unfinished world: one touch means one action, and
+/// every available action can really be touched.
+List<String> _ambiguityErrors(Stage s, List<World> worlds) {
+  final errors = <String>{};
+  final objects = s.objects.values.toList();
+  for (final w in worlds) {
+    final available = availableActions(s, w);
+    final seen = <(GestureType, String, String?), String>{};
+    final touched = <String>{};
+    for (final a in available) {
+      touched.addAll([a.object, ?a.target]);
+      final other = seen[(a.gesture, a.object, a.target)];
+      if (other != null) {
+        errors.add('actions $other and ${a.id} answer the same touch');
+      }
+      seen[(a.gesture, a.object, a.target)] = a.id;
+      if (touchPoint(s, w, a.object) == null) {
+        errors.add('action ${a.id}: object ${a.object} is covered');
+      }
+      if (a.target case final t?
+          when touchPoint(s, w, t, dragging: a.object) == null) {
+        errors.add('action ${a.id}: target $t is covered');
+      }
+    }
+    for (var i = 0; i < objects.length; i++) {
+      for (var j = i + 1; j < objects.length; j++) {
+        final a = objects[i], b = objects[j];
+        if (a.layer != b.layer) continue;
+        if (!touched.contains(a.id) && !touched.contains(b.id)) continue;
+        final sa = stateOf(s, w, a.id), sb = stateOf(s, w, b.id);
+        if (!sa.hidden && !sb.hidden && sa.rect.overlaps(sb.rect)) {
+          errors.add('objects ${a.id} and ${b.id} overlap on layer ${a.layer}');
+        }
       }
     }
   }
@@ -133,11 +156,13 @@ List<String> _touchErrors(Stage s) {
 String? _replay(Stage s) {
   var world = s.initialWorld;
   for (final id in s.solution) {
-    if (s.win.eval(world)) return 'continues after the goal at "$id"';
+    if (isWon(s, world)) return 'continues after the goal at "$id"';
     final a = s.actions.where((a) => a.id == id).firstOrNull;
     if (a == null) return 'unknown action "$id"';
-    if (!a.enabled(world)) return 'action "$id" is not available at that point';
-    world = a.apply(world);
+    if (!isAvailable(s, world, a)) {
+      return 'action "$id" is not available at that point';
+    }
+    world = perform(s, world, a);
   }
-  return s.win.eval(world) ? null : 'does not reach the goal';
+  return isWon(s, world) ? null : 'does not reach the goal';
 }

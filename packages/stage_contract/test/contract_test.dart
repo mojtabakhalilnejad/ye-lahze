@@ -7,7 +7,9 @@ import 'package:test/test.dart';
 typedef Json = Map<String, Object?>;
 
 /// Two switches; the lamp needs both, in order a then b.
-Json base() => {
+Json base() => jsonDecode(jsonEncode(_base)) as Json;
+
+final Json _base = {
   'schemaVersion': 1,
   'id': 'test-stage',
   'chapter': 'home',
@@ -220,23 +222,294 @@ void main() {
     expect(validatePack([s, s]), hasLength(2));
   });
 
+  group('availability', () {
+    // b is hidden until a is pressed; b has no guard of its own.
+    Json hiddenB() {
+      final s = base();
+      (obj(s, 1)['states']! as Json)['gone'] = {'hidden': true};
+      obj(s, 1)['initial'] = 'gone';
+      act(s, 1).remove('when');
+      return s;
+    }
+
+    test('a hidden object cannot be tapped, so the stage is unsolvable', () {
+      final s = parseStage(hiddenB());
+      final tapB = s.actions[1];
+      expect(isAvailable(s, s.initialWorld, tapB), isFalse);
+      expect(() => perform(s, s.initialWorld, tapB), throwsStateError);
+      expect(solve(s).shortest, isNull);
+      expect(validateStage(s), contains(contains('unsolvable')));
+    });
+
+    test('it can be tapped once another action reveals it', () {
+      final json = hiddenB();
+      act(json, 0)['set'] = {'a': 'on', 'b': 'off'};
+      act(json, 0)['when'] = {'object': 'a', 'state': 'off'};
+      final s = parseStage(json);
+      expect(validateStage(s), isEmpty);
+      expect(solve(s).shortest, ['press-a', 'press-b']);
+    });
+
+    test('a drag to a hidden target is not available until revealed', () {
+      final json = hiddenB();
+      act(json, 1).addAll({'gesture': 'drag', 'object': 'a', 'target': 'b'});
+      final hidden = parseStage(json);
+      expect(solve(hidden).usedActions, {'press-a'});
+      expect(solve(hidden).shortest, isNull);
+
+      act(json, 0)['set'] = {'a': 'on', 'b': 'off'};
+      act(json, 0)['when'] = {'object': 'a', 'state': 'off'};
+      expect(validateStage(parseStage(json)), isEmpty);
+    });
+
+    test('nothing is available after the goal', () {
+      final s = parseStage(base());
+      expect(availableActions(s, {'a': 'on', 'b': 'on'}), isEmpty);
+    });
+  });
+
+  group('ambiguity', () {
+    Json twin(Map<String, Object?> when) => {
+      'id': 'twin',
+      'gesture': 'tap',
+      'object': 'a',
+      'label': 'همزاد',
+      'when': when,
+      'set': {'a': 'off'},
+    };
+
+    test('same touch, two actions, only in a later world', () {
+      final s = base();
+      (s['actions']! as List<Object?>).add(
+        twin({'object': 'a', 'state': 'on'}),
+      );
+      expect(
+        validateStage(parseStage(s)),
+        contains('actions press-a and twin answer the same touch'),
+      );
+    });
+
+    test('same touch with exclusive guards is fine', () {
+      final s = base();
+      act(s, 0)['when'] = {'object': 'a', 'state': 'off'};
+      (s['actions']! as List<Object?>).add(
+        twin({'object': 'a', 'state': 'on'}),
+      );
+      expect(validateStage(parseStage(s)), isEmpty);
+    });
+
+    test('overlap that appears after a move is reported', () {
+      final s = base();
+      ((obj(s, 0)['states']! as Json)['on']! as Json)['rect'] = {
+        'x': 0.4,
+        'y': 0.1,
+        'w': 0.3,
+        'h': 0.3,
+      };
+      expect(
+        validateStage(parseStage(s)),
+        contains('objects a and b overlap on layer 1'),
+      );
+    });
+
+    Json covered(double w) {
+      final s = base();
+      (s['objects']! as List<Object?>).add({
+        'id': 'lid',
+        'layer': 2,
+        'rect': {'x': 0.0, 'y': 0.1, 'w': w, 'h': 0.3},
+        'initial': 'on',
+        'states': {
+          'on': {'sprite': 'lid', 'label': 'درپوش'},
+        },
+      });
+      return s;
+    }
+
+    test('a fully covered object is reported', () {
+      expect(
+        validateStage(parseStage(covered(0.3))),
+        contains('action press-a: object a is covered'),
+      );
+    });
+
+    test('a partly covered object is fine while 48dp stays free', () {
+      expect(validateStage(parseStage(covered(0.14))), isEmpty);
+      expect(
+        validateStage(parseStage(covered(0.16))),
+        contains('action press-a: object a is covered'),
+      );
+    });
+
+    test('the top object takes the touch even without an action', () {
+      final s = parseStage(covered(0.14));
+      final w = s.initialWorld;
+      expect(resolveTouch(s, w, GestureType.tap, (0.05, 0.2)), isNull);
+      expect(resolveTouch(s, w, GestureType.tap, (0.2, 0.2))?.id, 'press-a');
+    });
+  });
+
+  group('loader', () {
+    void refuses(String name, String Function(String) change, String message) {
+      test('refuses $name', () {
+        final text = change(jsonEncode(base()));
+        expect(
+          () => loadStage(utf8.encode(text)),
+          throwsA(
+            isA<ContractException>().having(
+              (e) => '$e',
+              'text',
+              contains(message),
+            ),
+          ),
+        );
+      });
+    }
+
+    refuses(
+      'a repeated key',
+      (t) => t.replaceFirst('{', '{"order":2,'),
+      'repeats the key "order"',
+    );
+    refuses(
+      'a repeated key hidden by an escape',
+      (t) => t.replaceFirst('{', r'{"\u006frder":2,'),
+      'repeats the key "order"',
+    );
+    refuses('a large file', (t) => t + ' ' * maxFileBytes, 'larger than');
+    refuses('deep nesting', (_) => '[' * 30000 + ']' * 30000, 'deeper than');
+    refuses('too many values', (_) => '[${'1,' * 6000}1]', 'more than');
+    refuses('broken JSON', (t) => t.substring(1), 'not valid UTF-8 JSON');
+    refuses(
+      'an unpaired surrogate',
+      (t) => t.replaceFirst('روشن شد!', r'\ud800'),
+      'U+D800',
+    );
+    refuses(
+      'a control character',
+      (t) => t.replaceFirst('روشن شد!', r'a\u0007b'),
+      'U+0007',
+    );
+    refuses(
+      'a direction override',
+      (t) => t.replaceFirst('روشن شد!', 'a\u202Eb'),
+      'U+202E',
+    );
+
+    test('refuses malformed UTF-8', () {
+      expect(
+        () => loadStage([0x22, 0xC3, 0x28, 0x22]),
+        throwsA(isA<ContractException>()),
+      );
+    });
+
+    test('accepts the Persian zero-width non-joiner and quoted braces', () {
+      final s = base()..['joke'] = 'می‌شه! {"a": [1]}';
+      expect(loadStage(utf8.encode(jsonEncode(s))).joke, s['joke']);
+    });
+
+    test('a hidden state sprite obeys the id rule', () {
+      final s = base();
+      (obj(s, 1)['states']! as Json)['gone'] = {
+        'hidden': true,
+        'sprite': '../secret',
+      };
+      expect(() => parseStage(s), throwsA(isA<ContractException>()));
+    });
+
+    final ready = {
+      'status': 'ready',
+      'path': 'sprites/tv.png',
+      'sha256': 'a' * 64,
+      'author': 'Ye Lahze',
+      'license': 'proprietary',
+    };
+    Map<String, bool> manifest(Object? json) =>
+        loadManifest(utf8.encode(jsonEncode(json)));
+
+    test('manifest accepts planned and complete ready entries', () {
+      expect(
+        manifest({
+          'tv': ready,
+          'cat': {'status': 'planned'},
+        }),
+        {'tv': true, 'cat': false},
+      );
+    });
+
+    for (final (name, entry) in <(String, Object?)>[
+      ('no object', 'planned'),
+      ('no status', <String, Object?>{}),
+      ('an unknown status', {'status': 'done'}),
+      ('an extra key', {'status': 'planned', 'url': 'x'}),
+      ('a missing license', {...ready}..remove('license')),
+      ('a path outside sprites', {...ready, 'path': 'sprites/../key.png'}),
+      ('a short hash', {...ready, 'sha256': 'abc'}),
+    ]) {
+      test('manifest refuses $name', () {
+        expect(
+          () => manifest({'tv': entry}),
+          throwsA(isA<ContractException>()),
+        );
+      });
+    }
+    test('manifest refuses a bad id', () {
+      expect(
+        () => manifest({'../tv': ready}),
+        throwsA(isA<ContractException>()),
+      );
+    });
+  });
+
   group('example', () {
     for (final f in Directory('example/stages').listSync().cast<File>()) {
-      final s = parseStage(jsonDecode(f.readAsStringSync()));
+      final s = loadStage(f.readAsBytesSync());
       test('${s.id} is valid', () => expect(validateStage(s), isEmpty));
       test('${s.id}: wrong moves never win and never block', () {
         final wrong = s.actions.where((a) => !s.solution.contains(a.id));
         var w = s.initialWorld;
         for (final a in [...wrong, ...wrong]) {
-          if (!a.enabled(w)) continue;
-          w = a.apply(w);
-          expect(s.win.eval(w), isFalse, reason: a.id);
+          if (!isAvailable(s, w, a)) continue;
+          w = perform(s, w, a);
+          expect(isWon(s, w), isFalse, reason: a.id);
           expect(a.feedback, isNotNull, reason: a.id);
         }
         for (final id in s.solution) {
-          w = s.actions.firstWhere((a) => a.id == id).apply(w);
+          w = perform(s, w, s.actions.firstWhere((a) => a.id == id));
         }
-        expect(s.win.eval(w), isTrue);
+        expect(isWon(s, w), isTrue);
+      });
+      test('${s.id}: touch and the action list allow the same moves', () {
+        const n = 20;
+        final grid = [
+          for (var i = 0; i < n; i++)
+            for (var j = 0; j < n; j++) ((i + 0.5) / n, (j + 0.5) / n),
+        ];
+        for (final w in solve(s).openWorlds) {
+          final listed = availableActions(s, w).map((a) => a.id).toSet();
+          // List -> touch: the promised touch point performs that action.
+          for (final a in availableActions(s, w)) {
+            final t = a.target;
+            final hit = resolveTouch(
+              s,
+              w,
+              a.gesture,
+              touchPoint(s, w, a.object)!,
+              drop: t == null ? null : touchPoint(s, w, t, dragging: a.object),
+            );
+            expect(hit?.id, a.id);
+          }
+          // Touch -> list: no point performs anything else.
+          final touched = <String>{
+            for (final g in GestureType.values)
+              for (final p in grid)
+                if (g == GestureType.drag)
+                  for (final q in grid) ?resolveTouch(s, w, g, p, drop: q)?.id
+                else
+                  ?resolveTouch(s, w, g, p)?.id,
+          };
+          expect(touched, listed);
+        }
       });
     }
   });

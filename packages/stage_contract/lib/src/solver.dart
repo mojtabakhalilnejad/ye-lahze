@@ -1,6 +1,7 @@
 import 'dart:collection';
 
 import 'model.dart';
+import 'rules.dart';
 
 class SolveResult {
   const SolveResult({
@@ -8,6 +9,7 @@ class SolveResult {
     required this.deadEnd,
     required this.reachable,
     required this.usedActions,
+    required this.openWorlds,
     required this.exhausted,
   });
 
@@ -18,8 +20,11 @@ class SolveResult {
   final List<String>? deadEnd;
   final int reachable;
 
-  /// Actions enabled in at least one reachable, unfinished world.
+  /// Actions available in at least one reachable world.
   final Set<String> usedActions;
+
+  /// Every reachable world that is not won yet.
+  final List<World> openWorlds;
 
   /// False when [limit] stopped the search, so the result proves nothing.
   final bool exhausted;
@@ -35,20 +40,21 @@ SolveResult solve(Stage stage, {int limit = 20000}) {
   final parents = <String, Set<String>>{};
   final wins = <String>[];
   final used = <String>{};
+  final open = <World>[];
   final queue = Queue<World>()..add(start);
   var exhausted = true;
 
   while (queue.isNotEmpty) {
     final w = queue.removeFirst();
     final k = key(w);
-    if (stage.win.eval(w)) {
+    if (isWon(stage, w)) {
       wins.add(k);
       continue;
     }
-    for (final a in stage.actions) {
-      if (!a.enabled(w)) continue;
+    open.add(w);
+    for (final a in availableActions(stage, w)) {
       used.add(a.id);
-      final next = a.apply(w);
+      final next = perform(stage, w, a);
       final nk = key(next);
       (parents[nk] ??= {}).add(k);
       if (paths.containsKey(nk)) continue;
@@ -76,6 +82,7 @@ SolveResult solve(Stage stage, {int limit = 20000}) {
     deadEnd: stuck.isEmpty ? null : paths[stuck.first],
     reachable: paths.length,
     usedActions: used,
+    openWorlds: open,
     exhausted: exhausted,
   );
 }

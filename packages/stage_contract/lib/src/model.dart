@@ -17,7 +17,16 @@ class RelRect {
   final double x, y, w, h;
 
   bool overlaps(RelRect o) =>
-      x < o.x + o.w && o.x < x + w && y < o.y + o.h && o.y < y + h;
+      x < o.x + o.w - _eps &&
+      o.x < x + w - _eps &&
+      y < o.y + o.h - _eps &&
+      o.y < y + h - _eps;
+
+  bool contains(double px, double py) =>
+      px >= x && px < x + w && py >= y && py < y + h;
+
+  /// Touching edges are not an overlap, even after decimal rounding.
+  static const _eps = 1e-9;
 }
 
 class ObjectState {
@@ -115,14 +124,13 @@ class StageAction {
 
   /// Neutral wording for the accessible action list.
   final String label;
+
+  /// Extra guard. Not the whole rule: see `isAvailable` in rules.dart.
   final Condition? when;
 
   /// Object id -> next state. Empty for a harmless wrong move.
   final Map<String, String> set;
   final String? feedback;
-
-  bool enabled(World w) => when?.eval(w) ?? true;
-  World apply(World w) => {...w, ...set};
 }
 
 class Stage {

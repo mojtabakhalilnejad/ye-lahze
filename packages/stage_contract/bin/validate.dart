@@ -1,30 +1,37 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:stage_contract/stage_contract.dart';
 
-/// Usage: dart run bin/validate.dart PACK_DIR
+/// Usage: dart run bin/validate.dart [--release] PACK_DIR
 ///
-/// PACK_DIR holds `sprites.json` and `stages/*.json`. Exits 1 on any error.
+/// PACK_DIR holds `sprites.json` and `stages/*.json`. `--release` also
+/// refuses sprites that are only planned. Exits 1 on any error.
 void main(List<String> args) {
-  if (args.length != 1) {
-    stderr.writeln('usage: validate PACK_DIR');
+  final release = args.contains('--release');
+  final rest = args.where((a) => a != '--release').toList();
+  if (rest.length != 1) {
+    stderr.writeln('usage: validate [--release] PACK_DIR');
     exit(64);
   }
-  final dir = args.single;
+  final dir = rest.single;
   var failed = false;
   void report(String where, Object message) {
     failed = true;
     stderr.writeln('ERROR $where: $message');
   }
 
-  Object? read(File f) => jsonDecode(f.readAsStringSync());
-
-  final manifest = read(File('$dir/sprites.json'));
-  if (manifest is! Map<String, Object?>) {
-    stderr.writeln('ERROR sprites.json: must be an object');
-    exit(1);
+  var sprites = <String, bool>{};
+  try {
+    sprites = loadManifest(File('$dir/sprites.json').readAsBytesSync());
+  } on ContractException catch (e) {
+    report('sprites.json', e);
   }
+  if (release) {
+    for (final e in sprites.entries.where((e) => !e.value)) {
+      report('sprites.json', '${e.key} is only planned');
+    }
+  }
+
   final files =
       Directory('$dir/stages')
           .listSync()
@@ -38,9 +45,12 @@ void main(List<String> args) {
   for (final f in files) {
     final name = f.uri.pathSegments.last;
     try {
-      final s = parseStage(read(f));
+      final s = loadStage(f.readAsBytesSync());
       stages.add(s);
-      final errors = validateStage(s, knownSprites: manifest.keys.toSet());
+      final errors = [
+        if (name != '${s.id}.json') 'file name must be ${s.id}.json',
+        ...validateStage(s, knownSprites: sprites.keys.toSet()),
+      ];
       for (final e in errors) {
         report(name, e);
       }
@@ -50,8 +60,6 @@ void main(List<String> args) {
           'OK $name: ${r.reachable} worlds, shortest ${r.shortest!.length}',
         );
       }
-    } on FormatException catch (e) {
-      report(name, 'invalid JSON: ${e.message}');
     } on ContractException catch (e) {
       report(name, e);
     }
