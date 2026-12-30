@@ -78,6 +78,27 @@ void main() {
     expect(worldOf(tester), layers.initialWorld);
   });
 
+  testWidgets('a pack can bring its own art and chapter names', (tester) async {
+    useScreen(tester, const Size(360, 780));
+    final pack = (await tester.runAsync(() => loadDemoPack(rootBundle)))!;
+    await tester.pumpWidget(
+      YeLahzeApp(
+        pack: pack,
+        chapterNames: const {'demo': 'فصل من'},
+        spriteBuilder: (sprite) =>
+            SizedBox.expand(key: ValueKey('art-$sprite')),
+      ),
+    );
+    expect(find.text('فصل من'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('stage-demo-shapes')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('art-button-off')), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const ValueKey('art-button-off'))),
+      tester.getSize(find.byKey(const ValueKey('object-button'))),
+    );
+  });
+
   test('seen hints cap later results and a replay never lowers the best', () {
     final p = Progress();
     expect(p.solve('a'), 3);

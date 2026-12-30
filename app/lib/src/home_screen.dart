@@ -3,15 +3,24 @@ import 'package:material_ui/material_ui.dart';
 import 'game_screen.dart';
 import 'pack.dart';
 import 'progress.dart';
+import 'sprites.dart';
 import 'theme.dart';
 
 /// Display names for the demo pack. Unknown chapter ids are shown as they are.
-const _chapterNames = {'demo': 'نمونه'};
+const demoChapterNames = {'demo': 'نمونه'};
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.pack, required this.progress});
+  const HomeScreen({
+    super.key,
+    required this.pack,
+    required this.progress,
+    this.chapterNames = demoChapterNames,
+    this.spriteBuilder = placeholderSprite,
+  });
   final Pack pack;
   final Progress progress;
+  final Map<String, String> chapterNames;
+  final SpriteBuilder spriteBuilder;
 
   Future<void> _play(BuildContext context, int index) async {
     var i = index;
@@ -22,6 +31,7 @@ class HomeScreen extends StatelessWidget {
           builder: (_) => GameScreen(
             stage: pack.stages[i],
             progress: progress,
+            spriteBuilder: spriteBuilder,
             hasNext: i + 1 < pack.stages.length,
           ),
         ),
@@ -47,7 +57,7 @@ class HomeScreen extends StatelessWidget {
             for (final chapter in pack.info.chapters) ...[
               Padding(
                 padding: const EdgeInsets.only(top: 16, bottom: 8),
-                child: Text(_chapterNames[chapter] ?? chapter),
+                child: Text(chapterNames[chapter] ?? chapter),
               ),
               for (final (i, s) in pack.stages.indexed)
                 if (s.chapter == chapter)

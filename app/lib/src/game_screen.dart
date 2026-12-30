@@ -5,6 +5,7 @@ import 'package:stage_contract/stage_contract.dart';
 
 import 'progress.dart';
 import 'scene_view.dart';
+import 'sprites.dart';
 import 'theme.dart';
 
 /// How the game screen was left.
@@ -17,10 +18,12 @@ class GameScreen extends StatefulWidget {
     required this.progress,
     this.hasNext = false,
     this.initialWorld,
+    this.spriteBuilder = placeholderSprite,
   });
   final Stage stage;
   final Progress progress;
   final bool hasNext;
+  final SpriteBuilder spriteBuilder;
 
   /// Lets tests start from any reachable world.
   final World? initialWorld;
@@ -145,6 +148,7 @@ class GameScreenState extends State<GameScreen> {
         stage: _stage,
         world: world,
         onAction: _act,
+        spriteBuilder: widget.spriteBuilder,
       ),
     ),
   );
@@ -229,6 +233,7 @@ class GameScreenState extends State<GameScreen> {
             world: world,
             onAction: _act,
             interactive: false,
+            spriteBuilder: widget.spriteBuilder,
           ),
         ),
       ),
