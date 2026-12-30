@@ -1,4 +1,4 @@
-// Private test build: the 8 sample stages with their art. build.sh copies this
+// Private test build: all 30 stages with their art. build.sh copies this
 // into a throwaway copy of app/; it must never move into app/ itself.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -13,16 +13,39 @@ import 'src/sprites.dart';
 const sampleStages = [
   'home-snowy-tv',
   'home-ice-cream',
+  'home-remote',
+  'home-dad-sleeping',
   'home-close-the-shir',
+  'home-cockroach',
+  'school-absent',
+  'school-missing-letter',
+  'school-last-bell',
+  'school-five-lines',
+  'school-heavy-bag',
+  'school-line-up',
   'alley-ring-and-run',
+  'alley-small-goal',
+  'alley-double-ball',
   'alley-kite',
+  'alley-push-car',
+  'alley-bread-queue',
   'party-taarof',
+  'party-tea',
+  'party-shoes',
+  'party-sofreh',
   'party-birthday-candle',
+  'party-photo-frame',
+  'travel-picnic',
+  'travel-roof-rack',
+  'travel-phone',
   'travel-sun-in-eyes',
+  'travel-folding-map',
+  'travel-souvenir-photo',
 ];
 
 const chapterNames = {
   'home': 'خانه',
+  'school': 'مدرسه',
   'alley': 'کوچه',
   'party': 'مهمانی',
   'travel': 'سفر',

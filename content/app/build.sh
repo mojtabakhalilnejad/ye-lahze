@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Private test APK with the 8 sample stages.
+# Private test APK with all 30 stages.
 #   content/app/build.sh OUT_DIR             build, verify and release the APKs
 #                                            as OUT_DIR/yelahze-<sha12>/
 #   content/app/build.sh OUT_DIR --screens   render screenshots only

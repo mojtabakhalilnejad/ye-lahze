@@ -4,8 +4,9 @@
     verify.py APK ABI SOURCE_SHA LISTING TREE
 
 Fails unless: both markers are in the compiled code; the game assets inside are
-exactly the listed files with the listed bytes; and no other stage's id, title
-or drawing appears anywhere in any entry.
+exactly the listed files with the listed bytes; no left-out stage's id, title or
+drawing appears in any entry; and no stage's explanation text appears outside the
+listed pack files (a second copy of an answer).
 """
 import collections
 import hashlib
@@ -29,6 +30,10 @@ def forbidden_words(tree, listed):
             st["sprite"] for o in s["objects"] for st in o["states"].values() if "sprite" in st}
         (inside if f.name in listed else outside).update(words)
     return outside - inside
+
+
+def explanations(tree):
+    return {json.loads(f.read_bytes())["why"] for f in (tree / "content/pack/stages").glob("*.json")}
 
 
 def problems(apk, abi, source_sha, listing, tree):
@@ -66,6 +71,14 @@ def problems(apk, abi, source_sha, listing, tree):
                 if w.encode() in data or w.encode("utf-16-le") in data or w in name:
                     found.append(f"left-out content in {name}")
                     break
+        allowed = {PREFIX + "private/" + n for n in want}
+        answers = explanations(tree)
+        for name in z.namelist():
+            if name in allowed:
+                continue
+            data = z.read(name)
+            if any(a.encode() in data or a.encode("utf-16-le") in data for a in answers):
+                found.append(f"stage text outside the pack in {name}")
     return found
 
 

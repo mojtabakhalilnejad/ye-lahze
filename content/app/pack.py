@@ -24,8 +24,8 @@ def sample_ids(tree):
     source = (tree / "content/app/main_private.dart").read_text("utf-8")
     block = re.search(r"^const sampleStages = \[(.*?)^\];", source, re.S | re.M)
     ids = re.findall(r"'([a-z0-9-]+)'", block[1])
-    if len(ids) != 8 or len(set(ids)) != 8:
-        sys.exit(f"expected 8 sample stages, found {len(ids)}")
+    if len(ids) != 30 or len(set(ids)) != 30:
+        sys.exit(f"expected 30 stages, found {len(ids)}")
     return ids
 
 
@@ -61,8 +61,10 @@ def build(tree, dest):
     info = json.loads((source / "pack.json").read_bytes())
     for key, field in (("chapters", "chapter"), ("mechanics", "mechanic")):
         info[key] = [v for v in info[key] if any(s[field] == v for s in stages)]
-    for name, value in (("pack.json", info), ("sprites.json", cut)):
-        files[name] = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+    files["pack.json"] = (json.dumps(info, ensure_ascii=False, indent=2) + "\n").encode()
+    # One compact line per drawing: the app refuses a manifest over 64 KiB.
+    lines = [json.dumps({k: v}, ensure_ascii=False, separators=(",", ":"))[1:-1] for k, v in cut.items()]
+    files["sprites.json"] = ("{\n" + ",\n".join(lines) + "\n}\n").encode()
     for name, data in files.items():
         (dest / name).parent.mkdir(parents=True, exist_ok=True)
         (dest / name).write_bytes(data)

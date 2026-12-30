@@ -26,8 +26,7 @@ def main():
     apk, abi, sha, listing, tree = sys.argv[1:6]
     listing, tree = pathlib.Path(listing), pathlib.Path(tree)
     assert not problems(apk, abi, sha, listing, tree), "the good APK must pass"
-    included = {line.split("  ", 1)[1] for line in listing.read_text().splitlines()}
-    other = next(f for f in sorted((tree / "content/pack/stages").glob("*.json")) if f.name not in included)
+    stage = min((tree / "content/pack/stages").glob("*.json"))
     stage_file = PREFIX + "private/pack.json"
     # Same files listed in another order: every asset still matches, so only
     # the compiled pack marker can give it away.
@@ -40,8 +39,8 @@ def main():
         "a missing font": dict(drop=PREFIX + "fonts/Vazirmatn-Bold.ttf"),
         "a changed font": dict(change=PREFIX + "fonts/OFL.txt"),
         "another commit's marker": dict(sha="0" * 40),
-        "a left-out stage file": dict(extra=[(PREFIX + "private/" + other.name, other.read_bytes())]),
-        "a left-out stage hidden elsewhere": dict(extra=[("assets/notes.bin", other.read_bytes())]),
+        "an extra stage file": dict(extra=[(PREFIX + "private/extra.json", stage.read_bytes())]),
+        "a stage copied elsewhere": dict(extra=[("assets/notes.bin", stage.read_bytes())]),
         "an extra asset": dict(extra=[(PREFIX + "demo/x.json", b"{}")]),
         "a missing pack file": dict(drop=stage_file),
         "a changed pack file": dict(change=stage_file),
