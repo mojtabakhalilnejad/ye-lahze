@@ -28,7 +28,18 @@ List<World> reachableWorlds(Stage s) {
   return queue;
 }
 
-void useScreen(WidgetTester tester, Size size, {double textScale = 1}) {
+void useScreen(
+  WidgetTester tester,
+  Size size, {
+  double textScale = 1,
+  EdgeInsets insets = EdgeInsets.zero,
+}) {
+  tester.view.padding = FakeViewPadding(
+    left: insets.left,
+    top: insets.top,
+    right: insets.right,
+    bottom: insets.bottom,
+  );
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = size;
   tester.platformDispatcher.textScaleFactorTestValue = textScale;

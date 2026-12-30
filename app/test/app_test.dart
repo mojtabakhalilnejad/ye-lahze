@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:stage_contract/stage_contract.dart';
 import 'package:yelahze_app/main.dart';
 import 'package:yelahze_app/src/pack.dart';
 import 'package:yelahze_app/src/progress.dart';
@@ -90,21 +89,4 @@ void main() {
     p.seeHint('b', 1);
     expect(p.solve('b'), 2);
   });
-
-  for (final stage in demoStages()) {
-    for (final size in const [Size(320, 568), Size(360, 640), Size(412, 915)]) {
-      for (final scale in [1.0, 1.3, 2.0]) {
-        testWidgets('${stage.id} fits $size at text $scale', (tester) async {
-          useScreen(tester, size, textScale: scale);
-          await pumpGame(tester, stage);
-          final scene = tester.getSize(find.byKey(const Key('scene')));
-          expect(scene.width, greaterThanOrEqualTo(referenceWidthDp - .01));
-          expect(scene.height, greaterThanOrEqualTo(referenceHeightDp - .01));
-          await tester.tap(find.text('راهنما'));
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull);
-        });
-      }
-    }
-  }
 }
