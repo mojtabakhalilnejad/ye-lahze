@@ -225,16 +225,19 @@ def scan(files, secrets, pins=None):
     return problems
 
 
-def collect(repo, ref, extra_private=(), pins=None):
+def collect(repo, ref, extra_private=(), pins=None, modes=None):
+    """`modes` collects dest -> git file mode (plain or executable)."""
     listing = tree(repo, ref)
     if ALLOWLIST not in listing:
         raise Refused(f"{ALLOWLIST} is not in {ref}")
     files = {}
     listed = read_allowlist(blob(repo, ref, ALLOWLIST).decode(), pins)
     for dest, src in listed.items():
-        if listing.get(src) != "100644":
+        if listing.get(src) not in ("100644", "100755"):  # no links, submodules
             raise Refused(f"{src}: missing, or not a plain file (mode {listing.get(src)})")
         files[dest] = blob(repo, ref, src)
+        if modes is not None:
+            modes[dest] = listing[src]
     # New code must be reviewed into the allowlist, not dropped silently.
     for path in listing:
         if (
@@ -266,8 +269,8 @@ def private_from(repo, ref):
 def build(repo, ref, out, extra_private=(), private_refs=(), parent=None):
     """`parent` = (repository, sha) of the published commit to build on."""
     ref = git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
-    pins = {}
-    files, private = collect(repo, ref, extra_private, pins)
+    pins, modes = {}, {}
+    files, private = collect(repo, ref, extra_private, pins, modes)
     for other in private_refs:
         private.update(private_from(repo, other))
     problems = scan(files, secrets_of(private), pins)
@@ -299,8 +302,9 @@ def build(repo, ref, out, extra_private=(), private_refs=(), parent=None):
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+        target.chmod(int(modes[path][-3:], 8))
         oid = git(out, "hash-object", "-w", "--no-filters", "--stdin", env=env, data=data)
-        git(out, "update-index", "--add", "--cacheinfo", f"100644,{oid.decode().strip()},{path}", env=env)
+        git(out, "update-index", "--add", "--cacheinfo", f"{modes[path]},{oid.decode().strip()},{path}", env=env)
     message = UPDATE_MESSAGE if parent else MESSAGE
     git(out, "commit", "-q", "-F", "-", env=env, data=message.encode())
     commit = git(out, "rev-parse", "HEAD", env=env).decode().strip()
