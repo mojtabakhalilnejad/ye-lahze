@@ -137,12 +137,15 @@ s.obj("card", 3, R(0.12, 0.03, 0.46, 0.14), {
     "hanging": S("کارت سؤال با دو بند آویزان است و سایه‌اش روی جاده افتاده", sprite="card"),
     "on-sun": S("کارت سؤال جلوی خورشید را گرفته", rect=R(0.54, 0.07, 0.46, 0.18), sprite="card")},
     role="prompt")
+# The app draws the prompt card itself, so what it hangs from is separate art.
+s.obj("ropes", 2, R(0.12, 0.0, 0.46, 0.06), {"tied": S("دو بند که کارت سؤال از آن‌ها آویزان است"), "gone": HIDDEN})
+s.obj("shade", 0, R(0.12, 0.84, 0.46, 0.1), {"cast": S("سایهٔ کارت سؤال روی جاده"), "gone": HIDDEN})
 s.obj("driver", 1, R(0.3, 0.42, 0.34, 0.3), {
     "squint": S("راننده چشم‌هایش را تنگ کرده"), "happy": S("راننده با لبخند رانندگی می‌کند")})
 s.obj("visor", 2, R(0.66, 0.42, 0.28, 0.13), {"broken": S("آفتابگیر ماشین، کنده و آویزان")})
 s.obj("glasses", 2, R(0.66, 0.62, 0.26, 0.13), {"broken": S("عینک آفتابی با یک شیشهٔ افتاده")})
 s.act("card-sun", DRAG, "card", "بردن کارت سؤال جلوی خورشید", target="sun",
-      set={"card": "on-sun", "sun": "covered", "driver": "happy"})
+      set={"card": "on-sun", "sun": "covered", "driver": "happy", "ropes": "gone", "shade": "gone"})
 s.act("card-driver", DRAG, "card", "بردن کارت سؤال جلوی راننده", target="driver", fb="راننده: من باید جاده رو ببینم!")
 s.act("visor-sun", DRAG, "visor", "بردن آفتابگیر جلوی خورشید", target="sun", fb="آفتابگیر: من از جام کنده بشم، دیگه برنمی‌گردم!")
 s.act("visor-driver", DRAG, "visor", "بردن آفتابگیر جلوی راننده", target="driver", fb="آفتابگیر: تق! باز افتادم.")

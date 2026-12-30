@@ -138,6 +138,20 @@ def _(w, h):
     return b + circ(30, 16, 3, INK, None) + circ(w - 36, 16, 3, INK, None)
 
 
+@sprite(T + "ropes-tied", .46, .06)
+def _(w, h):
+    b = line(16, 0, 32, h - 2, sw=3) + line(w - 16, 0, w - 32, h - 2, sw=3)
+    return b + circ(16, 3, 3, INK, None) + circ(w - 16, 3, 3, INK, None)
+
+
+@sprite(T + "shade-cast", .46, .1)
+def _(w, h):
+    road = rect(2, 3, w - 4, h - 6, GREY_D, r=8, stroke=None, extra='opacity="0.3"')
+    dashes = line(14, h / 2, w - 14, h / 2, CARD, 3, 'stroke-dasharray="12 10"')
+    card_shadow = rect(20, 8, w - 40, h - 16, INK, r=9, stroke=None, extra='opacity="0.35"')
+    return road + dashes + card_shadow
+
+
 def driver(w, h, happy):
     cx = w / 2
     b = path(f"M{cx-38} {h-10}q2 -44 38 -44t38 44z", TEAL)

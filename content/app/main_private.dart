@@ -1,0 +1,99 @@
+// Private test build: the 8 sample stages with their art. build.sh copies this
+// into a throwaway copy of app/; it must never move into app/ itself.
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:stage_contract/stage_contract.dart';
+
+import 'main.dart' show YeLahzeApp;
+import 'src/pack.dart';
+import 'src/sprites.dart';
+
+const sampleStages = [
+  'home-snowy-tv',
+  'home-ice-cream',
+  'home-close-the-shir',
+  'alley-ring-and-run',
+  'alley-kite',
+  'party-taarof',
+  'party-birthday-candle',
+  'travel-sun-in-eyes',
+];
+
+const chapterNames = {
+  'home': 'خانه',
+  'alley': 'کوچه',
+  'party': 'مهمانی',
+  'travel': 'سفر',
+};
+
+const _root = 'assets/private';
+
+Future<(Pack, Map<String, String>)> loadSamplePack(AssetBundle bundle) async {
+  Future<List<int>> read(String name) async {
+    final data = await bundle.load('$_root/$name');
+    return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  }
+
+  final full = loadPackInfo(await read('pack.json'));
+  final stages = [for (final id in sampleStages) loadStage(await read('$id.json'))];
+  // Only chapters the sample uses, so no empty heading is shown.
+  final info = PackInfo(
+    chapters: [
+      for (final c in full.chapters)
+        if (stages.any((s) => s.chapter == c)) c,
+    ],
+    mechanics: full.mechanics,
+  );
+  final manifestBytes = await read('sprites.json');
+  final ready = loadManifest(manifestBytes);
+  final manifest = decodeStrict(manifestBytes) as Map<String, Object?>;
+  final art = <String, String>{
+    for (final e in ready.entries)
+      if (e.value) e.key: (manifest[e.key] as Map)['path'] as String,
+  };
+  final errors = [
+    ...validatePack(info, stages),
+    for (final s in stages) ...[
+      for (final e in validateStage(s, knownSprites: ready.keys.toSet()))
+        '${s.id}: $e',
+      for (final o in s.objects.values)
+        for (final st in o.states.values)
+          if (st.sprite case final name? when !art.containsKey(name))
+            '${s.id}: no art for $name',
+    ],
+  ];
+  if (errors.isNotEmpty) throw StateError(errors.join('\n'));
+  stages.sort((a, b) {
+    final c = info.chapters
+        .indexOf(a.chapter)
+        .compareTo(info.chapters.indexOf(b.chapter));
+    return c != 0 ? c : a.order.compareTo(b.order);
+  });
+  return (Pack(info, stages), art);
+}
+
+SpriteBuilder artBuilder(Map<String, String> art) =>
+    (sprite) => Image.asset(
+      '$_root/${art[sprite]}',
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      gaplessPlayback: true,
+    );
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks([
+      'Vazirmatn',
+    ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+  });
+  final (pack, art) = await loadSamplePack(rootBundle);
+  runApp(
+    YeLahzeApp(
+      pack: pack,
+      chapterNames: chapterNames,
+      spriteBuilder: artBuilder(art),
+    ),
+  );
+}

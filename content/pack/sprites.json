@@ -904,6 +904,20 @@
     "author": "Ye Lahze (drawn by Claude)",
     "license": "All rights reserved"
   },
+  "travel-sun-in-eyes-ropes-tied": {
+    "status": "ready",
+    "path": "sprites/travel-sun-in-eyes-ropes-tied.webp",
+    "sha256": "290eddf2bab2bc35285e04fa6a846a23dc51332a2948c08428179c8c45da73fe",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
+  },
+  "travel-sun-in-eyes-shade-cast": {
+    "status": "ready",
+    "path": "sprites/travel-sun-in-eyes-shade-cast.webp",
+    "sha256": "daf1264f00013dfc40c6af4cdc26427755b0892a85452e7a6c14ddd04d3d9ea2",
+    "author": "Ye Lahze (drawn by Claude)",
+    "license": "All rights reserved"
+  },
   "travel-sun-in-eyes-sun-glaring": {
     "status": "ready",
     "path": "sprites/travel-sun-in-eyes-sun-glaring.webp",
@@ -935,7 +949,7 @@
   "tv-snow-tilted": {
     "status": "ready",
     "path": "sprites/tv-snow-tilted.webp",
-    "sha256": "3480b0e5df187d9c826c1e1a7cc7733a1434b4027b6540b076c88934caa3454c",
+    "sha256": "5ee65dbf72fd9405277370cab267c2e46ba1c1ae9584ea6b98e4670da6549b8f",
     "author": "Ye Lahze (drawn by Claude)",
     "license": "All rights reserved"
   }

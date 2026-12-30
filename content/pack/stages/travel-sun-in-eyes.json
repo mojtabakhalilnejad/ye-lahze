@@ -56,6 +56,46 @@
       "role": "prompt"
     },
     {
+      "id": "ropes",
+      "layer": 2,
+      "rect": {
+        "x": 0.12,
+        "y": 0.0,
+        "w": 0.46,
+        "h": 0.06
+      },
+      "initial": "tied",
+      "states": {
+        "tied": {
+          "sprite": "travel-sun-in-eyes-ropes-tied",
+          "label": "دو بند که کارت سؤال از آن‌ها آویزان است"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "shade",
+      "layer": 0,
+      "rect": {
+        "x": 0.12,
+        "y": 0.84,
+        "w": 0.46,
+        "h": 0.1
+      },
+      "initial": "cast",
+      "states": {
+        "cast": {
+          "sprite": "travel-sun-in-eyes-shade-cast",
+          "label": "سایهٔ کارت سؤال روی جاده"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    },
+    {
       "id": "driver",
       "layer": 1,
       "rect": {
@@ -121,7 +161,9 @@
       "set": {
         "card": "on-sun",
         "sun": "covered",
-        "driver": "happy"
+        "driver": "happy",
+        "ropes": "gone",
+        "shade": "gone"
       }
     },
     {
