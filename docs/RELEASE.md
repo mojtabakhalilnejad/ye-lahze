@@ -7,7 +7,7 @@ YELAHZE_KEYSTORE=/path/outside/repo/yelahze.p12 YELAHZE_KEYSTORE_PASSWORD=... \
   content/app/build.sh OUT_DIR --release
 ```
 
-خروجی یک APK برای هر دو معماری (arm64 و arm 32 بیتی) در `OUT_DIR/yelahze-VERSION-<sha12>/` است. `verify_release.sh` پیش از تحویل بررسی می‌کند: شناسهٔ `ir.yelahze.game`، نام «یه لحظه!»، شمارهٔ نسخه، target 36، نداشتن هیچ مجوز اندروید، debuggable نبودن، هم‌ترازی ۱۶KB و امضا با همان کلید. نسخه از `content/app/release_version.txt` خوانده می‌شود؛ برای هر به‌روزرسانی هم نسخه و هم عدد بعد از `+` را بالا ببرید.
+خروجی یک APK برای هر دو معماری (arm64 و arm 32 بیتی) در `OUT_DIR/yelahze-VERSION-<sha12>/` است. `verify_release.py` پیش از تحویل بررسی می‌کند: شناسهٔ `ir.yelahze.game`، نام «یه لحظه!»، شمارهٔ نسخه، target 36، debuggable نبودن، `zipalign -P 16` روی خود APK، هم‌ترازی و سازگاری offset و نشانی در هر کتابخانهٔ ۶۴ بیتی، و امضای معتبر v2 یا v3 با دقیقاً یک گواهی که همان کلید انتشار است. تنها مجوز پذیرفته‌شده `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` خود برنامه است که androidx اضافه می‌کند و به هیچ داده‌ای دسترسی نمی‌دهد؛ هر مجوز دیگری رد می‌شود. بعد از ساخت کلید، SHA-256 گواهی (که محرمانه نیست) را در `content/app/release_cert.txt` بگذارید تا به‌روزرسانی با کلید اشتباه ساخته نشود. نسخه از `content/app/release_version.txt` خوانده می‌شود؛ برای هر به‌روزرسانی هم نسخه و هم عدد بعد از `+` را بالا ببرید.
 
 بدون `--release` همان ساخت آزمایشی قبلی به دست می‌آید: شناسهٔ `ir.yelahze.game.dev`، نام «(آزمایشی)» و کلید debug. چون شناسه‌ها فرق دارند، هر دو کنار هم روی یک گوشی نصب می‌شوند و پیشرفت از یکی به دیگری نمی‌رود.
 
@@ -20,7 +20,7 @@ YELAHZE_KEYSTORE=/path/outside/repo/yelahze.p12 YELAHZE_KEYSTORE_PASSWORD=... \
 
 ## تصویرها
 
-`python3 content/art/icon.py app/assets/fonts res` آیکون را می‌سازد و با `store SCREENS_DIR OUT_DIR` تصویرهای فروشگاه را. فقط صفحهٔ شروع مرحله‌ها در آن‌هاست، نه جواب.
+`python3 content/art/icon.py app/assets/fonts res` آیکون را می‌سازد و با `store SCREENS_DIR OUT_DIR` تصویرهای فروشگاه را. فقط صفحهٔ شروع مرحله‌ها در آن‌هاست، نه جواب. نسخهٔ آمادهٔ آن‌ها در [store/](store/) است.
 
 ## پیش از ارسال
 

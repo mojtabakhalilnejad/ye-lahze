@@ -90,7 +90,8 @@ for abi in arm64-v8a armeabi-v7a; do
   [[ $info == *"$line"* ]] || info+=$'\n'"$line"
 done
 if [[ -n ${version:-} ]]; then
-  info+=$'\n'"$(bash "$tree/content/app/verify_release.sh" "$staging/$name" "$version")"
+  identity="$(python3 -B "$tree/content/app/verify_release.py" "$staging/$name" "$version" --negative)"
+  info+=$'\n'"$identity"
 fi
 echo "$info" >"$staging/BUILD_INFO.txt"
 cp "$listing" "$staging/"
