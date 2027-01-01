@@ -86,7 +86,9 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 16),
             // Tells builds apart on a phone.
             Text(
-              'ساخت: ${sourceSha.length > 12 ? sourceSha.substring(0, 12) : sourceSha}',
+              appVersion != ''
+                  ? 'نسخهٔ $appVersion'
+                  : 'ساخت: ${sourceSha.length > 12 ? sourceSha.substring(0, 12) : sourceSha}',
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 12),
             ),

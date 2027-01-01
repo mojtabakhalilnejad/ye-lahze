@@ -44,8 +44,8 @@ void main() {
   });
 
   testWidgets('sample screens', (tester) async {
-    tester.view.devicePixelRatio = 2;
-    tester.view.physicalSize = const Size(720, 1440);
+    tester.view.devicePixelRatio = 3;
+    tester.view.physicalSize = const Size(1080, 2160);
     addTearDown(tester.view.reset);
     final (pack, art) = (await tester.runAsync(
       () => loadSamplePack(rootBundle),

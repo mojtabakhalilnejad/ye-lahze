@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:stage_contract/stage_contract.dart';
 
 import 'main.dart' show YeLahzeApp;
+import 'src/build_info.dart';
 import 'src/pack.dart';
 import 'src/progress.dart';
 import 'src/sprites.dart';
@@ -120,8 +121,8 @@ Future<void> main() async {
       'Vazirmatn',
     ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   });
-  // Also keeps the marker in the compiled code, where verify.py looks.
-  debugPrint('pack $packSha');
+  // Also keeps both markers in the compiled code, where verify.py looks.
+  debugPrint('pack $packSha source $sourceSha');
   final (pack, art) = await loadSamplePack(rootBundle);
   runApp(
     YeLahzeApp(

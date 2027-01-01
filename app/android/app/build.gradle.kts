@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Set only by `content/app/build.sh --release`. Without it every build is a test
+// build: its own package id, the word "test" in its name, and the debug key.
+val releaseKeystore: String? = System.getenv("YELAHZE_KEYSTORE")
+fun releaseSecret(name: String) =
+    System.getenv(name) ?: error("$name is not set, but YELAHZE_KEYSTORE is")
+
 android {
     namespace = "ir.yelahze.yelahze_app"
     compileSdk = flutter.compileSdkVersion
@@ -15,7 +21,9 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ir.yelahze.game.dev"
+        applicationId = if (releaseKeystore != null) "ir.yelahze.game" else "ir.yelahze.game.dev"
+        manifestPlaceholders["appLabel"] =
+            if (releaseKeystore != null) "یه لحظه!" else "یه لحظه! (آزمایشی)"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -35,10 +43,19 @@ android {
         }
     }
 
+    if (releaseKeystore != null) {
+        signingConfigs.create("store") {
+            storeFile = file(releaseKeystore)
+            storePassword = releaseSecret("YELAHZE_KEYSTORE_PASSWORD")
+            keyAlias = "yelahze"
+            // A PKCS12 keystore has one password for the file and its key.
+            keyPassword = storePassword
+        }
+    }
+
     buildTypes {
         release {
-            // Test builds only. Production signing needs the owner's approval.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "store" else "debug")
         }
     }
 }

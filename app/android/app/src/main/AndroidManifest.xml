@@ -2,7 +2,7 @@
     <!-- Progress stays on this phone: no cloud backup. -->
     <application
         android:allowBackup="false"
-        android:label="یه لحظه! (آزمایشی)"
+        android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
