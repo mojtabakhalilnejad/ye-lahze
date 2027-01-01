@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "school-missing-letter",
+  "chapter": "school",
+  "order": 2,
+  "mechanic": "language",
+  "title": "جملهٔ ناقص",
+  "prompt": "جمله رو با نقاشی کنارش جور کن.",
+  "objects": [
+    {
+      "id": "board",
+      "layer": 0,
+      "rect": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.5
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "school-missing-letter-board-plain",
+          "label": "تخته‌سیاه با این جمله: «روی درخت حیاط، نار رسیده»"
+        }
+      }
+    },
+    {
+      "id": "drawing",
+      "layer": 1,
+      "rect": {
+        "x": 0.08,
+        "y": 0.16,
+        "w": 0.26,
+        "h": 0.24
+      },
+      "initial": "fruit",
+      "states": {
+        "fruit": {
+          "sprite": "school-missing-letter-drawing-fruit",
+          "label": "نقاشی یک انار"
+        }
+      }
+    },
+    {
+      "id": "slot",
+      "layer": 1,
+      "rect": {
+        "x": 0.66,
+        "y": 0.24,
+        "w": 0.18,
+        "h": 0.14
+      },
+      "initial": "blank",
+      "states": {
+        "blank": {
+          "sprite": "school-missing-letter-slot-blank",
+          "label": "جای خالی پیش از کلمهٔ «نار» در جمله"
+        },
+        "filled": {
+          "sprite": "school-missing-letter-slot-filled",
+          "label": "جای خالی با یک خط ایستاده پر شده"
+        }
+      }
+    },
+    {
+      "id": "word",
+      "layer": 1,
+      "rect": {
+        "x": 0.4,
+        "y": 0.24,
+        "w": 0.26,
+        "h": 0.14
+      },
+      "initial": "nar",
+      "states": {
+        "nar": {
+          "sprite": "school-missing-letter-word-nar",
+          "label": "کلمهٔ «نار» روی تخته"
+        }
+      }
+    },
+    {
+      "id": "chalk",
+      "layer": 2,
+      "rect": {
+        "x": 0.3,
+        "y": 0.7,
+        "w": 0.16,
+        "h": 0.2
+      },
+      "initial": "standing",
+      "states": {
+        "standing": {
+          "sprite": "school-missing-letter-chalk-standing",
+          "label": "یک گچ باریک و ایستاده"
+        },
+        "used": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "eraser",
+      "layer": 2,
+      "rect": {
+        "x": 0.6,
+        "y": 0.74,
+        "w": 0.24,
+        "h": 0.14
+      },
+      "initial": "idle",
+      "states": {
+        "idle": {
+          "sprite": "school-missing-letter-eraser-idle",
+          "label": "تخته‌پاک‌کن"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "chalk-slot",
+      "gesture": "drag",
+      "object": "chalk",
+      "target": "slot",
+      "label": "گذاشتن گچ در جای خالی",
+      "set": {
+        "chalk": "used",
+        "slot": "filled"
+      }
+    },
+    {
+      "id": "chalk-drawing",
+      "gesture": "drag",
+      "object": "chalk",
+      "target": "drawing",
+      "label": "بردن گچ روی نقاشی",
+      "feedback": "انار: من کامل کشیده شدم، دست نزن."
+    },
+    {
+      "id": "chalk-word",
+      "gesture": "drag",
+      "object": "chalk",
+      "target": "word",
+      "label": "بردن گچ روی کلمه",
+      "feedback": "نار: من سه تا حرف دارم، جا ندارم!"
+    },
+    {
+      "id": "wipe",
+      "gesture": "drag",
+      "object": "eraser",
+      "target": "word",
+      "label": "کشیدن تخته‌پاک‌کن روی کلمه",
+      "feedback": "معلم: پاک نکن! هنوز ننوشتن."
+    }
+  ],
+  "win": {
+    "object": "slot",
+    "state": "filled"
+  },
+  "hints": [
+    "نقاشی چی نشون می‌ده؟ جمله همون رو می‌گه؟",
+    "گچِ ایستاده شبیه «ا» است. بذارش قبل از «نار»."
+  ],
+  "why": "نقاشی انار بود ولی جمله «نار» داشت؛ خود گچ شد «ا».",
+  "joke": "گچ: همیشه می‌دونستم حرف مهمی‌ام!",
+  "solution": [
+    "chalk-slot"
+  ]
+}

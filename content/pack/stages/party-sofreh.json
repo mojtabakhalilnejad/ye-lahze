@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "id": "party-sofreh",
+  "chapter": "party",
+  "order": 4,
+  "mechanic": "spatial",
+  "title": "سفره",
+  "prompt": "همهٔ ظرف‌ها رو روی سفره جا بده.",
+  "objects": [
+    {
+      "id": "sofreh",
+      "layer": 0,
+      "rect": {
+        "x": 0.02,
+        "y": 0.36,
+        "w": 0.96,
+        "h": 0.6
+      },
+      "initial": "spread",
+      "states": {
+        "spread": {
+          "sprite": "party-sofreh-sofreh-spread",
+          "label": "سفرهٔ پهن با جای خالی ظرف‌ها به شکل‌های مختلف"
+        }
+      }
+    },
+    {
+      "id": "fish",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.19,
+        "h": 0.2
+      },
+      "initial": "off",
+      "states": {
+        "off": {
+          "sprite": "party-sofreh-fish-crooked",
+          "label": "دیس بلند ماهی، کنار سفره، جهتش با جای خالی جور نیست"
+        },
+        "ready": {
+          "sprite": "party-sofreh-fish-straight",
+          "label": "دیس بلند ماهی، کنار سفره، جهتش با جای خالی جور است"
+        },
+        "on": {
+          "sprite": "party-sofreh-fish-straight",
+          "label": "دیس بلند ماهی، روی سفره",
+          "rect": {
+            "x": 0.05,
+            "y": 0.72,
+            "w": 0.19,
+            "h": 0.2
+          }
+        }
+      }
+    },
+    {
+      "id": "bread",
+      "layer": 1,
+      "rect": {
+        "x": 0.29,
+        "y": 0.06,
+        "w": 0.19,
+        "h": 0.2
+      },
+      "initial": "off",
+      "states": {
+        "off": {
+          "sprite": "party-sofreh-bread-crooked",
+          "label": "سبد نان مثلثی، کنار سفره، جهتش با جای خالی جور نیست"
+        },
+        "ready": {
+          "sprite": "party-sofreh-bread-straight",
+          "label": "سبد نان مثلثی، کنار سفره، جهتش با جای خالی جور است"
+        },
+        "on": {
+          "sprite": "party-sofreh-bread-straight",
+          "label": "سبد نان مثلثی، روی سفره",
+          "rect": {
+            "x": 0.29,
+            "y": 0.72,
+            "w": 0.19,
+            "h": 0.2
+          }
+        }
+      }
+    },
+    {
+      "id": "soup",
+      "layer": 1,
+      "rect": {
+        "x": 0.54,
+        "y": 0.06,
+        "w": 0.19,
+        "h": 0.2
+      },
+      "initial": "ready",
+      "states": {
+        "ready": {
+          "sprite": "party-sofreh-soup-straight",
+          "label": "کاسهٔ گرد آش، کنار سفره، جهتش با جای خالی جور است"
+        },
+        "on": {
+          "sprite": "party-sofreh-soup-straight",
+          "label": "کاسهٔ گرد آش، روی سفره",
+          "rect": {
+            "x": 0.53,
+            "y": 0.72,
+            "w": 0.19,
+            "h": 0.2
+          }
+        }
+      }
+    },
+    {
+      "id": "greens",
+      "layer": 1,
+      "rect": {
+        "x": 0.79,
+        "y": 0.06,
+        "w": 0.19,
+        "h": 0.2
+      },
+      "initial": "ready",
+      "states": {
+        "ready": {
+          "sprite": "party-sofreh-greens-straight",
+          "label": "سبزی خوردن، کنار سفره، جهتش با جای خالی جور است"
+        },
+        "on": {
+          "sprite": "party-sofreh-greens-straight",
+          "label": "سبزی خوردن، روی سفره",
+          "rect": {
+            "x": 0.77,
+            "y": 0.72,
+            "w": 0.19,
+            "h": 0.2
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "turn-fish",
+      "gesture": "tap",
+      "object": "fish",
+      "label": "چرخاندن دیس بلند ماهی",
+      "when": {
+        "object": "fish",
+        "state": "off"
+      },
+      "set": {
+        "fish": "ready"
+      }
+    },
+    {
+      "id": "unturn-fish",
+      "gesture": "tap",
+      "object": "fish",
+      "label": "چرخاندن دیس بلند ماهی",
+      "when": {
+        "object": "fish",
+        "state": "ready"
+      },
+      "set": {
+        "fish": "off"
+      }
+    },
+    {
+      "id": "misfit-fish",
+      "gesture": "drag",
+      "object": "fish",
+      "target": "sofreh",
+      "label": "گذاشتن دیس بلند ماهی روی سفره",
+      "when": {
+        "object": "fish",
+        "state": "off"
+      },
+      "feedback": "دیس بلند ماهی: این‌جوری توی جام نمی‌شینم!"
+    },
+    {
+      "id": "place-fish",
+      "gesture": "drag",
+      "object": "fish",
+      "target": "sofreh",
+      "label": "گذاشتن دیس بلند ماهی روی سفره",
+      "when": {
+        "object": "fish",
+        "state": "ready"
+      },
+      "set": {
+        "fish": "on"
+      }
+    },
+    {
+      "id": "turn-bread",
+      "gesture": "tap",
+      "object": "bread",
+      "label": "چرخاندن سبد نان مثلثی",
+      "when": {
+        "object": "bread",
+        "state": "off"
+      },
+      "set": {
+        "bread": "ready"
+      }
+    },
+    {
+      "id": "unturn-bread",
+      "gesture": "tap",
+      "object": "bread",
+      "label": "چرخاندن سبد نان مثلثی",
+      "when": {
+        "object": "bread",
+        "state": "ready"
+      },
+      "set": {
+        "bread": "off"
+      }
+    },
+    {
+      "id": "misfit-bread",
+      "gesture": "drag",
+      "object": "bread",
+      "target": "sofreh",
+      "label": "گذاشتن سبد نان مثلثی روی سفره",
+      "when": {
+        "object": "bread",
+        "state": "off"
+      },
+      "feedback": "سبد نان مثلثی: این‌جوری توی جام نمی‌شینم!"
+    },
+    {
+      "id": "place-bread",
+      "gesture": "drag",
+      "object": "bread",
+      "target": "sofreh",
+      "label": "گذاشتن سبد نان مثلثی روی سفره",
+      "when": {
+        "object": "bread",
+        "state": "ready"
+      },
+      "set": {
+        "bread": "on"
+      }
+    },
+    {
+      "id": "turn-soup",
+      "gesture": "tap",
+      "object": "soup",
+      "label": "چرخاندن کاسهٔ گرد آش",
+      "when": {
+        "object": "soup",
+        "state": "ready"
+      },
+      "feedback": "کاسهٔ گرد آش: من از همه طرف یه شکلم."
+    },
+    {
+      "id": "place-soup",
+      "gesture": "drag",
+      "object": "soup",
+      "target": "sofreh",
+      "label": "گذاشتن کاسهٔ گرد آش روی سفره",
+      "when": {
+        "object": "soup",
+        "state": "ready"
+      },
+      "set": {
+        "soup": "on"
+      }
+    },
+    {
+      "id": "turn-greens",
+      "gesture": "tap",
+      "object": "greens",
+      "label": "چرخاندن سبزی خوردن",
+      "when": {
+        "object": "greens",
+        "state": "ready"
+      },
+      "feedback": "سبزی خوردن: من از همه طرف یه شکلم."
+    },
+    {
+      "id": "place-greens",
+      "gesture": "drag",
+      "object": "greens",
+      "target": "sofreh",
+      "label": "گذاشتن سبزی خوردن روی سفره",
+      "when": {
+        "object": "greens",
+        "state": "ready"
+      },
+      "set": {
+        "greens": "on"
+      }
+    }
+  ],
+  "win": {
+    "all": [
+      {
+        "object": "fish",
+        "state": "on"
+      },
+      {
+        "object": "bread",
+        "state": "on"
+      },
+      {
+        "object": "soup",
+        "state": "on"
+      },
+      {
+        "object": "greens",
+        "state": "on"
+      }
+    ]
+  },
+  "hints": [
+    "شکلِ جای خالی روی سفره رو با ظرف‌ها مقایسه کن.",
+    "روی دیس ماهی و سبد نان بزن تا بچرخن، بعد همه رو بذار روی سفره."
+  ],
+  "why": "دو تا از ظرف‌ها باید می‌چرخیدن تا با جای خودشون جور بشن.",
+  "joke": "سبزی خوردن: من همیشه یه گوشه جا پیدا می‌کنم!",
+  "solution": [
+    "turn-fish",
+    "turn-bread",
+    "place-fish",
+    "place-bread",
+    "place-soup",
+    "place-greens"
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-small-goal",
+  "chapter": "alley",
+  "order": 2,
+  "mechanic": "spatial",
+  "title": "گل کوچیک",
+  "prompt": "دو تا دروازه رو هم‌اندازه کن.",
+  "objects": [
+    {
+      "id": "steps",
+      "layer": 0,
+      "rect": {
+        "x": 0.02,
+        "y": 0.84,
+        "w": 0.96,
+        "h": 0.12
+      },
+      "initial": "prints",
+      "states": {
+        "prints": {
+          "sprite": "alley-small-goal-steps-prints",
+          "label": "رد کفش روی زمین: بین آجرهای دروازهٔ چپ چهار قدم و دروازهٔ راست دو قدم"
+        }
+      }
+    },
+    {
+      "id": "keeper",
+      "layer": 1,
+      "rect": {
+        "x": 0.38,
+        "y": 0.06,
+        "w": 0.24,
+        "h": 0.26
+      },
+      "initial": "waiting",
+      "states": {
+        "waiting": {
+          "sprite": "alley-small-goal-keeper-waiting",
+          "label": "دروازه‌بان منتظر است"
+        }
+      }
+    },
+    {
+      "id": "post",
+      "layer": 0,
+      "rect": {
+        "x": 0.55,
+        "y": 0.6,
+        "w": 0.08,
+        "h": 0.14
+      },
+      "initial": "stone",
+      "states": {
+        "stone": {
+          "sprite": "alley-small-goal-post-stone",
+          "label": "سنگ وسط، تیرک مشترک دو دروازه"
+        }
+      }
+    },
+    {
+      "id": "wall",
+      "layer": 1,
+      "rect": {
+        "x": 0.82,
+        "y": 0.4,
+        "w": 0.17,
+        "h": 0.4
+      },
+      "initial": "brick",
+      "states": {
+        "brick": {
+          "sprite": "alley-small-goal-wall-brick",
+          "label": "دیوار، چسبیده به آجر دروازهٔ راست"
+        }
+      }
+    },
+    {
+      "id": "right",
+      "layer": 1,
+      "rect": {
+        "x": 0.64,
+        "y": 0.6,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "fixed",
+      "states": {
+        "fixed": {
+          "sprite": "alley-small-goal-right-fixed",
+          "label": "آجر دروازهٔ راست؛ دهانه دو قدم"
+        }
+      }
+    },
+    {
+      "id": "cat",
+      "layer": 2,
+      "rect": {
+        "x": 0.02,
+        "y": 0.4,
+        "w": 0.18,
+        "h": 0.18
+      },
+      "initial": "asleep",
+      "states": {
+        "asleep": {
+          "sprite": "alley-small-goal-cat-asleep",
+          "label": "گربه روی آجر دروازهٔ چپ لم داده و خوابیده"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "mark-four",
+      "layer": 0,
+      "rect": {
+        "x": 0.02,
+        "y": 0.6,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "chalk",
+      "states": {
+        "chalk": {
+          "sprite": "alley-small-goal-mark-four-chalk",
+          "label": "جای پای گچی برای دهانهٔ چهار قدم"
+        }
+      }
+    },
+    {
+      "id": "mark-three",
+      "layer": 0,
+      "rect": {
+        "x": 0.2,
+        "y": 0.6,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "chalk",
+      "states": {
+        "chalk": {
+          "sprite": "alley-small-goal-mark-three-chalk",
+          "label": "جای پای گچی برای دهانهٔ سه قدم"
+        }
+      }
+    },
+    {
+      "id": "mark-two",
+      "layer": 0,
+      "rect": {
+        "x": 0.38,
+        "y": 0.6,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "chalk",
+      "states": {
+        "chalk": {
+          "sprite": "alley-small-goal-mark-two-chalk",
+          "label": "جای پای گچی برای دهانهٔ دو قدم"
+        }
+      }
+    },
+    {
+      "id": "brick",
+      "layer": 1,
+      "rect": {
+        "x": 0.02,
+        "y": 0.6,
+        "w": 0.16,
+        "h": 0.14
+      },
+      "initial": "four",
+      "states": {
+        "four": {
+          "sprite": "alley-small-goal-brick-brick",
+          "label": "آجر دروازهٔ چپ؛ دهانه چهار قدم",
+          "rect": {
+            "x": 0.02,
+            "y": 0.6,
+            "w": 0.16,
+            "h": 0.14
+          }
+        },
+        "three": {
+          "sprite": "alley-small-goal-brick-brick",
+          "label": "آجر دروازهٔ چپ؛ دهانه سه قدم",
+          "rect": {
+            "x": 0.2,
+            "y": 0.6,
+            "w": 0.16,
+            "h": 0.14
+          }
+        },
+        "two": {
+          "sprite": "alley-small-goal-brick-brick",
+          "label": "آجر دروازهٔ چپ؛ دهانه دو قدم",
+          "rect": {
+            "x": 0.38,
+            "y": 0.6,
+            "w": 0.16,
+            "h": 0.14
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "shoo",
+      "gesture": "tap",
+      "object": "cat",
+      "label": "بلند کردن گربه",
+      "set": {
+        "cat": "gone"
+      },
+      "feedback": "گربه: باشه، ولی گل بخورید دلم خنک می‌شه."
+    },
+    {
+      "id": "move-four-three",
+      "gesture": "drag",
+      "object": "brick",
+      "target": "mark-three",
+      "label": "یک قدم تنگ‌تر کردن دروازهٔ چپ",
+      "when": {
+        "all": [
+          {
+            "object": "brick",
+            "state": "four"
+          },
+          {
+            "object": "cat",
+            "state": "gone"
+          }
+        ]
+      },
+      "set": {
+        "brick": "three"
+      }
+    },
+    {
+      "id": "move-three-two",
+      "gesture": "drag",
+      "object": "brick",
+      "target": "mark-two",
+      "label": "یک قدم تنگ‌تر کردن دروازهٔ چپ",
+      "when": {
+        "all": [
+          {
+            "object": "brick",
+            "state": "three"
+          },
+          {
+            "object": "cat",
+            "state": "gone"
+          }
+        ]
+      },
+      "set": {
+        "brick": "two"
+      }
+    },
+    {
+      "id": "move-three-four",
+      "gesture": "drag",
+      "object": "brick",
+      "target": "mark-four",
+      "label": "یک قدم بازتر کردن دروازهٔ چپ",
+      "when": {
+        "all": [
+          {
+            "object": "brick",
+            "state": "three"
+          },
+          {
+            "object": "cat",
+            "state": "gone"
+          }
+        ]
+      },
+      "set": {
+        "brick": "four"
+      }
+    },
+    {
+      "id": "under-cat",
+      "gesture": "drag",
+      "object": "brick",
+      "target": "mark-three",
+      "label": "یک قدم تنگ‌تر کردن دروازهٔ چپ",
+      "when": {
+        "all": [
+          {
+            "object": "brick",
+            "state": "four"
+          },
+          {
+            "not": {
+              "object": "cat",
+              "state": "gone"
+            }
+          }
+        ]
+      },
+      "feedback": "گربه: من رو با آجر جابه‌جا نکن! اول بلندم کن."
+    },
+    {
+      "id": "widen-right",
+      "gesture": "drag",
+      "object": "right",
+      "target": "wall",
+      "label": "یک قدم بازتر کردن دروازهٔ راست",
+      "feedback": "دیوار: من از جام تکون نمی‌خورم. اون طرف رو کاری کن."
+    },
+    {
+      "id": "tap-keeper",
+      "gesture": "tap",
+      "object": "keeper",
+      "label": "زدن روی دروازه‌بان",
+      "feedback": "دروازه‌بان: خودش تنگ شده بود، به من چه!"
+    }
+  ],
+  "win": {
+    "object": "brick",
+    "state": "two"
+  },
+  "hints": [
+    "رد کفش‌ها رو بشمر. کدوم دروازه می‌تونه عوض بشه؟",
+    "دروازهٔ راست به دیوار چسبیده. گربه رو بلند کن و آجر چپ رو دو قدم بیار تو."
+  ],
+  "why": "دروازهٔ راست جا نداشت بزرگ بشه؛ پس چپی باید از چهار قدم به دو قدم می‌رسید.",
+  "joke": "دروازه‌بانِ چپ: آخیش، کارم نصف شد!",
+  "solution": [
+    "shoo",
+    "move-four-three",
+    "move-three-two"
+  ]
+}

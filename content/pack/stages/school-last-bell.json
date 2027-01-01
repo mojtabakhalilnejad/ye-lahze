@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "school-last-bell",
+  "chapter": "school",
+  "order": 3,
+  "mechanic": "spatial",
+  "title": "زنگ آخر",
+  "prompt": "بدون دست زدن به زنگ، ساکتش کن.",
+  "objects": [
+    {
+      "id": "wires",
+      "layer": 0,
+      "rect": {
+        "x": 0.0,
+        "y": 0.27,
+        "w": 1.0,
+        "h": 0.42
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "school-last-bell-wires-plain",
+          "label": "سه سیم درهم از وسیله‌ها به کلیدها: خط‌چین، ساده و نقطه‌چین"
+        }
+      }
+    },
+    {
+      "id": "bell",
+      "layer": 1,
+      "rect": {
+        "x": 0.08,
+        "y": 0.06,
+        "w": 0.24,
+        "h": 0.2
+      },
+      "initial": "ringing",
+      "states": {
+        "ringing": {
+          "sprite": "school-last-bell-bell-ringing",
+          "label": "زنگ مدرسه می‌لرزد؛ سیمِ خط‌چین از آن پایین می‌رود"
+        },
+        "quiet": {
+          "sprite": "school-last-bell-bell-quiet",
+          "label": "زنگ ساکت است"
+        }
+      }
+    },
+    {
+      "id": "fan",
+      "layer": 1,
+      "rect": {
+        "x": 0.38,
+        "y": 0.06,
+        "w": 0.24,
+        "h": 0.2
+      },
+      "initial": "off",
+      "states": {
+        "off": {
+          "sprite": "school-last-bell-fan-off",
+          "label": "پنکه خاموش؛ سیم ساده دارد"
+        },
+        "on": {
+          "sprite": "school-last-bell-fan-on",
+          "label": "پنکه می‌چرخد و ورق‌ها را می‌برد"
+        }
+      }
+    },
+    {
+      "id": "lamp",
+      "layer": 1,
+      "rect": {
+        "x": 0.68,
+        "y": 0.06,
+        "w": 0.24,
+        "h": 0.2
+      },
+      "initial": "off",
+      "states": {
+        "off": {
+          "sprite": "school-last-bell-lamp-off",
+          "label": "چراغ خاموش؛ سیمِ نقطه‌چین دارد"
+        },
+        "on": {
+          "sprite": "school-last-bell-lamp-on",
+          "label": "چراغ روشن است"
+        }
+      }
+    },
+    {
+      "id": "key-right",
+      "layer": 1,
+      "rect": {
+        "x": 0.08,
+        "y": 0.7,
+        "w": 0.24,
+        "h": 0.18
+      },
+      "initial": "up",
+      "states": {
+        "up": {
+          "sprite": "school-last-bell-key-right-up",
+          "label": "کلید سمت چپ؛ سیم ساده به آن می‌رسد"
+        },
+        "down": {
+          "sprite": "school-last-bell-key-right-down",
+          "label": "کلید سمت چپ زده شده"
+        }
+      }
+    },
+    {
+      "id": "key-mid",
+      "layer": 1,
+      "rect": {
+        "x": 0.38,
+        "y": 0.7,
+        "w": 0.24,
+        "h": 0.18
+      },
+      "initial": "up",
+      "states": {
+        "up": {
+          "sprite": "school-last-bell-key-mid-up",
+          "label": "کلید وسط؛ سیمِ نقطه‌چین به آن می‌رسد"
+        },
+        "down": {
+          "sprite": "school-last-bell-key-mid-down",
+          "label": "کلید وسط زده شده"
+        }
+      }
+    },
+    {
+      "id": "key-bell",
+      "layer": 1,
+      "rect": {
+        "x": 0.68,
+        "y": 0.7,
+        "w": 0.24,
+        "h": 0.18
+      },
+      "initial": "up",
+      "states": {
+        "up": {
+          "sprite": "school-last-bell-key-bell-up",
+          "label": "کلید سمت راست؛ سیمِ خط‌چین به آن می‌رسد"
+        },
+        "down": {
+          "sprite": "school-last-bell-key-bell-down",
+          "label": "کلید سمت راست زده شده"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "on-fan",
+      "gesture": "tap",
+      "object": "key-right",
+      "label": "زدن کلید سمت چپ",
+      "when": {
+        "object": "key-right",
+        "state": "up"
+      },
+      "set": {
+        "key-right": "down",
+        "fan": "on"
+      },
+      "feedback": "ناظم: ورق‌های امتحان رفت هوا!"
+    },
+    {
+      "id": "off-fan",
+      "gesture": "tap",
+      "object": "key-right",
+      "label": "زدن کلید سمت چپ",
+      "when": {
+        "object": "key-right",
+        "state": "down"
+      },
+      "set": {
+        "key-right": "up",
+        "fan": "off"
+      }
+    },
+    {
+      "id": "on-lamp",
+      "gesture": "tap",
+      "object": "key-mid",
+      "label": "زدن کلید وسط",
+      "when": {
+        "object": "key-mid",
+        "state": "up"
+      },
+      "set": {
+        "key-mid": "down",
+        "lamp": "on"
+      },
+      "feedback": "چراغ: روز روشن منو بیدار کردی؟"
+    },
+    {
+      "id": "off-lamp",
+      "gesture": "tap",
+      "object": "key-mid",
+      "label": "زدن کلید وسط",
+      "when": {
+        "object": "key-mid",
+        "state": "down"
+      },
+      "set": {
+        "key-mid": "up",
+        "lamp": "off"
+      }
+    },
+    {
+      "id": "off-bell",
+      "gesture": "tap",
+      "object": "key-bell",
+      "label": "زدن کلید سمت راست",
+      "set": {
+        "key-bell": "down",
+        "bell": "quiet"
+      }
+    },
+    {
+      "id": "touch-bell",
+      "gesture": "tap",
+      "object": "bell",
+      "label": "دست زدن به زنگ",
+      "feedback": "زنگ: قرار شد به من دست نزنی!"
+    }
+  ],
+  "win": {
+    "object": "bell",
+    "state": "quiet"
+  },
+  "hints": [
+    "زنگ با سیم کار می‌کنه. سیمش چه شکلیه؟",
+    "سیمِ خط‌چینِ زنگ رو دنبال کن و همون کلید رو بزن."
+  ],
+  "why": "هر وسیله سیم خودش رو داشت؛ سیمِ خط‌چین از زنگ به کلید سمت راست می‌رسید.",
+  "joke": "زنگ: باشه، فردا زودتر جبران می‌کنم!",
+  "solution": [
+    "off-bell"
+  ]
+}

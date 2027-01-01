@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "home-remote",
+  "chapter": "home",
+  "order": 3,
+  "mechanic": "spatial",
+  "title": "کنترل قهر",
+  "prompt": "کنترل کار نمی‌کنه. آشتیش بده.",
+  "objects": [
+    {
+      "id": "remote",
+      "layer": 0,
+      "rect": {
+        "x": 0.1,
+        "y": 0.34,
+        "w": 0.8,
+        "h": 0.44
+      },
+      "initial": "sulk",
+      "states": {
+        "sulk": {
+          "sprite": "home-remote-remote-sulk",
+          "label": "کنترل با جاباتری باز، دست‌به‌سینه؛ علامت‌های + و − داخلش حک شده"
+        },
+        "happy": {
+          "sprite": "home-remote-remote-happy",
+          "label": "کنترل خندان است"
+        }
+      }
+    },
+    {
+      "id": "cat",
+      "layer": 1,
+      "rect": {
+        "x": 0.68,
+        "y": 0.06,
+        "w": 0.26,
+        "h": 0.2
+      },
+      "initial": "sleep",
+      "states": {
+        "sleep": {
+          "sprite": "home-remote-cat-sleep",
+          "label": "گربه روی طاقچه چرت می‌زند"
+        }
+      }
+    },
+    {
+      "id": "battery-top",
+      "layer": 1,
+      "rect": {
+        "x": 0.22,
+        "y": 0.4,
+        "w": 0.56,
+        "h": 0.14
+      },
+      "initial": "wrong",
+      "states": {
+        "wrong": {
+          "sprite": "home-remote-battery-top-wrong",
+          "label": "باتری بالایی، سر + آن روبه‌روی علامت − است"
+        },
+        "right": {
+          "sprite": "home-remote-battery-top-right",
+          "label": "باتری بالایی، سر + آن روبه‌روی علامت + است"
+        }
+      }
+    },
+    {
+      "id": "battery-bottom",
+      "layer": 1,
+      "rect": {
+        "x": 0.22,
+        "y": 0.58,
+        "w": 0.56,
+        "h": 0.14
+      },
+      "initial": "wrong",
+      "states": {
+        "wrong": {
+          "sprite": "home-remote-battery-bottom-wrong",
+          "label": "باتری پایینی، سر + آن روبه‌روی علامت − است"
+        },
+        "right": {
+          "sprite": "home-remote-battery-bottom-right",
+          "label": "باتری پایینی، سر + آن روبه‌روی علامت + است"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "turn-top",
+      "gesture": "rotate",
+      "object": "battery-top",
+      "label": "برگرداندن باتری بالایی",
+      "when": {
+        "all": [
+          {
+            "object": "battery-top",
+            "state": "wrong"
+          },
+          {
+            "object": "battery-bottom",
+            "state": "wrong"
+          }
+        ]
+      },
+      "set": {
+        "battery-top": "right"
+      },
+      "feedback": "کنترل: یه کم دلم نرم شد..."
+    },
+    {
+      "id": "finish-top",
+      "gesture": "rotate",
+      "object": "battery-top",
+      "label": "برگرداندن باتری بالایی",
+      "when": {
+        "all": [
+          {
+            "object": "battery-top",
+            "state": "wrong"
+          },
+          {
+            "object": "battery-bottom",
+            "state": "right"
+          }
+        ]
+      },
+      "set": {
+        "battery-top": "right",
+        "remote": "happy"
+      }
+    },
+    {
+      "id": "undo-top",
+      "gesture": "rotate",
+      "object": "battery-top",
+      "label": "برگرداندن باتری بالایی",
+      "when": {
+        "object": "battery-top",
+        "state": "right"
+      },
+      "set": {
+        "battery-top": "wrong"
+      },
+      "feedback": "کنترل: دوباره قهر کردم."
+    },
+    {
+      "id": "bang-top",
+      "gesture": "tap",
+      "object": "battery-top",
+      "label": "ضربه زدن به باتری بالایی",
+      "feedback": "باتری: با کتک که درست نمی‌شم!"
+    },
+    {
+      "id": "turn-bottom",
+      "gesture": "rotate",
+      "object": "battery-bottom",
+      "label": "برگرداندن باتری پایینی",
+      "when": {
+        "all": [
+          {
+            "object": "battery-bottom",
+            "state": "wrong"
+          },
+          {
+            "object": "battery-top",
+            "state": "wrong"
+          }
+        ]
+      },
+      "set": {
+        "battery-bottom": "right"
+      },
+      "feedback": "کنترل: یه کم دلم نرم شد..."
+    },
+    {
+      "id": "finish-bottom",
+      "gesture": "rotate",
+      "object": "battery-bottom",
+      "label": "برگرداندن باتری پایینی",
+      "when": {
+        "all": [
+          {
+            "object": "battery-bottom",
+            "state": "wrong"
+          },
+          {
+            "object": "battery-top",
+            "state": "right"
+          }
+        ]
+      },
+      "set": {
+        "battery-bottom": "right",
+        "remote": "happy"
+      }
+    },
+    {
+      "id": "undo-bottom",
+      "gesture": "rotate",
+      "object": "battery-bottom",
+      "label": "برگرداندن باتری پایینی",
+      "when": {
+        "object": "battery-bottom",
+        "state": "right"
+      },
+      "set": {
+        "battery-bottom": "wrong"
+      },
+      "feedback": "کنترل: دوباره قهر کردم."
+    },
+    {
+      "id": "bang-bottom",
+      "gesture": "tap",
+      "object": "battery-bottom",
+      "label": "ضربه زدن به باتری پایینی",
+      "feedback": "باتری: با کتک که درست نمی‌شم!"
+    },
+    {
+      "id": "poke-cat",
+      "gesture": "tap",
+      "object": "cat",
+      "label": "زدن روی گربه",
+      "feedback": "گربه: کنترل دست من نیست. این دفعه."
+    }
+  ],
+  "win": {
+    "object": "remote",
+    "state": "happy"
+  },
+  "hints": [
+    "داخل کنترل رو نگاه کن. باتری‌ها به علامت‌ها گوش دادن؟",
+    "هر دو باتری رو بچرخون تا + روبه‌روی + و − روبه‌روی − باشه."
+  ],
+  "why": "باتری‌ها برعکس جا افتاده بودن؛ تا + و − سر جاشون نباشن، کنترل کار نمی‌کنه.",
+  "joke": "کنترل آشتی کرد و از خوشحالی خودش کانال رو عوض کرد!",
+  "solution": [
+    "turn-top",
+    "finish-bottom"
+  ]
+}

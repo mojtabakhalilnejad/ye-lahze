@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "id": "home-dad-sleeping",
+  "chapter": "home",
+  "order": 4,
+  "mechanic": "order",
+  "title": "بابا خوابه",
+  "prompt": "کانال رو عوض کن، بابا بیدار نشه.",
+  "objects": [
+    {
+      "id": "tv",
+      "layer": 1,
+      "rect": {
+        "x": 0.06,
+        "y": 0.34,
+        "w": 0.4,
+        "h": 0.3
+      },
+      "initial": "one",
+      "states": {
+        "one": {
+          "sprite": "home-dad-sleeping-tv-one",
+          "label": "تلویزیون فوتبال پخش می‌کند و موج صدایش تا حباب خواب بابا می‌رود"
+        },
+        "two": {
+          "sprite": "home-dad-sleeping-tv-two",
+          "label": "تلویزیون کارتون پخش می‌کند"
+        }
+      }
+    },
+    {
+      "id": "knob",
+      "layer": 2,
+      "rect": {
+        "x": 0.28,
+        "y": 0.66,
+        "w": 0.18,
+        "h": 0.13
+      },
+      "initial": "idle",
+      "states": {
+        "idle": {
+          "sprite": "home-dad-sleeping-knob-idle",
+          "label": "پیچ کانال تلویزیون"
+        }
+      }
+    },
+    {
+      "id": "dad",
+      "layer": 1,
+      "rect": {
+        "x": 0.52,
+        "y": 0.32,
+        "w": 0.44,
+        "h": 0.34
+      },
+      "initial": "asleep",
+      "states": {
+        "asleep": {
+          "sprite": "home-dad-sleeping-dad-asleep",
+          "label": "بابا خواب است؛ در حباب خوابش همان موج صدای تلویزیون دیده می‌شود"
+        }
+      }
+    },
+    {
+      "id": "radio",
+      "layer": 1,
+      "rect": {
+        "x": 0.62,
+        "y": 0.72,
+        "w": 0.28,
+        "h": 0.18
+      },
+      "initial": "off",
+      "states": {
+        "off": {
+          "sprite": "home-dad-sleeping-radio-off",
+          "label": "رادیو خاموش، روی آن شکل موجی مثل موج صدای تلویزیون"
+        },
+        "on": {
+          "sprite": "home-dad-sleeping-radio-on",
+          "label": "رادیو روشن است و همان موج صدا از آن بیرون می‌آید"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "radio-on",
+      "gesture": "tap",
+      "object": "radio",
+      "label": "زدن دکمهٔ رادیو",
+      "when": {
+        "object": "radio",
+        "state": "off"
+      },
+      "set": {
+        "radio": "on"
+      },
+      "feedback": "رادیو: من هم فوتبال دارم!"
+    },
+    {
+      "id": "radio-off",
+      "gesture": "tap",
+      "object": "radio",
+      "label": "زدن دکمهٔ رادیو",
+      "when": {
+        "object": "radio",
+        "state": "on"
+      },
+      "set": {
+        "radio": "off"
+      }
+    },
+    {
+      "id": "switch-loud",
+      "gesture": "rotate",
+      "object": "knob",
+      "label": "چرخاندن پیچ کانال",
+      "when": {
+        "object": "radio",
+        "state": "off"
+      },
+      "feedback": "بابا: داشتم می‌دیدم! ...خر و پف."
+    },
+    {
+      "id": "switch-quiet",
+      "gesture": "rotate",
+      "object": "knob",
+      "label": "چرخاندن پیچ کانال",
+      "when": {
+        "object": "radio",
+        "state": "on"
+      },
+      "set": {
+        "tv": "two"
+      }
+    },
+    {
+      "id": "poke-dad",
+      "gesture": "tap",
+      "object": "dad",
+      "label": "زدن روی شانهٔ بابا",
+      "feedback": "بابا: بیدارم، فقط چشمام بسته‌ست."
+    },
+    {
+      "id": "tap-tv",
+      "gesture": "tap",
+      "object": "tv",
+      "label": "زدن روی تلویزیون",
+      "feedback": "تلویزیون: گل! ...آروم‌تر، بابا خوابه."
+    }
+  ],
+  "win": {
+    "object": "tv",
+    "state": "two"
+  },
+  "hints": [
+    "بابا با چی خوابش برده؟ به حباب بالای سرش نگاه کن.",
+    "اول رادیو رو روشن کن که همون صدا بیاد، بعد پیچ کانال رو بچرخون."
+  ],
+  "why": "بابا با صدای فوتبال خوابیده بود؛ رادیو همون صدا رو نگه داشت تا نفهمه کانال عوض شده.",
+  "joke": "بابا توی خواب: آفرین، عجب پاسی داد!",
+  "solution": [
+    "radio-on",
+    "switch-quiet"
+  ]
+}

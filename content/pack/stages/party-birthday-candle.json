@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "id": "party-birthday-candle",
+  "chapter": "party",
+  "order": 5,
+  "mechanic": "spatial",
+  "title": "شمع تولد",
+  "prompt": "تولد ۸ سالگیه! شمعش رو درست و روشن کن.",
+  "objects": [
+    {
+      "id": "cake",
+      "layer": 1,
+      "rect": {
+        "x": 0.2,
+        "y": 0.5,
+        "w": 0.6,
+        "h": 0.26
+      },
+      "initial": "plain",
+      "states": {
+        "plain": {
+          "sprite": "party-birthday-candle-cake-plain",
+          "label": "کیک تولد، رد گرد پایهٔ شمع رویش مانده"
+        }
+      }
+    },
+    {
+      "id": "candle",
+      "layer": 2,
+      "rect": {
+        "x": 0.41,
+        "y": 0.24,
+        "w": 0.18,
+        "h": 0.32
+      },
+      "initial": "seven",
+      "states": {
+        "seven": {
+          "sprite": "party-birthday-candle-candle-seven",
+          "label": "شمع عدد ۷ با فتیله‌ای بالای آن"
+        },
+        "eight": {
+          "sprite": "party-birthday-candle-candle-eight",
+          "label": "شمع سر و ته شده؛ عدد ۸، فتیله‌اش زیر مانده"
+        },
+        "wicked": {
+          "sprite": "party-birthday-candle-candle-wicked",
+          "label": "شمع عدد ۸ با یک نخ تازه بالای آن"
+        },
+        "lit": {
+          "sprite": "party-birthday-candle-candle-lit",
+          "label": "شمع عدد ۸، روشن"
+        }
+      }
+    },
+    {
+      "id": "shop",
+      "layer": 1,
+      "rect": {
+        "x": 0.66,
+        "y": 0.06,
+        "w": 0.3,
+        "h": 0.18
+      },
+      "initial": "closed",
+      "states": {
+        "closed": {
+          "sprite": "party-birthday-candle-shop-closed",
+          "label": "جعبهٔ قنادی، خالی"
+        }
+      }
+    },
+    {
+      "id": "thread",
+      "layer": 2,
+      "rect": {
+        "x": 0.08,
+        "y": 0.8,
+        "w": 0.24,
+        "h": 0.14
+      },
+      "initial": "spool",
+      "states": {
+        "spool": {
+          "sprite": "party-birthday-candle-thread-spool",
+          "label": "قرقرهٔ نخ"
+        },
+        "used": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "match",
+      "layer": 2,
+      "rect": {
+        "x": 0.66,
+        "y": 0.8,
+        "w": 0.26,
+        "h": 0.14
+      },
+      "initial": "box",
+      "states": {
+        "box": {
+          "sprite": "party-birthday-candle-match-box",
+          "label": "قوطی کبریت"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "flip",
+      "gesture": "rotate",
+      "object": "candle",
+      "label": "سر و ته کردن شمع",
+      "when": {
+        "object": "candle",
+        "state": "seven"
+      },
+      "set": {
+        "candle": "eight"
+      }
+    },
+    {
+      "id": "flip-back",
+      "gesture": "rotate",
+      "object": "candle",
+      "label": "سر و ته کردن شمع",
+      "when": {
+        "object": "candle",
+        "state": "eight"
+      },
+      "set": {
+        "candle": "seven"
+      },
+      "feedback": "شمع: دوباره جوون شدم!"
+    },
+    {
+      "id": "wick",
+      "gesture": "drag",
+      "object": "thread",
+      "target": "candle",
+      "label": "بردن نخ روی شمع",
+      "when": {
+        "object": "candle",
+        "state": "eight"
+      },
+      "set": {
+        "candle": "wicked",
+        "thread": "used"
+      }
+    },
+    {
+      "id": "wick-early",
+      "gesture": "drag",
+      "object": "thread",
+      "target": "candle",
+      "label": "بردن نخ روی شمع",
+      "when": {
+        "object": "candle",
+        "state": "seven"
+      },
+      "feedback": "شمع: من خودم فتیله دارم، عددم اشتباهه."
+    },
+    {
+      "id": "light-seven",
+      "gesture": "drag",
+      "object": "match",
+      "target": "candle",
+      "label": "بردن کبریت روی شمع",
+      "when": {
+        "object": "candle",
+        "state": "seven"
+      },
+      "feedback": "بچه: من که پارسال ۷ ساله بودم! فوت!"
+    },
+    {
+      "id": "light-no-wick",
+      "gesture": "drag",
+      "object": "match",
+      "target": "candle",
+      "label": "بردن کبریت روی شمع",
+      "when": {
+        "object": "candle",
+        "state": "eight"
+      },
+      "feedback": "کبریت: چی رو روشن کنم؟ فتیله‌اش اون زیره."
+    },
+    {
+      "id": "light",
+      "gesture": "drag",
+      "object": "match",
+      "target": "candle",
+      "label": "بردن کبریت روی شمع",
+      "when": {
+        "object": "candle",
+        "state": "wicked"
+      },
+      "set": {
+        "candle": "lit"
+      }
+    },
+    {
+      "id": "poke-cake",
+      "gesture": "tap",
+      "object": "cake",
+      "label": "انگشت زدن به کیک",
+      "feedback": "مامان: دست نزن تا شمع درست بشه!"
+    },
+    {
+      "id": "open-shop",
+      "gesture": "tap",
+      "object": "shop",
+      "label": "گشتن جعبهٔ قنادی",
+      "feedback": "قناد: شمع دیگه‌ای نداریم، همینه که هست."
+    }
+  ],
+  "win": {
+    "object": "candle",
+    "state": "lit"
+  },
+  "hints": [
+    "همین شمع رو از یه طرف دیگه نگاه کن. بعدش چی کم داره؟",
+    "شمع رو سر و ته کن، از قرقره براش فتیله بذار و با کبریت روشنش کن."
+  ],
+  "why": "عدد ۷ سر و ته می‌شه ۸، ولی فتیله می‌ره زیر؛ پس یه فتیلهٔ تازه لازم بود.",
+  "joke": "شمع: یه‌دفعه یه سال پیر شدم!",
+  "solution": [
+    "flip",
+    "wick",
+    "light"
+  ]
+}

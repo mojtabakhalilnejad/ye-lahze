@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "travel-souvenir-photo",
+  "chapter": "travel",
+  "order": 6,
+  "mechanic": "combine",
+  "title": "عکس یادگاری",
+  "prompt": "همه توی عکس باشن.",
+  "objects": [
+    {
+      "id": "group",
+      "layer": 0,
+      "rect": {
+        "x": 0.04,
+        "y": 0.2,
+        "w": 0.64,
+        "h": 0.5
+      },
+      "initial": "four",
+      "states": {
+        "four": {
+          "sprite": "travel-souvenir-photo-group-four",
+          "label": "چهار نفر کنار هم، ولی پنج سایه روی زمین است"
+        },
+        "five": {
+          "sprite": "travel-souvenir-photo-group-five",
+          "label": "هر پنج نفر کنار هم"
+        }
+      }
+    },
+    {
+      "id": "shutter",
+      "layer": 1,
+      "rect": {
+        "x": 0.72,
+        "y": 0.24,
+        "w": 0.26,
+        "h": 0.3
+      },
+      "initial": "holding",
+      "states": {
+        "holding": {
+          "sprite": "travel-souvenir-photo-shutter-holding",
+          "label": "عکاس با دوربین، بیرون از قاب عکس"
+        },
+        "free": {
+          "sprite": "travel-souvenir-photo-shutter-free",
+          "label": "عکاس با دست خالی"
+        },
+        "joined": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "icebox",
+      "layer": 1,
+      "rect": {
+        "x": 0.4,
+        "y": 0.76,
+        "w": 0.3,
+        "h": 0.2
+      },
+      "initial": "box",
+      "states": {
+        "box": {
+          "sprite": "travel-souvenir-photo-icebox-box",
+          "label": "یخدان، هم‌قد سه‌پایه"
+        }
+      }
+    },
+    {
+      "id": "melon",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.78,
+        "w": 0.24,
+        "h": 0.18
+      },
+      "initial": "here",
+      "states": {
+        "here": {
+          "sprite": "travel-souvenir-photo-melon-here",
+          "label": "هندوانهٔ سفر"
+        }
+      }
+    },
+    {
+      "id": "camera",
+      "layer": 2,
+      "rect": {
+        "x": 0.74,
+        "y": 0.58,
+        "w": 0.22,
+        "h": 0.14
+      },
+      "initial": "hand",
+      "states": {
+        "hand": {
+          "sprite": "travel-souvenir-photo-camera-camera",
+          "label": "دوربین در دست عکاس، با دکمهٔ تایمر"
+        },
+        "placed": {
+          "sprite": "travel-souvenir-photo-camera-camera",
+          "label": "دوربین روی یخدان",
+          "rect": {
+            "x": 0.44,
+            "y": 0.76,
+            "w": 0.22,
+            "h": 0.13
+          }
+        },
+        "ticking": {
+          "sprite": "travel-souvenir-photo-camera-ticking",
+          "label": "دوربین روی یخدان، چراغ تایمر چشمک می‌زند",
+          "rect": {
+            "x": 0.44,
+            "y": 0.76,
+            "w": 0.22,
+            "h": 0.13
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "place",
+      "gesture": "drag",
+      "object": "camera",
+      "target": "icebox",
+      "label": "گذاشتن دوربین روی یخدان",
+      "when": {
+        "object": "camera",
+        "state": "hand"
+      },
+      "set": {
+        "camera": "placed",
+        "shutter": "free"
+      }
+    },
+    {
+      "id": "shoot-hand",
+      "gesture": "tap",
+      "object": "camera",
+      "label": "زدن دکمهٔ دوربین",
+      "when": {
+        "object": "camera",
+        "state": "hand"
+      },
+      "feedback": "چیلیک! عکاس باز هم توی عکس نیست."
+    },
+    {
+      "id": "timer",
+      "gesture": "tap",
+      "object": "camera",
+      "label": "زدن دکمهٔ دوربین",
+      "when": {
+        "object": "camera",
+        "state": "placed"
+      },
+      "set": {
+        "camera": "ticking"
+      }
+    },
+    {
+      "id": "join-early",
+      "gesture": "drag",
+      "object": "shutter",
+      "target": "group",
+      "label": "بردن عکاس کنار بقیه",
+      "when": {
+        "not": {
+          "object": "camera",
+          "state": "ticking"
+        }
+      },
+      "feedback": "عکاس: من برم اونجا، دکمه رو کی بزنه؟"
+    },
+    {
+      "id": "join",
+      "gesture": "drag",
+      "object": "shutter",
+      "target": "group",
+      "label": "بردن عکاس کنار بقیه",
+      "when": {
+        "object": "camera",
+        "state": "ticking"
+      },
+      "set": {
+        "shutter": "joined",
+        "group": "five"
+      }
+    },
+    {
+      "id": "melon-group",
+      "gesture": "drag",
+      "object": "melon",
+      "target": "group",
+      "label": "بردن هندوانه کنار بقیه",
+      "feedback": "هندوانه: منم هستم! ولی سایهٔ پنجم مال من نیست."
+    }
+  ],
+  "win": {
+    "object": "group",
+    "state": "five"
+  },
+  "hints": [
+    "چند تا سایه هست و چند نفر؟ نفر پنجم کجاست و چرا؟",
+    "دوربین رو بذار روی یخدان، دکمه‌اش رو بزن و عکاس رو ببر کنار بقیه."
+  ],
+  "why": "عکاس سایهٔ پنجم بود؛ با تایمر خودش هم تونست توی عکس باشه.",
+  "joke": "عکس عالی شد؛ هندوانه هم خودش رو توی عکس جا داد!",
+  "solution": [
+    "place",
+    "timer",
+    "join"
+  ]
+}

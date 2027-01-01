@@ -1,0 +1,1960 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-bread-queue",
+  "chapter": "alley",
+  "order": 6,
+  "mechanic": "order",
+  "title": "نوبت کیه؟",
+  "prompt": "صف نونوایی رو درست کن. پیشخون سمت راسته.",
+  "objects": [
+    {
+      "id": "counter",
+      "layer": 1,
+      "rect": {
+        "x": 0.8,
+        "y": 0.18,
+        "w": 0.18,
+        "h": 0.26
+      },
+      "initial": "open",
+      "states": {
+        "open": {
+          "sprite": "alley-bread-queue-counter-open",
+          "label": "پیشخوان نانوایی، سمت راست صف"
+        }
+      }
+    },
+    {
+      "id": "fifth",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.12,
+        "w": 0.2,
+        "h": 0.2
+      },
+      "initial": "waiting",
+      "states": {
+        "waiting": {
+          "sprite": "alley-bread-queue-fifth-waiting",
+          "label": "نفر پنجم از پنجره سرک می‌کشد"
+        }
+      }
+    },
+    {
+      "id": "first",
+      "layer": 1,
+      "rect": {
+        "x": 0.03,
+        "y": 0.48,
+        "w": 0.17,
+        "h": 0.4
+      },
+      "initial": "p2",
+      "states": {
+        "p1": {
+          "sprite": "alley-bread-queue-first-person",
+          "label": "خانم زنبیل‌دار، می‌گوید «من اولم»، جای اول از چپ",
+          "rect": {
+            "x": 0.03,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p2": {
+          "sprite": "alley-bread-queue-first-person",
+          "label": "خانم زنبیل‌دار، می‌گوید «من اولم»، جای دوم از چپ",
+          "rect": {
+            "x": 0.22,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p3": {
+          "sprite": "alley-bread-queue-first-person",
+          "label": "خانم زنبیل‌دار، می‌گوید «من اولم»، جای سوم از چپ",
+          "rect": {
+            "x": 0.41,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p4": {
+          "sprite": "alley-bread-queue-first-person",
+          "label": "خانم زنبیل‌دار، می‌گوید «من اولم»، جای چهارم از چپ",
+          "rect": {
+            "x": 0.6,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "glasses",
+      "layer": 1,
+      "rect": {
+        "x": 0.03,
+        "y": 0.48,
+        "w": 0.17,
+        "h": 0.4
+      },
+      "initial": "p4",
+      "states": {
+        "p1": {
+          "sprite": "alley-bread-queue-glasses-person",
+          "label": "آقای عینکی، می‌گوید «من فقط نون می‌خوام»، جای اول از چپ",
+          "rect": {
+            "x": 0.03,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p2": {
+          "sprite": "alley-bread-queue-glasses-person",
+          "label": "آقای عینکی، می‌گوید «من فقط نون می‌خوام»، جای دوم از چپ",
+          "rect": {
+            "x": 0.22,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p3": {
+          "sprite": "alley-bread-queue-glasses-person",
+          "label": "آقای عینکی، می‌گوید «من فقط نون می‌خوام»، جای سوم از چپ",
+          "rect": {
+            "x": 0.41,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p4": {
+          "sprite": "alley-bread-queue-glasses-person",
+          "label": "آقای عینکی، می‌گوید «من فقط نون می‌خوام»، جای چهارم از چپ",
+          "rect": {
+            "x": 0.6,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "after",
+      "layer": 1,
+      "rect": {
+        "x": 0.03,
+        "y": 0.48,
+        "w": 0.17,
+        "h": 0.4
+      },
+      "initial": "p1",
+      "states": {
+        "p1": {
+          "sprite": "alley-bread-queue-after-person",
+          "label": "پسر دوچرخه‌ای، می‌گوید «من بعد از عینکی‌ام»، جای اول از چپ",
+          "rect": {
+            "x": 0.03,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p2": {
+          "sprite": "alley-bread-queue-after-person",
+          "label": "پسر دوچرخه‌ای، می‌گوید «من بعد از عینکی‌ام»، جای دوم از چپ",
+          "rect": {
+            "x": 0.22,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p3": {
+          "sprite": "alley-bread-queue-after-person",
+          "label": "پسر دوچرخه‌ای، می‌گوید «من بعد از عینکی‌ام»، جای سوم از چپ",
+          "rect": {
+            "x": 0.41,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p4": {
+          "sprite": "alley-bread-queue-after-person",
+          "label": "پسر دوچرخه‌ای، می‌گوید «من بعد از عینکی‌ام»، جای چهارم از چپ",
+          "rect": {
+            "x": 0.6,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "last",
+      "layer": 1,
+      "rect": {
+        "x": 0.03,
+        "y": 0.48,
+        "w": 0.17,
+        "h": 0.4
+      },
+      "initial": "p3",
+      "states": {
+        "p1": {
+          "sprite": "alley-bread-queue-last-person",
+          "label": "پیرمرد عصادار، می‌گوید «پشت من کسی نیست»، جای اول از چپ",
+          "rect": {
+            "x": 0.03,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p2": {
+          "sprite": "alley-bread-queue-last-person",
+          "label": "پیرمرد عصادار، می‌گوید «پشت من کسی نیست»، جای دوم از چپ",
+          "rect": {
+            "x": 0.22,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p3": {
+          "sprite": "alley-bread-queue-last-person",
+          "label": "پیرمرد عصادار، می‌گوید «پشت من کسی نیست»، جای سوم از چپ",
+          "rect": {
+            "x": 0.41,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        },
+        "p4": {
+          "sprite": "alley-bread-queue-last-person",
+          "label": "پیرمرد عصادار، می‌گوید «پشت من کسی نیست»، جای چهارم از چپ",
+          "rect": {
+            "x": 0.6,
+            "y": 0.48,
+            "w": 0.17,
+            "h": 0.4
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "swap-first-p1-glasses-p2",
+      "gesture": "drag",
+      "object": "first",
+      "target": "glasses",
+      "label": "عوض کردن جای خانم زنبیل‌دار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p1"
+          },
+          {
+            "object": "glasses",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "first": "p2",
+        "glasses": "p1"
+      }
+    },
+    {
+      "id": "swap-first-p2-glasses-p1",
+      "gesture": "drag",
+      "object": "first",
+      "target": "glasses",
+      "label": "عوض کردن جای خانم زنبیل‌دار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p2"
+          },
+          {
+            "object": "glasses",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "first": "p1",
+        "glasses": "p2"
+      }
+    },
+    {
+      "id": "swap-first-p2-glasses-p3",
+      "gesture": "drag",
+      "object": "first",
+      "target": "glasses",
+      "label": "عوض کردن جای خانم زنبیل‌دار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p2"
+          },
+          {
+            "object": "glasses",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "first": "p3",
+        "glasses": "p2"
+      }
+    },
+    {
+      "id": "swap-first-p3-glasses-p2",
+      "gesture": "drag",
+      "object": "first",
+      "target": "glasses",
+      "label": "عوض کردن جای خانم زنبیل‌دار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p3"
+          },
+          {
+            "object": "glasses",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "first": "p2",
+        "glasses": "p3"
+      }
+    },
+    {
+      "id": "swap-first-p3-glasses-p4",
+      "gesture": "drag",
+      "object": "first",
+      "target": "glasses",
+      "label": "عوض کردن جای خانم زنبیل‌دار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p3"
+          },
+          {
+            "object": "glasses",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "first": "p4",
+        "glasses": "p3"
+      }
+    },
+    {
+      "id": "swap-first-p4-glasses-p3",
+      "gesture": "drag",
+      "object": "first",
+      "target": "glasses",
+      "label": "عوض کردن جای خانم زنبیل‌دار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p4"
+          },
+          {
+            "object": "glasses",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "first": "p3",
+        "glasses": "p4"
+      }
+    },
+    {
+      "id": "swap-first-p1-after-p2",
+      "gesture": "drag",
+      "object": "first",
+      "target": "after",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p1"
+          },
+          {
+            "object": "after",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "first": "p2",
+        "after": "p1"
+      }
+    },
+    {
+      "id": "swap-first-p2-after-p1",
+      "gesture": "drag",
+      "object": "first",
+      "target": "after",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p2"
+          },
+          {
+            "object": "after",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "first": "p1",
+        "after": "p2"
+      }
+    },
+    {
+      "id": "swap-first-p2-after-p3",
+      "gesture": "drag",
+      "object": "first",
+      "target": "after",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p2"
+          },
+          {
+            "object": "after",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "first": "p3",
+        "after": "p2"
+      }
+    },
+    {
+      "id": "swap-first-p3-after-p2",
+      "gesture": "drag",
+      "object": "first",
+      "target": "after",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p3"
+          },
+          {
+            "object": "after",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "first": "p2",
+        "after": "p3"
+      }
+    },
+    {
+      "id": "swap-first-p3-after-p4",
+      "gesture": "drag",
+      "object": "first",
+      "target": "after",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p3"
+          },
+          {
+            "object": "after",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "first": "p4",
+        "after": "p3"
+      }
+    },
+    {
+      "id": "swap-first-p4-after-p3",
+      "gesture": "drag",
+      "object": "first",
+      "target": "after",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p4"
+          },
+          {
+            "object": "after",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "first": "p3",
+        "after": "p4"
+      }
+    },
+    {
+      "id": "swap-first-p1-last-p2",
+      "gesture": "drag",
+      "object": "first",
+      "target": "last",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p1"
+          },
+          {
+            "object": "last",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "first": "p2",
+        "last": "p1"
+      }
+    },
+    {
+      "id": "swap-first-p2-last-p1",
+      "gesture": "drag",
+      "object": "first",
+      "target": "last",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p2"
+          },
+          {
+            "object": "last",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "first": "p1",
+        "last": "p2"
+      }
+    },
+    {
+      "id": "swap-first-p2-last-p3",
+      "gesture": "drag",
+      "object": "first",
+      "target": "last",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p2"
+          },
+          {
+            "object": "last",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "first": "p3",
+        "last": "p2"
+      }
+    },
+    {
+      "id": "swap-first-p3-last-p2",
+      "gesture": "drag",
+      "object": "first",
+      "target": "last",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p3"
+          },
+          {
+            "object": "last",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "first": "p2",
+        "last": "p3"
+      }
+    },
+    {
+      "id": "swap-first-p3-last-p4",
+      "gesture": "drag",
+      "object": "first",
+      "target": "last",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p3"
+          },
+          {
+            "object": "last",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "first": "p4",
+        "last": "p3"
+      }
+    },
+    {
+      "id": "swap-first-p4-last-p3",
+      "gesture": "drag",
+      "object": "first",
+      "target": "last",
+      "label": "عوض کردن جای خانم زنبیل‌دار و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "first",
+            "state": "p4"
+          },
+          {
+            "object": "last",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "first": "p3",
+        "last": "p4"
+      }
+    },
+    {
+      "id": "swap-glasses-p1-first-p2",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "first",
+      "label": "عوض کردن جای آقای عینکی و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p1"
+          },
+          {
+            "object": "first",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p2",
+        "first": "p1"
+      }
+    },
+    {
+      "id": "swap-glasses-p2-first-p1",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "first",
+      "label": "عوض کردن جای آقای عینکی و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p2"
+          },
+          {
+            "object": "first",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p1",
+        "first": "p2"
+      }
+    },
+    {
+      "id": "swap-glasses-p2-first-p3",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "first",
+      "label": "عوض کردن جای آقای عینکی و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p2"
+          },
+          {
+            "object": "first",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p3",
+        "first": "p2"
+      }
+    },
+    {
+      "id": "swap-glasses-p3-first-p2",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "first",
+      "label": "عوض کردن جای آقای عینکی و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p3"
+          },
+          {
+            "object": "first",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p2",
+        "first": "p3"
+      }
+    },
+    {
+      "id": "swap-glasses-p3-first-p4",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "first",
+      "label": "عوض کردن جای آقای عینکی و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p3"
+          },
+          {
+            "object": "first",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p4",
+        "first": "p3"
+      }
+    },
+    {
+      "id": "swap-glasses-p4-first-p3",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "first",
+      "label": "عوض کردن جای آقای عینکی و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p4"
+          },
+          {
+            "object": "first",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p3",
+        "first": "p4"
+      }
+    },
+    {
+      "id": "swap-glasses-p1-after-p2",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "after",
+      "label": "عوض کردن جای آقای عینکی و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p1"
+          },
+          {
+            "object": "after",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p2",
+        "after": "p1"
+      }
+    },
+    {
+      "id": "swap-glasses-p2-after-p1",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "after",
+      "label": "عوض کردن جای آقای عینکی و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p2"
+          },
+          {
+            "object": "after",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p1",
+        "after": "p2"
+      }
+    },
+    {
+      "id": "swap-glasses-p2-after-p3",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "after",
+      "label": "عوض کردن جای آقای عینکی و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p2"
+          },
+          {
+            "object": "after",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p3",
+        "after": "p2"
+      }
+    },
+    {
+      "id": "swap-glasses-p3-after-p2",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "after",
+      "label": "عوض کردن جای آقای عینکی و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p3"
+          },
+          {
+            "object": "after",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p2",
+        "after": "p3"
+      }
+    },
+    {
+      "id": "swap-glasses-p3-after-p4",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "after",
+      "label": "عوض کردن جای آقای عینکی و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p3"
+          },
+          {
+            "object": "after",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p4",
+        "after": "p3"
+      }
+    },
+    {
+      "id": "swap-glasses-p4-after-p3",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "after",
+      "label": "عوض کردن جای آقای عینکی و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p4"
+          },
+          {
+            "object": "after",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p3",
+        "after": "p4"
+      }
+    },
+    {
+      "id": "swap-glasses-p1-last-p2",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "last",
+      "label": "عوض کردن جای آقای عینکی و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p1"
+          },
+          {
+            "object": "last",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p2",
+        "last": "p1"
+      }
+    },
+    {
+      "id": "swap-glasses-p2-last-p1",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "last",
+      "label": "عوض کردن جای آقای عینکی و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p2"
+          },
+          {
+            "object": "last",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p1",
+        "last": "p2"
+      }
+    },
+    {
+      "id": "swap-glasses-p2-last-p3",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "last",
+      "label": "عوض کردن جای آقای عینکی و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p2"
+          },
+          {
+            "object": "last",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p3",
+        "last": "p2"
+      }
+    },
+    {
+      "id": "swap-glasses-p3-last-p2",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "last",
+      "label": "عوض کردن جای آقای عینکی و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p3"
+          },
+          {
+            "object": "last",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p2",
+        "last": "p3"
+      }
+    },
+    {
+      "id": "swap-glasses-p3-last-p4",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "last",
+      "label": "عوض کردن جای آقای عینکی و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p3"
+          },
+          {
+            "object": "last",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p4",
+        "last": "p3"
+      }
+    },
+    {
+      "id": "swap-glasses-p4-last-p3",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "last",
+      "label": "عوض کردن جای آقای عینکی و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "glasses",
+            "state": "p4"
+          },
+          {
+            "object": "last",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "glasses": "p3",
+        "last": "p4"
+      }
+    },
+    {
+      "id": "swap-after-p1-first-p2",
+      "gesture": "drag",
+      "object": "after",
+      "target": "first",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p1"
+          },
+          {
+            "object": "first",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "after": "p2",
+        "first": "p1"
+      }
+    },
+    {
+      "id": "swap-after-p2-first-p1",
+      "gesture": "drag",
+      "object": "after",
+      "target": "first",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p2"
+          },
+          {
+            "object": "first",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "after": "p1",
+        "first": "p2"
+      }
+    },
+    {
+      "id": "swap-after-p2-first-p3",
+      "gesture": "drag",
+      "object": "after",
+      "target": "first",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p2"
+          },
+          {
+            "object": "first",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "after": "p3",
+        "first": "p2"
+      }
+    },
+    {
+      "id": "swap-after-p3-first-p2",
+      "gesture": "drag",
+      "object": "after",
+      "target": "first",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p3"
+          },
+          {
+            "object": "first",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "after": "p2",
+        "first": "p3"
+      }
+    },
+    {
+      "id": "swap-after-p3-first-p4",
+      "gesture": "drag",
+      "object": "after",
+      "target": "first",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p3"
+          },
+          {
+            "object": "first",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "after": "p4",
+        "first": "p3"
+      }
+    },
+    {
+      "id": "swap-after-p4-first-p3",
+      "gesture": "drag",
+      "object": "after",
+      "target": "first",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p4"
+          },
+          {
+            "object": "first",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "after": "p3",
+        "first": "p4"
+      }
+    },
+    {
+      "id": "swap-after-p1-glasses-p2",
+      "gesture": "drag",
+      "object": "after",
+      "target": "glasses",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p1"
+          },
+          {
+            "object": "glasses",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "after": "p2",
+        "glasses": "p1"
+      }
+    },
+    {
+      "id": "swap-after-p2-glasses-p1",
+      "gesture": "drag",
+      "object": "after",
+      "target": "glasses",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p2"
+          },
+          {
+            "object": "glasses",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "after": "p1",
+        "glasses": "p2"
+      }
+    },
+    {
+      "id": "swap-after-p2-glasses-p3",
+      "gesture": "drag",
+      "object": "after",
+      "target": "glasses",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p2"
+          },
+          {
+            "object": "glasses",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "after": "p3",
+        "glasses": "p2"
+      }
+    },
+    {
+      "id": "swap-after-p3-glasses-p2",
+      "gesture": "drag",
+      "object": "after",
+      "target": "glasses",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p3"
+          },
+          {
+            "object": "glasses",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "after": "p2",
+        "glasses": "p3"
+      }
+    },
+    {
+      "id": "swap-after-p3-glasses-p4",
+      "gesture": "drag",
+      "object": "after",
+      "target": "glasses",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p3"
+          },
+          {
+            "object": "glasses",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "after": "p4",
+        "glasses": "p3"
+      }
+    },
+    {
+      "id": "swap-after-p4-glasses-p3",
+      "gesture": "drag",
+      "object": "after",
+      "target": "glasses",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p4"
+          },
+          {
+            "object": "glasses",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "after": "p3",
+        "glasses": "p4"
+      }
+    },
+    {
+      "id": "swap-after-p1-last-p2",
+      "gesture": "drag",
+      "object": "after",
+      "target": "last",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p1"
+          },
+          {
+            "object": "last",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "after": "p2",
+        "last": "p1"
+      }
+    },
+    {
+      "id": "swap-after-p2-last-p1",
+      "gesture": "drag",
+      "object": "after",
+      "target": "last",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p2"
+          },
+          {
+            "object": "last",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "after": "p1",
+        "last": "p2"
+      }
+    },
+    {
+      "id": "swap-after-p2-last-p3",
+      "gesture": "drag",
+      "object": "after",
+      "target": "last",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p2"
+          },
+          {
+            "object": "last",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "after": "p3",
+        "last": "p2"
+      }
+    },
+    {
+      "id": "swap-after-p3-last-p2",
+      "gesture": "drag",
+      "object": "after",
+      "target": "last",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p3"
+          },
+          {
+            "object": "last",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "after": "p2",
+        "last": "p3"
+      }
+    },
+    {
+      "id": "swap-after-p3-last-p4",
+      "gesture": "drag",
+      "object": "after",
+      "target": "last",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p3"
+          },
+          {
+            "object": "last",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "after": "p4",
+        "last": "p3"
+      }
+    },
+    {
+      "id": "swap-after-p4-last-p3",
+      "gesture": "drag",
+      "object": "after",
+      "target": "last",
+      "label": "عوض کردن جای پسر دوچرخه‌ای و پیرمرد عصادار",
+      "when": {
+        "all": [
+          {
+            "object": "after",
+            "state": "p4"
+          },
+          {
+            "object": "last",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "after": "p3",
+        "last": "p4"
+      }
+    },
+    {
+      "id": "swap-last-p1-first-p2",
+      "gesture": "drag",
+      "object": "last",
+      "target": "first",
+      "label": "عوض کردن جای پیرمرد عصادار و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p1"
+          },
+          {
+            "object": "first",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "last": "p2",
+        "first": "p1"
+      }
+    },
+    {
+      "id": "swap-last-p2-first-p1",
+      "gesture": "drag",
+      "object": "last",
+      "target": "first",
+      "label": "عوض کردن جای پیرمرد عصادار و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p2"
+          },
+          {
+            "object": "first",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "last": "p1",
+        "first": "p2"
+      }
+    },
+    {
+      "id": "swap-last-p2-first-p3",
+      "gesture": "drag",
+      "object": "last",
+      "target": "first",
+      "label": "عوض کردن جای پیرمرد عصادار و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p2"
+          },
+          {
+            "object": "first",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "last": "p3",
+        "first": "p2"
+      }
+    },
+    {
+      "id": "swap-last-p3-first-p2",
+      "gesture": "drag",
+      "object": "last",
+      "target": "first",
+      "label": "عوض کردن جای پیرمرد عصادار و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p3"
+          },
+          {
+            "object": "first",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "last": "p2",
+        "first": "p3"
+      }
+    },
+    {
+      "id": "swap-last-p3-first-p4",
+      "gesture": "drag",
+      "object": "last",
+      "target": "first",
+      "label": "عوض کردن جای پیرمرد عصادار و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p3"
+          },
+          {
+            "object": "first",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "last": "p4",
+        "first": "p3"
+      }
+    },
+    {
+      "id": "swap-last-p4-first-p3",
+      "gesture": "drag",
+      "object": "last",
+      "target": "first",
+      "label": "عوض کردن جای پیرمرد عصادار و خانم زنبیل‌دار",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p4"
+          },
+          {
+            "object": "first",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "last": "p3",
+        "first": "p4"
+      }
+    },
+    {
+      "id": "swap-last-p1-glasses-p2",
+      "gesture": "drag",
+      "object": "last",
+      "target": "glasses",
+      "label": "عوض کردن جای پیرمرد عصادار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p1"
+          },
+          {
+            "object": "glasses",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "last": "p2",
+        "glasses": "p1"
+      }
+    },
+    {
+      "id": "swap-last-p2-glasses-p1",
+      "gesture": "drag",
+      "object": "last",
+      "target": "glasses",
+      "label": "عوض کردن جای پیرمرد عصادار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p2"
+          },
+          {
+            "object": "glasses",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "last": "p1",
+        "glasses": "p2"
+      }
+    },
+    {
+      "id": "swap-last-p2-glasses-p3",
+      "gesture": "drag",
+      "object": "last",
+      "target": "glasses",
+      "label": "عوض کردن جای پیرمرد عصادار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p2"
+          },
+          {
+            "object": "glasses",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "last": "p3",
+        "glasses": "p2"
+      }
+    },
+    {
+      "id": "swap-last-p3-glasses-p2",
+      "gesture": "drag",
+      "object": "last",
+      "target": "glasses",
+      "label": "عوض کردن جای پیرمرد عصادار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p3"
+          },
+          {
+            "object": "glasses",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "last": "p2",
+        "glasses": "p3"
+      }
+    },
+    {
+      "id": "swap-last-p3-glasses-p4",
+      "gesture": "drag",
+      "object": "last",
+      "target": "glasses",
+      "label": "عوض کردن جای پیرمرد عصادار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p3"
+          },
+          {
+            "object": "glasses",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "last": "p4",
+        "glasses": "p3"
+      }
+    },
+    {
+      "id": "swap-last-p4-glasses-p3",
+      "gesture": "drag",
+      "object": "last",
+      "target": "glasses",
+      "label": "عوض کردن جای پیرمرد عصادار و آقای عینکی",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p4"
+          },
+          {
+            "object": "glasses",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "last": "p3",
+        "glasses": "p4"
+      }
+    },
+    {
+      "id": "swap-last-p1-after-p2",
+      "gesture": "drag",
+      "object": "last",
+      "target": "after",
+      "label": "عوض کردن جای پیرمرد عصادار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p1"
+          },
+          {
+            "object": "after",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "last": "p2",
+        "after": "p1"
+      }
+    },
+    {
+      "id": "swap-last-p2-after-p1",
+      "gesture": "drag",
+      "object": "last",
+      "target": "after",
+      "label": "عوض کردن جای پیرمرد عصادار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p2"
+          },
+          {
+            "object": "after",
+            "state": "p1"
+          }
+        ]
+      },
+      "set": {
+        "last": "p1",
+        "after": "p2"
+      }
+    },
+    {
+      "id": "swap-last-p2-after-p3",
+      "gesture": "drag",
+      "object": "last",
+      "target": "after",
+      "label": "عوض کردن جای پیرمرد عصادار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p2"
+          },
+          {
+            "object": "after",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "last": "p3",
+        "after": "p2"
+      }
+    },
+    {
+      "id": "swap-last-p3-after-p2",
+      "gesture": "drag",
+      "object": "last",
+      "target": "after",
+      "label": "عوض کردن جای پیرمرد عصادار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p3"
+          },
+          {
+            "object": "after",
+            "state": "p2"
+          }
+        ]
+      },
+      "set": {
+        "last": "p2",
+        "after": "p3"
+      }
+    },
+    {
+      "id": "swap-last-p3-after-p4",
+      "gesture": "drag",
+      "object": "last",
+      "target": "after",
+      "label": "عوض کردن جای پیرمرد عصادار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p3"
+          },
+          {
+            "object": "after",
+            "state": "p4"
+          }
+        ]
+      },
+      "set": {
+        "last": "p4",
+        "after": "p3"
+      }
+    },
+    {
+      "id": "swap-last-p4-after-p3",
+      "gesture": "drag",
+      "object": "last",
+      "target": "after",
+      "label": "عوض کردن جای پیرمرد عصادار و پسر دوچرخه‌ای",
+      "when": {
+        "all": [
+          {
+            "object": "last",
+            "state": "p4"
+          },
+          {
+            "object": "after",
+            "state": "p3"
+          }
+        ]
+      },
+      "set": {
+        "last": "p3",
+        "after": "p4"
+      }
+    },
+    {
+      "id": "tap-fifth",
+      "gesture": "tap",
+      "object": "fifth",
+      "label": "زدن روی نفر پنجم",
+      "feedback": "نفر پنجم: من فقط یه دونه می‌خوام!"
+    },
+    {
+      "id": "tap-counter",
+      "gesture": "tap",
+      "object": "counter",
+      "label": "زدن روی پیشخوان",
+      "feedback": "شاطر: تا صف درست نشه، نون نمی‌دم."
+    }
+  ],
+  "win": {
+    "all": [
+      {
+        "object": "first",
+        "state": "p4"
+      },
+      {
+        "object": "glasses",
+        "state": "p3"
+      },
+      {
+        "object": "after",
+        "state": "p2"
+      },
+      {
+        "object": "last",
+        "state": "p1"
+      }
+    ]
+  },
+  "hints": [
+    "اولِ صف کنار پیشخونه. اول و آخر رو پیدا کن.",
+    "از پیشخون به عقب: زنبیل‌دار، عینکی، دوچرخه‌ای، پیرمرد."
+  ],
+  "why": "حرف هر کس جاش رو معلوم می‌کرد؛ عینکی هم بین اول و دوچرخه‌ای جا می‌شد.",
+  "joke": "شاطر: بالاخره! حالا نون تموم شد.",
+  "solution": [
+    "swap-first-p2-last-p3",
+    "swap-after-p1-last-p2",
+    "swap-first-p3-glasses-p4"
+  ]
+}

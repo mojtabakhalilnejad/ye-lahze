@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "travel-sun-in-eyes",
+  "chapter": "travel",
+  "order": 4,
+  "mechanic": "frame",
+  "title": "آفتاب تو چشم",
+  "prompt": "آفتاب چشم راننده رو می‌زنه. کمکش کن.",
+  "objects": [
+    {
+      "id": "sun",
+      "layer": 1,
+      "rect": {
+        "x": 0.66,
+        "y": 0.06,
+        "w": 0.24,
+        "h": 0.2
+      },
+      "initial": "glaring",
+      "states": {
+        "glaring": {
+          "sprite": "travel-sun-in-eyes-sun-glaring",
+          "label": "خورشید تند در آسمان"
+        },
+        "covered": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "card",
+      "layer": 3,
+      "rect": {
+        "x": 0.12,
+        "y": 0.03,
+        "w": 0.46,
+        "h": 0.14
+      },
+      "initial": "hanging",
+      "states": {
+        "hanging": {
+          "sprite": "travel-sun-in-eyes-card-card",
+          "label": "کارت سؤال با دو بند آویزان است و سایه‌اش روی جاده افتاده"
+        },
+        "on-sun": {
+          "sprite": "travel-sun-in-eyes-card-card",
+          "label": "کارت سؤال جلوی خورشید را گرفته",
+          "rect": {
+            "x": 0.54,
+            "y": 0.07,
+            "w": 0.46,
+            "h": 0.18
+          }
+        }
+      },
+      "role": "prompt"
+    },
+    {
+      "id": "peg-left",
+      "layer": 4,
+      "rect": {
+        "x": 0.08,
+        "y": 0.0,
+        "w": 0.15,
+        "h": 0.12
+      },
+      "initial": "on",
+      "states": {
+        "on": {
+          "sprite": "travel-sun-in-eyes-peg-left-peg",
+          "label": "گیرهٔ چپ که کارت سؤال را به بند نگه داشته"
+        },
+        "off": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "peg-right",
+      "layer": 4,
+      "rect": {
+        "x": 0.47,
+        "y": 0.0,
+        "w": 0.15,
+        "h": 0.12
+      },
+      "initial": "on",
+      "states": {
+        "on": {
+          "sprite": "travel-sun-in-eyes-peg-right-peg",
+          "label": "گیرهٔ راست که کارت سؤال را به بند نگه داشته"
+        },
+        "off": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "shade",
+      "layer": 0,
+      "rect": {
+        "x": 0.12,
+        "y": 0.84,
+        "w": 0.46,
+        "h": 0.1
+      },
+      "initial": "cast",
+      "states": {
+        "cast": {
+          "sprite": "travel-sun-in-eyes-shade-cast",
+          "label": "سایهٔ کارت سؤال روی جاده"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "driver",
+      "layer": 1,
+      "rect": {
+        "x": 0.3,
+        "y": 0.42,
+        "w": 0.34,
+        "h": 0.3
+      },
+      "initial": "squint",
+      "states": {
+        "squint": {
+          "sprite": "travel-sun-in-eyes-driver-squint",
+          "label": "راننده چشم‌هایش را تنگ کرده"
+        },
+        "happy": {
+          "sprite": "travel-sun-in-eyes-driver-happy",
+          "label": "راننده با لبخند رانندگی می‌کند"
+        }
+      }
+    },
+    {
+      "id": "visor",
+      "layer": 2,
+      "rect": {
+        "x": 0.66,
+        "y": 0.42,
+        "w": 0.28,
+        "h": 0.13
+      },
+      "initial": "broken",
+      "states": {
+        "broken": {
+          "sprite": "travel-sun-in-eyes-visor-broken",
+          "label": "آفتابگیر ماشین، کنده و آویزان"
+        }
+      }
+    },
+    {
+      "id": "glasses",
+      "layer": 2,
+      "rect": {
+        "x": 0.66,
+        "y": 0.62,
+        "w": 0.26,
+        "h": 0.13
+      },
+      "initial": "broken",
+      "states": {
+        "broken": {
+          "sprite": "travel-sun-in-eyes-glasses-broken",
+          "label": "عینک آفتابی با یک شیشهٔ افتاده"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "unpeg-left",
+      "gesture": "tap",
+      "object": "peg-left",
+      "label": "باز کردن گیرهٔ چپ",
+      "set": {
+        "peg-left": "off"
+      },
+      "feedback": "گیره: تق!"
+    },
+    {
+      "id": "unpeg-right",
+      "gesture": "tap",
+      "object": "peg-right",
+      "label": "باز کردن گیرهٔ راست",
+      "set": {
+        "peg-right": "off"
+      },
+      "feedback": "گیره: تق!"
+    },
+    {
+      "id": "card-sun",
+      "gesture": "drag",
+      "object": "card",
+      "target": "sun",
+      "label": "بردن کارت سؤال جلوی خورشید",
+      "when": {
+        "all": [
+          {
+            "object": "peg-left",
+            "state": "off"
+          },
+          {
+            "object": "peg-right",
+            "state": "off"
+          }
+        ]
+      },
+      "set": {
+        "card": "on-sun",
+        "sun": "covered",
+        "driver": "happy",
+        "shade": "gone"
+      }
+    },
+    {
+      "id": "card-held",
+      "gesture": "drag",
+      "object": "card",
+      "target": "sun",
+      "label": "بردن کارت سؤال جلوی خورشید",
+      "when": {
+        "not": {
+          "all": [
+            {
+              "object": "peg-left",
+              "state": "off"
+            },
+            {
+              "object": "peg-right",
+              "state": "off"
+            }
+          ]
+        }
+      },
+      "feedback": "کارت: دارم میام... آخ، گیره‌ها نمی‌ذارن!"
+    },
+    {
+      "id": "card-driver",
+      "gesture": "drag",
+      "object": "card",
+      "target": "driver",
+      "label": "بردن کارت سؤال جلوی راننده",
+      "feedback": "راننده: من باید جاده رو ببینم!"
+    },
+    {
+      "id": "visor-sun",
+      "gesture": "drag",
+      "object": "visor",
+      "target": "sun",
+      "label": "بردن آفتابگیر جلوی خورشید",
+      "feedback": "آفتابگیر: من از جام کنده بشم، دیگه برنمی‌گردم!"
+    },
+    {
+      "id": "visor-driver",
+      "gesture": "drag",
+      "object": "visor",
+      "target": "driver",
+      "label": "بردن آفتابگیر جلوی راننده",
+      "feedback": "آفتابگیر: تق! باز افتادم."
+    },
+    {
+      "id": "glasses-driver",
+      "gesture": "drag",
+      "object": "glasses",
+      "target": "driver",
+      "label": "دادن عینک به راننده",
+      "feedback": "راننده: یه چشمم خنک شد، اون یکی سوخت!"
+    },
+    {
+      "id": "tap-sun",
+      "gesture": "tap",
+      "object": "sun",
+      "label": "زدن روی خورشید",
+      "feedback": "خورشید: من سر کارم، مزاحم نشو."
+    }
+  ],
+  "win": {
+    "object": "sun",
+    "state": "covered"
+  },
+  "hints": [
+    "چیزهای توی ماشین خرابن. توی صحنه دیگه چی آویزونه و سایه داره؟",
+    "هر دو گیرهٔ کارت سؤال رو باز کن، بعد خود کارت رو بکش جلوی خورشید."
+  ],
+  "why": "کارت سؤال هم با بند آویزون بود و سایه داشت؛ پس می‌شد باهاش سایه ساخت.",
+  "joke": "خورشید: این که مالِ بازی بود!",
+  "solution": [
+    "unpeg-left",
+    "unpeg-right",
+    "card-sun"
+  ]
+}

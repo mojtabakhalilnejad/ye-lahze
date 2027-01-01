@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "id": "school-heavy-bag",
+  "chapter": "school",
+  "order": 5,
+  "mechanic": "search",
+  "title": "کیف سنگین",
+  "prompt": "فقط وسایل شنبه رو توی کیف نگه دار.",
+  "objects": [
+    {
+      "id": "plan",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.02,
+        "w": 0.5,
+        "h": 0.14
+      },
+      "initial": "wall",
+      "states": {
+        "wall": {
+          "sprite": "school-heavy-bag-plan-wall",
+          "label": "برنامهٔ دیواری: شنبه دایره، مربع و مثلث دارد"
+        }
+      }
+    },
+    {
+      "id": "bag",
+      "layer": 0,
+      "rect": {
+        "x": 0.04,
+        "y": 0.18,
+        "w": 0.92,
+        "h": 0.48
+      },
+      "initial": "open",
+      "states": {
+        "open": {
+          "sprite": "school-heavy-bag-bag-open",
+          "label": "کیف مدرسه، باز"
+        }
+      }
+    },
+    {
+      "id": "desk",
+      "layer": 0,
+      "rect": {
+        "x": 0.04,
+        "y": 0.68,
+        "w": 0.92,
+        "h": 0.3
+      },
+      "initial": "wood",
+      "states": {
+        "wood": {
+          "sprite": "school-heavy-bag-desk-wood",
+          "label": "روی میز"
+        }
+      }
+    },
+    {
+      "id": "book-circle",
+      "layer": 1,
+      "rect": {
+        "x": 0.1,
+        "y": 0.22,
+        "w": 0.2,
+        "h": 0.15
+      },
+      "initial": "in",
+      "states": {
+        "in": {
+          "sprite": "school-heavy-bag-book-circle-item",
+          "label": "کتاب دایره‌دار داخل کیف"
+        },
+        "out": {
+          "sprite": "school-heavy-bag-book-circle-item",
+          "label": "کتاب دایره‌دار روی میز",
+          "rect": {
+            "x": 0.04,
+            "y": 0.84,
+            "w": 0.15,
+            "h": 0.13
+          }
+        }
+      }
+    },
+    {
+      "id": "book-star",
+      "layer": 1,
+      "rect": {
+        "x": 0.4,
+        "y": 0.22,
+        "w": 0.2,
+        "h": 0.15
+      },
+      "initial": "in",
+      "states": {
+        "in": {
+          "sprite": "school-heavy-bag-book-star-item",
+          "label": "کتاب ستاره‌دار داخل کیف"
+        },
+        "out": {
+          "sprite": "school-heavy-bag-book-star-item",
+          "label": "کتاب ستاره‌دار روی میز",
+          "rect": {
+            "x": 0.2,
+            "y": 0.84,
+            "w": 0.15,
+            "h": 0.13
+          }
+        }
+      }
+    },
+    {
+      "id": "book-square",
+      "layer": 1,
+      "rect": {
+        "x": 0.7,
+        "y": 0.22,
+        "w": 0.2,
+        "h": 0.15
+      },
+      "initial": "in",
+      "states": {
+        "in": {
+          "sprite": "school-heavy-bag-book-square-item",
+          "label": "کتاب مربع‌دار داخل کیف"
+        },
+        "out": {
+          "sprite": "school-heavy-bag-book-square-item",
+          "label": "کتاب مربع‌دار روی میز",
+          "rect": {
+            "x": 0.36,
+            "y": 0.84,
+            "w": 0.15,
+            "h": 0.13
+          }
+        }
+      }
+    },
+    {
+      "id": "book-heart",
+      "layer": 1,
+      "rect": {
+        "x": 0.1,
+        "y": 0.4,
+        "w": 0.2,
+        "h": 0.15
+      },
+      "initial": "in",
+      "states": {
+        "in": {
+          "sprite": "school-heavy-bag-book-heart-item",
+          "label": "کتاب قلب‌دار داخل کیف"
+        },
+        "out": {
+          "sprite": "school-heavy-bag-book-heart-item",
+          "label": "کتاب قلب‌دار روی میز",
+          "rect": {
+            "x": 0.52,
+            "y": 0.84,
+            "w": 0.15,
+            "h": 0.13
+          }
+        }
+      }
+    },
+    {
+      "id": "book-triangle",
+      "layer": 1,
+      "rect": {
+        "x": 0.4,
+        "y": 0.4,
+        "w": 0.2,
+        "h": 0.15
+      },
+      "initial": "in",
+      "states": {
+        "in": {
+          "sprite": "school-heavy-bag-book-triangle-item",
+          "label": "کتاب مثلث‌دار داخل کیف"
+        },
+        "out": {
+          "sprite": "school-heavy-bag-book-triangle-item",
+          "label": "کتاب مثلث‌دار روی میز",
+          "rect": {
+            "x": 0.68,
+            "y": 0.84,
+            "w": 0.15,
+            "h": 0.13
+          }
+        }
+      }
+    },
+    {
+      "id": "melon",
+      "layer": 1,
+      "rect": {
+        "x": 0.7,
+        "y": 0.4,
+        "w": 0.2,
+        "h": 0.15
+      },
+      "initial": "in",
+      "states": {
+        "in": {
+          "sprite": "school-heavy-bag-melon-item",
+          "label": "هندوانه داخل کیف"
+        },
+        "out": {
+          "sprite": "school-heavy-bag-melon-item",
+          "label": "هندوانه روی میز",
+          "rect": {
+            "x": 0.84,
+            "y": 0.84,
+            "w": 0.15,
+            "h": 0.13
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "out-book-circle",
+      "gesture": "drag",
+      "object": "book-circle",
+      "target": "desk",
+      "label": "درآوردن کتاب دایره‌دار از کیف",
+      "when": {
+        "object": "book-circle",
+        "state": "in"
+      },
+      "set": {
+        "book-circle": "out"
+      },
+      "feedback": "کیف: آخ کمرم... ولی اون رو شنبه لازم داشتی!"
+    },
+    {
+      "id": "in-book-circle",
+      "gesture": "drag",
+      "object": "book-circle",
+      "target": "bag",
+      "label": "برگرداندن کتاب دایره‌دار به کیف",
+      "when": {
+        "object": "book-circle",
+        "state": "out"
+      },
+      "set": {
+        "book-circle": "in"
+      }
+    },
+    {
+      "id": "out-book-star",
+      "gesture": "drag",
+      "object": "book-star",
+      "target": "desk",
+      "label": "درآوردن کتاب ستاره‌دار از کیف",
+      "when": {
+        "object": "book-star",
+        "state": "in"
+      },
+      "set": {
+        "book-star": "out"
+      }
+    },
+    {
+      "id": "in-book-star",
+      "gesture": "drag",
+      "object": "book-star",
+      "target": "bag",
+      "label": "برگرداندن کتاب ستاره‌دار به کیف",
+      "when": {
+        "object": "book-star",
+        "state": "out"
+      },
+      "set": {
+        "book-star": "in"
+      }
+    },
+    {
+      "id": "out-book-square",
+      "gesture": "drag",
+      "object": "book-square",
+      "target": "desk",
+      "label": "درآوردن کتاب مربع‌دار از کیف",
+      "when": {
+        "object": "book-square",
+        "state": "in"
+      },
+      "set": {
+        "book-square": "out"
+      },
+      "feedback": "کیف: آخ کمرم... ولی اون رو شنبه لازم داشتی!"
+    },
+    {
+      "id": "in-book-square",
+      "gesture": "drag",
+      "object": "book-square",
+      "target": "bag",
+      "label": "برگرداندن کتاب مربع‌دار به کیف",
+      "when": {
+        "object": "book-square",
+        "state": "out"
+      },
+      "set": {
+        "book-square": "in"
+      }
+    },
+    {
+      "id": "out-book-heart",
+      "gesture": "drag",
+      "object": "book-heart",
+      "target": "desk",
+      "label": "درآوردن کتاب قلب‌دار از کیف",
+      "when": {
+        "object": "book-heart",
+        "state": "in"
+      },
+      "set": {
+        "book-heart": "out"
+      }
+    },
+    {
+      "id": "in-book-heart",
+      "gesture": "drag",
+      "object": "book-heart",
+      "target": "bag",
+      "label": "برگرداندن کتاب قلب‌دار به کیف",
+      "when": {
+        "object": "book-heart",
+        "state": "out"
+      },
+      "set": {
+        "book-heart": "in"
+      }
+    },
+    {
+      "id": "out-book-triangle",
+      "gesture": "drag",
+      "object": "book-triangle",
+      "target": "desk",
+      "label": "درآوردن کتاب مثلث‌دار از کیف",
+      "when": {
+        "object": "book-triangle",
+        "state": "in"
+      },
+      "set": {
+        "book-triangle": "out"
+      },
+      "feedback": "کیف: آخ کمرم... ولی اون رو شنبه لازم داشتی!"
+    },
+    {
+      "id": "in-book-triangle",
+      "gesture": "drag",
+      "object": "book-triangle",
+      "target": "bag",
+      "label": "برگرداندن کتاب مثلث‌دار به کیف",
+      "when": {
+        "object": "book-triangle",
+        "state": "out"
+      },
+      "set": {
+        "book-triangle": "in"
+      }
+    },
+    {
+      "id": "out-melon",
+      "gesture": "drag",
+      "object": "melon",
+      "target": "desk",
+      "label": "درآوردن هندوانه از کیف",
+      "when": {
+        "object": "melon",
+        "state": "in"
+      },
+      "set": {
+        "melon": "out"
+      }
+    },
+    {
+      "id": "in-melon",
+      "gesture": "drag",
+      "object": "melon",
+      "target": "bag",
+      "label": "برگرداندن هندوانه به کیف",
+      "when": {
+        "object": "melon",
+        "state": "out"
+      },
+      "set": {
+        "melon": "in"
+      }
+    },
+    {
+      "id": "read-plan",
+      "gesture": "tap",
+      "object": "plan",
+      "label": "خواندن برنامه",
+      "feedback": "برنامه: شنبه فقط دایره، مربع، مثلث. هندوانه نداریم!"
+    }
+  ],
+  "win": {
+    "all": [
+      {
+        "object": "book-circle",
+        "state": "in"
+      },
+      {
+        "object": "book-star",
+        "state": "out"
+      },
+      {
+        "object": "book-square",
+        "state": "in"
+      },
+      {
+        "object": "book-heart",
+        "state": "out"
+      },
+      {
+        "object": "book-triangle",
+        "state": "in"
+      },
+      {
+        "object": "melon",
+        "state": "out"
+      }
+    ]
+  },
+  "hints": [
+    "برنامهٔ روی دیوار برای شنبه چه شکل‌هایی داره؟",
+    "کتاب ستاره، کتاب قلب و هندوانه رو بذار روی میز."
+  ],
+  "why": "فقط کتاب‌هایی که شکلشون توی برنامهٔ شنبه بود باید می‌موندن.",
+  "joke": "ته کیف هندوانه بود! کیف: من فکر کردم زنگ تفریحه.",
+  "solution": [
+    "out-book-star",
+    "out-book-heart",
+    "out-melon"
+  ]
+}

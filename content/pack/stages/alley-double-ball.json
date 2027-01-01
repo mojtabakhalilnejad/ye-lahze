@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "id": "alley-double-ball",
+  "chapter": "alley",
+  "order": 3,
+  "mechanic": "combine",
+  "title": "توپ دولایه",
+  "prompt": "باد توپ رو می‌بره. سنگینش کن.",
+  "objects": [
+    {
+      "id": "chalk",
+      "layer": 0,
+      "rect": {
+        "x": 0.06,
+        "y": 0.04,
+        "w": 0.4,
+        "h": 0.3
+      },
+      "initial": "drawing",
+      "states": {
+        "drawing": {
+          "sprite": "alley-double-ball-chalk-drawing",
+          "label": "نقاشی گچی روی دیوار: برش توپی که دو پوسته روی هم دارد"
+        }
+      }
+    },
+    {
+      "id": "wind",
+      "layer": 1,
+      "rect": {
+        "x": 0.62,
+        "y": 0.06,
+        "w": 0.32,
+        "h": 0.22
+      },
+      "initial": "blowing",
+      "states": {
+        "blowing": {
+          "sprite": "alley-double-ball-wind-blowing",
+          "label": "باد با لپ‌های پرباد فوت می‌کند"
+        },
+        "tired": {
+          "sprite": "alley-double-ball-wind-tired",
+          "label": "باد نفسش گرفته"
+        }
+      }
+    },
+    {
+      "id": "good",
+      "layer": 1,
+      "rect": {
+        "x": 0.14,
+        "y": 0.52,
+        "w": 0.3,
+        "h": 0.24
+      },
+      "initial": "light",
+      "states": {
+        "light": {
+          "sprite": "alley-double-ball-good-light",
+          "label": "توپ پلاستیکی سالم که باد تکانش می‌دهد"
+        },
+        "double": {
+          "sprite": "alley-double-ball-good-double",
+          "label": "توپ دولایه، محکم روی زمین"
+        }
+      }
+    },
+    {
+      "id": "torn",
+      "layer": 2,
+      "rect": {
+        "x": 0.6,
+        "y": 0.54,
+        "w": 0.26,
+        "h": 0.2
+      },
+      "initial": "flat",
+      "states": {
+        "flat": {
+          "sprite": "alley-double-ball-torn-flat",
+          "label": "توپ کهنه با یک سوراخ کوچک"
+        },
+        "cut": {
+          "sprite": "alley-double-ball-torn-cut",
+          "label": "توپ کهنه که تا نصف قاچ خورده و دهانه‌اش باز است"
+        },
+        "used": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "scissors",
+      "layer": 2,
+      "rect": {
+        "x": 0.68,
+        "y": 0.82,
+        "w": 0.24,
+        "h": 0.14
+      },
+      "initial": "idle",
+      "states": {
+        "idle": {
+          "sprite": "alley-double-ball-scissors-idle",
+          "label": "قیچی"
+        }
+      }
+    },
+    {
+      "id": "stone",
+      "layer": 2,
+      "rect": {
+        "x": 0.3,
+        "y": 0.83,
+        "w": 0.2,
+        "h": 0.13
+      },
+      "initial": "idle",
+      "states": {
+        "idle": {
+          "sprite": "alley-double-ball-stone-idle",
+          "label": "یک سنگ"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "cut",
+      "gesture": "drag",
+      "object": "scissors",
+      "target": "torn",
+      "label": "بردن قیچی روی توپ کهنه",
+      "when": {
+        "object": "torn",
+        "state": "flat"
+      },
+      "set": {
+        "torn": "cut"
+      }
+    },
+    {
+      "id": "cut-good",
+      "gesture": "drag",
+      "object": "scissors",
+      "target": "good",
+      "label": "بردن قیچی روی توپ سالم",
+      "when": {
+        "object": "good",
+        "state": "light"
+      },
+      "feedback": "توپ سالم: من رو پاره کنی، با چی بازی کنیم؟"
+    },
+    {
+      "id": "wrap",
+      "gesture": "drag",
+      "object": "torn",
+      "target": "good",
+      "label": "کشیدن توپ کهنه روی توپ سالم",
+      "when": {
+        "object": "torn",
+        "state": "cut"
+      },
+      "set": {
+        "torn": "used",
+        "good": "double",
+        "wind": "tired"
+      }
+    },
+    {
+      "id": "wrap-early",
+      "gesture": "drag",
+      "object": "torn",
+      "target": "good",
+      "label": "کشیدن توپ کهنه روی توپ سالم",
+      "when": {
+        "object": "torn",
+        "state": "flat"
+      },
+      "feedback": "توپ کهنه: با این سوراخ فسقلی که تو توی من نمی‌ری!"
+    },
+    {
+      "id": "stone-ball",
+      "gesture": "drag",
+      "object": "stone",
+      "target": "good",
+      "label": "گذاشتن سنگ روی توپ",
+      "feedback": "بچه‌ها: با سنگ که نمی‌شه شوت زد!"
+    },
+    {
+      "id": "kick",
+      "gesture": "tap",
+      "object": "good",
+      "label": "شوت کردن توپ",
+      "when": {
+        "object": "good",
+        "state": "light"
+      },
+      "feedback": "توپ رفت خونهٔ همسایه... و برگشت."
+    }
+  ],
+  "win": {
+    "object": "good",
+    "state": "double"
+  },
+  "hints": [
+    "نقاشی روی دیوار رو ببین. توپِ توی نقاشی چند تا پوسته داره؟",
+    "توپ کهنه رو با قیچی باز کن، بعد بکشش روی توپ سالم."
+  ],
+  "why": "توپ دولایه: توپ پاره رو قاچ می‌کردن و روی توپ سالم می‌کشیدن تا سنگین و محکم بشه.",
+  "joke": "باد: من دیگه حریف این نمی‌شم!",
+  "solution": [
+    "cut",
+    "wrap"
+  ]
+}

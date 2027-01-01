@@ -1,0 +1,11 @@
+name: content_checks
+description: Private checks of the real stage pack. Not part of the public engine.
+publish_to: none
+environment:
+  sdk: ^3.14.0
+dependencies:
+  stage_contract:
+    path: ../../../packages/stage_contract
+dev_dependencies:
+  crypto: 3.0.7
+  test: 1.31.0

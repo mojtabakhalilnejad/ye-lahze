@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "id": "travel-phone",
+  "chapter": "travel",
+  "order": 3,
+  "mechanic": "order",
+  "title": "تلفن راه دور",
+  "prompt": "به مامان زنگ بزن.",
+  "objects": [
+    {
+      "id": "box",
+      "layer": 1,
+      "rect": {
+        "x": 0.22,
+        "y": 0.2,
+        "w": 0.56,
+        "h": 0.66
+      },
+      "initial": "phone",
+      "states": {
+        "phone": {
+          "sprite": "travel-phone-box-phone",
+          "label": "تلفن عمومی"
+        }
+      }
+    },
+    {
+      "id": "note",
+      "layer": 2,
+      "rect": {
+        "x": 0.02,
+        "y": 0.04,
+        "w": 0.3,
+        "h": 0.14
+      },
+      "initial": "paper",
+      "states": {
+        "paper": {
+          "sprite": "travel-phone-note-paper",
+          "label": "کاغذی با شمارهٔ خانه"
+        }
+      }
+    },
+    {
+      "id": "cradle",
+      "layer": 2,
+      "rect": {
+        "x": 0.26,
+        "y": 0.24,
+        "w": 0.48,
+        "h": 0.14
+      },
+      "initial": "empty",
+      "states": {
+        "empty": {
+          "sprite": "travel-phone-cradle-empty",
+          "label": "جای گوشی، خالی"
+        },
+        "busy": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "dial",
+      "layer": 2,
+      "rect": {
+        "x": 0.36,
+        "y": 0.46,
+        "w": 0.28,
+        "h": 0.24
+      },
+      "initial": "idle",
+      "states": {
+        "idle": {
+          "sprite": "travel-phone-dial-idle",
+          "label": "شماره‌گیر چرخشی"
+        },
+        "done": {
+          "sprite": "travel-phone-dial-done",
+          "label": "شماره گرفته شده"
+        }
+      }
+    },
+    {
+      "id": "handset",
+      "layer": 3,
+      "rect": {
+        "x": 0.04,
+        "y": 0.72,
+        "w": 0.3,
+        "h": 0.14
+      },
+      "initial": "hanging",
+      "states": {
+        "hanging": {
+          "sprite": "travel-phone-handset-hanging",
+          "label": "گوشی آویزان است و از آن «بوق... بوق...» می‌آید"
+        },
+        "onhook": {
+          "sprite": "travel-phone-handset-onhook",
+          "label": "گوشی سر جایش است",
+          "rect": {
+            "x": 0.26,
+            "y": 0.24,
+            "w": 0.48,
+            "h": 0.14
+          }
+        },
+        "lifted": {
+          "sprite": "travel-phone-handset-lifted",
+          "label": "گوشی در دست، صدای بوق آزاد",
+          "rect": {
+            "x": 0.04,
+            "y": 0.42,
+            "w": 0.3,
+            "h": 0.14
+          }
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "hang-up",
+      "gesture": "drag",
+      "object": "handset",
+      "target": "cradle",
+      "label": "گذاشتن گوشی سر جایش",
+      "when": {
+        "object": "handset",
+        "state": "hanging"
+      },
+      "set": {
+        "handset": "onhook",
+        "cradle": "busy"
+      }
+    },
+    {
+      "id": "listen",
+      "gesture": "tap",
+      "object": "handset",
+      "label": "گوش دادن به گوشی",
+      "when": {
+        "object": "handset",
+        "state": "hanging"
+      },
+      "feedback": "گوشی: بوق... بوق... (اشغاله)"
+    },
+    {
+      "id": "lift",
+      "gesture": "tap",
+      "object": "handset",
+      "label": "برداشتن گوشی",
+      "when": {
+        "object": "handset",
+        "state": "onhook"
+      },
+      "set": {
+        "handset": "lifted",
+        "cradle": "empty"
+      }
+    },
+    {
+      "id": "put-back",
+      "gesture": "drag",
+      "object": "handset",
+      "target": "cradle",
+      "label": "گذاشتن گوشی سر جایش",
+      "when": {
+        "object": "handset",
+        "state": "lifted"
+      },
+      "set": {
+        "handset": "onhook",
+        "cradle": "busy"
+      }
+    },
+    {
+      "id": "dial-busy",
+      "gesture": "rotate",
+      "object": "dial",
+      "label": "گرفتن شماره",
+      "when": {
+        "not": {
+          "object": "handset",
+          "state": "lifted"
+        }
+      },
+      "feedback": "تلفن: اول یه بوق درست‌وحسابی بشنو!"
+    },
+    {
+      "id": "dial",
+      "gesture": "rotate",
+      "object": "dial",
+      "label": "گرفتن شماره",
+      "when": {
+        "object": "handset",
+        "state": "lifted"
+      },
+      "set": {
+        "dial": "done"
+      }
+    },
+    {
+      "id": "read-note",
+      "gesture": "tap",
+      "object": "note",
+      "label": "خواندن شماره",
+      "feedback": "کاغذ: من فقط شماره‌ام، خودم زنگ نمی‌زنم."
+    }
+  ],
+  "win": {
+    "object": "dial",
+    "state": "done"
+  },
+  "hints": [
+    "اون «بوق بوق» یعنی خط آزاده؟",
+    "گوشی رو بذار سر جاش، دوباره بردار و بعد شماره بگیر."
+  ],
+  "why": "گوشی آویزون مونده بود و خط اشغال بود؛ اول باید قطع می‌شد.",
+  "joke": "مامان: الو؟ رسیدین؟ غذا خوردی؟",
+  "solution": [
+    "hang-up",
+    "lift",
+    "dial"
+  ]
+}

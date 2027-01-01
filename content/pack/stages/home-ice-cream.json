@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "id": "home-ice-cream",
+  "chapter": "home",
+  "order": 2,
+  "mechanic": "search",
+  "title": "بستنی کجاست؟",
+  "prompt": "بستنی رو پیدا کن.",
+  "objects": [
+    {
+      "id": "tub-herb",
+      "layer": 1,
+      "rect": {
+        "x": 0.05,
+        "y": 0.2,
+        "w": 0.26,
+        "h": 0.24
+      },
+      "initial": "closed",
+      "states": {
+        "closed": {
+          "sprite": "home-ice-cream-tub-herb-closed",
+          "label": "ظرف بستنی، از لبه‌اش برگ سبزی بیرون زده"
+        },
+        "open": {
+          "sprite": "home-ice-cream-tub-herb-open",
+          "label": "ظرف بستنی باز است و داخلش خوراکی سبز و زرد است"
+        }
+      }
+    },
+    {
+      "id": "tub-split",
+      "layer": 1,
+      "rect": {
+        "x": 0.37,
+        "y": 0.2,
+        "w": 0.26,
+        "h": 0.24
+      },
+      "initial": "closed",
+      "states": {
+        "closed": {
+          "sprite": "home-ice-cream-tub-split-closed",
+          "label": "ظرف بستنی، چند دانه لپه روی درش چسبیده"
+        },
+        "open": {
+          "sprite": "home-ice-cream-tub-split-open",
+          "label": "ظرف بستنی باز است و داخلش خوراکی سبز و زرد است"
+        }
+      }
+    },
+    {
+      "id": "tub-dill",
+      "layer": 1,
+      "rect": {
+        "x": 0.69,
+        "y": 0.2,
+        "w": 0.26,
+        "h": 0.24
+      },
+      "initial": "closed",
+      "states": {
+        "closed": {
+          "sprite": "home-ice-cream-tub-dill-closed",
+          "label": "ظرف بستنی، یک شاخه شوید از لبه‌اش پیداست"
+        },
+        "open": {
+          "sprite": "home-ice-cream-tub-dill-open",
+          "label": "ظرف بستنی باز است و داخلش خوراکی سبز و زرد است"
+        }
+      }
+    },
+    {
+      "id": "pack",
+      "layer": 1,
+      "rect": {
+        "x": 0.3,
+        "y": 0.6,
+        "w": 0.4,
+        "h": 0.24
+      },
+      "initial": "closed",
+      "states": {
+        "closed": {
+          "sprite": "home-ice-cream-pack-closed",
+          "label": "بستهٔ فریزری با برچسب «سبزی قورمه»، سر یک چوب از گوشه‌اش پیداست"
+        },
+        "open": {
+          "sprite": "home-ice-cream-pack-open",
+          "label": "بسته باز شده و یک بستنی چوبی داخلش است"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "open-tub-herb",
+      "gesture": "tap",
+      "object": "tub-herb",
+      "label": "باز کردن ظرف سمت چپ",
+      "when": {
+        "object": "tub-herb",
+        "state": "closed"
+      },
+      "set": {
+        "tub-herb": "open"
+      },
+      "feedback": "گول خوردی، سبزی آشم!"
+    },
+    {
+      "id": "close-tub-herb",
+      "gesture": "tap",
+      "object": "tub-herb",
+      "label": "بستن ظرف سمت چپ",
+      "when": {
+        "object": "tub-herb",
+        "state": "open"
+      },
+      "set": {
+        "tub-herb": "closed"
+      },
+      "feedback": "در ظرف: تق! دوباره بسته شدم."
+    },
+    {
+      "id": "open-tub-split",
+      "gesture": "tap",
+      "object": "tub-split",
+      "label": "باز کردن ظرف وسط",
+      "when": {
+        "object": "tub-split",
+        "state": "closed"
+      },
+      "set": {
+        "tub-split": "open"
+      },
+      "feedback": "گول خوردی، لپه‌ام!"
+    },
+    {
+      "id": "close-tub-split",
+      "gesture": "tap",
+      "object": "tub-split",
+      "label": "بستن ظرف وسط",
+      "when": {
+        "object": "tub-split",
+        "state": "open"
+      },
+      "set": {
+        "tub-split": "closed"
+      },
+      "feedback": "در ظرف: تق! دوباره بسته شدم."
+    },
+    {
+      "id": "open-tub-dill",
+      "gesture": "tap",
+      "object": "tub-dill",
+      "label": "باز کردن ظرف سمت راست",
+      "when": {
+        "object": "tub-dill",
+        "state": "closed"
+      },
+      "set": {
+        "tub-dill": "open"
+      },
+      "feedback": "گول خوردی، شوید باقالی‌پلوام!"
+    },
+    {
+      "id": "close-tub-dill",
+      "gesture": "tap",
+      "object": "tub-dill",
+      "label": "بستن ظرف سمت راست",
+      "when": {
+        "object": "tub-dill",
+        "state": "open"
+      },
+      "set": {
+        "tub-dill": "closed"
+      },
+      "feedback": "در ظرف: تق! دوباره بسته شدم."
+    },
+    {
+      "id": "open-pack",
+      "gesture": "tap",
+      "object": "pack",
+      "label": "باز کردن بستهٔ فریزری",
+      "set": {
+        "pack": "open"
+      }
+    }
+  ],
+  "win": {
+    "object": "pack",
+    "state": "open"
+  },
+  "hints": [
+    "برچسب‌ها همیشه راست نمی‌گن. کدوم بسته یه چیز اضافه داره؟",
+    "سبزی که چوب نداره! بستهٔ «سبزی قورمه» رو باز کن."
+  ],
+  "why": "چوب بستنی از گوشهٔ بستهٔ سبزی پیدا بود؛ یکی بستنی رو اونجا قایم کرده بود.",
+  "joke": "مامان: اون رو گذاشته بودم کسی پیداش نکنه!",
+  "solution": [
+    "open-pack"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "party-tea",
+  "chapter": "party",
+  "order": 2,
+  "mechanic": "combine",
+  "title": "چای مهمونی",
+  "prompt": "چای مهمون رو شیرین کن.",
+  "objects": [
+    {
+      "id": "bowl",
+      "layer": 1,
+      "rect": {
+        "x": 0.06,
+        "y": 0.2,
+        "w": 0.3,
+        "h": 0.22
+      },
+      "initial": "empty",
+      "states": {
+        "empty": {
+          "sprite": "party-tea-bowl-empty",
+          "label": "قندان خالی"
+        }
+      }
+    },
+    {
+      "id": "glass",
+      "layer": 1,
+      "rect": {
+        "x": 0.62,
+        "y": 0.22,
+        "w": 0.24,
+        "h": 0.3
+      },
+      "initial": "bitter",
+      "states": {
+        "bitter": {
+          "sprite": "party-tea-glass-bitter",
+          "label": "استکان چای بدون قند"
+        },
+        "sweet": {
+          "sprite": "party-tea-glass-sweet",
+          "label": "استکان چای شیرین‌شده"
+        }
+      }
+    },
+    {
+      "id": "saucer",
+      "layer": 2,
+      "rect": {
+        "x": 0.3,
+        "y": 0.62,
+        "w": 0.34,
+        "h": 0.18
+      },
+      "initial": "over",
+      "states": {
+        "over": {
+          "sprite": "party-tea-saucer-over",
+          "label": "نعلبکی وارونه که کمی برآمده مانده؛ کنارش خرده‌قند ریخته"
+        },
+        "lifted": {
+          "sprite": "party-tea-saucer-lifted",
+          "label": "نعلبکی کنار گذاشته شده",
+          "rect": {
+            "x": 0.06,
+            "y": 0.8,
+            "w": 0.34,
+            "h": 0.18
+          }
+        }
+      }
+    },
+    {
+      "id": "cube",
+      "layer": 1,
+      "rect": {
+        "x": 0.36,
+        "y": 0.64,
+        "w": 0.2,
+        "h": 0.14
+      },
+      "initial": "under",
+      "states": {
+        "under": {
+          "hidden": true
+        },
+        "shown": {
+          "sprite": "party-tea-cube-shown",
+          "label": "یک حبه قند"
+        },
+        "used": {
+          "hidden": true
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "lift",
+      "gesture": "tap",
+      "object": "saucer",
+      "label": "برداشتن نعلبکی",
+      "when": {
+        "object": "saucer",
+        "state": "over"
+      },
+      "set": {
+        "saucer": "lifted",
+        "cube": "shown"
+      }
+    },
+    {
+      "id": "sweeten",
+      "gesture": "drag",
+      "object": "cube",
+      "target": "glass",
+      "label": "انداختن قند در استکان",
+      "set": {
+        "cube": "used",
+        "glass": "sweet"
+      }
+    },
+    {
+      "id": "bowl-glass",
+      "gesture": "drag",
+      "object": "bowl",
+      "target": "glass",
+      "label": "خالی کردن قندان در استکان",
+      "feedback": "قندان: چیزی ندارم که! بچه‌ها زودتر رسیدن."
+    },
+    {
+      "id": "tap-glass",
+      "gesture": "tap",
+      "object": "glass",
+      "label": "هم زدن چای",
+      "when": {
+        "object": "glass",
+        "state": "bitter"
+      },
+      "feedback": "چای: هرچقدر هم بزنی، تلخم."
+    },
+    {
+      "id": "tap-bowl",
+      "gesture": "tap",
+      "object": "bowl",
+      "label": "نگاه کردن در قندان",
+      "feedback": "قندان: ته‌ام رو هم ببینی خالیه."
+    }
+  ],
+  "win": {
+    "object": "glass",
+    "state": "sweet"
+  },
+  "hints": [
+    "قندها کجا رفتن؟ یه چیزی صاف روی میز ننشسته.",
+    "نعلبکی وارونه رو بردار و قندِ زیرش رو بنداز توی استکان."
+  ],
+  "why": "نعلبکی برآمده بود و خرده‌قند کنارش ریخته بود؛ یکی اونجا قند قایم کرده بود.",
+  "joke": "قند: قایم شده بودم، بچه‌ها تموم‌مون کردن!",
+  "solution": [
+    "lift",
+    "sweeten"
+  ]
+}

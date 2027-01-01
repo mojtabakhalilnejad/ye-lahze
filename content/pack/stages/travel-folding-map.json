@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "travel-folding-map",
+  "chapter": "travel",
+  "order": 5,
+  "mechanic": "spatial",
+  "title": "نقشهٔ تاشو",
+  "prompt": "راه رو کوتاه کن.",
+  "objects": [
+    {
+      "id": "map",
+      "layer": 0,
+      "rect": {
+        "x": 0.02,
+        "y": 0.08,
+        "w": 0.96,
+        "h": 0.62
+      },
+      "initial": "flat",
+      "states": {
+        "flat": {
+          "sprite": "travel-folding-map-map-flat",
+          "label": "نقشهٔ باز با دو خط تا؛ راه دراز است و دو تکهٔ نیمه‌تمام در دو لبه دارد"
+        },
+        "folded": {
+          "sprite": "travel-folding-map-map-folded",
+          "label": "نقشهٔ تاشده؛ دو سر راه به هم رسیده"
+        }
+      }
+    },
+    {
+      "id": "left",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.28,
+        "w": 0.22,
+        "h": 0.26
+      },
+      "initial": "open",
+      "states": {
+        "open": {
+          "sprite": "travel-folding-map-left-open",
+          "label": "لبهٔ چپ نقشه؛ سرِ راه پایین‌تر کشیده شده"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "right",
+      "layer": 1,
+      "rect": {
+        "x": 0.74,
+        "y": 0.28,
+        "w": 0.22,
+        "h": 0.26
+      },
+      "initial": "upside",
+      "states": {
+        "upside": {
+          "sprite": "travel-folding-map-right-upside",
+          "label": "لبهٔ راست نقشه، وارونه؛ سرِ راه بالاست و نوشته‌اش سر و ته"
+        },
+        "straight": {
+          "sprite": "travel-folding-map-right-straight",
+          "label": "لبهٔ راست نقشه، صاف؛ سرِ راه روبه‌روی لبهٔ چپ"
+        },
+        "gone": {
+          "hidden": true
+        }
+      }
+    },
+    {
+      "id": "cup",
+      "layer": 2,
+      "rect": {
+        "x": 0.78,
+        "y": 0.2,
+        "w": 0.17,
+        "h": 0.14
+      },
+      "initial": "on-map",
+      "states": {
+        "on-map": {
+          "sprite": "travel-folding-map-cup-on-map",
+          "label": "استکان چای روی گوشهٔ نقشه"
+        },
+        "aside": {
+          "sprite": "travel-folding-map-cup-aside",
+          "label": "استکان کنار گذاشته شده",
+          "rect": {
+            "x": 0.74,
+            "y": 0.8,
+            "w": 0.17,
+            "h": 0.14
+          }
+        }
+      }
+    },
+    {
+      "id": "car",
+      "layer": 1,
+      "rect": {
+        "x": 0.04,
+        "y": 0.76,
+        "w": 0.26,
+        "h": 0.18
+      },
+      "initial": "waiting",
+      "states": {
+        "waiting": {
+          "sprite": "travel-folding-map-car-waiting",
+          "label": "ماشین منتظر"
+        }
+      }
+    },
+    {
+      "id": "tray",
+      "layer": 0,
+      "rect": {
+        "x": 0.68,
+        "y": 0.74,
+        "w": 0.3,
+        "h": 0.24
+      },
+      "initial": "empty",
+      "states": {
+        "empty": {
+          "sprite": "travel-folding-map-tray-empty",
+          "label": "سینی خالی"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "cup-aside",
+      "gesture": "drag",
+      "object": "cup",
+      "target": "tray",
+      "label": "گذاشتن استکان در سینی",
+      "when": {
+        "object": "cup",
+        "state": "on-map"
+      },
+      "set": {
+        "cup": "aside"
+      }
+    },
+    {
+      "id": "turn-held",
+      "gesture": "rotate",
+      "object": "right",
+      "label": "چرخاندن لبهٔ راست",
+      "when": {
+        "object": "cup",
+        "state": "on-map"
+      },
+      "feedback": "استکان: بچرخونی، چایی می‌ریزه روی جاده!"
+    },
+    {
+      "id": "turn",
+      "gesture": "rotate",
+      "object": "right",
+      "label": "چرخاندن لبهٔ راست",
+      "when": {
+        "all": [
+          {
+            "object": "cup",
+            "state": "aside"
+          },
+          {
+            "object": "right",
+            "state": "upside"
+          }
+        ]
+      },
+      "set": {
+        "right": "straight"
+      }
+    },
+    {
+      "id": "turn-back",
+      "gesture": "rotate",
+      "object": "right",
+      "label": "چرخاندن لبهٔ راست",
+      "when": {
+        "all": [
+          {
+            "object": "cup",
+            "state": "aside"
+          },
+          {
+            "object": "right",
+            "state": "straight"
+          }
+        ]
+      },
+      "set": {
+        "right": "upside"
+      },
+      "feedback": "راننده: دوباره وارونه شد!"
+    },
+    {
+      "id": "fold-crooked",
+      "gesture": "drag",
+      "object": "left",
+      "target": "right",
+      "label": "تا کردن لبهٔ چپ روی لبهٔ راست",
+      "when": {
+        "object": "right",
+        "state": "upside"
+      },
+      "feedback": "نقشه: دو سر راه به هم نمی‌خورن، می‌ریم توی دره!"
+    },
+    {
+      "id": "fold",
+      "gesture": "drag",
+      "object": "left",
+      "target": "right",
+      "label": "تا کردن لبهٔ چپ روی لبهٔ راست",
+      "when": {
+        "all": [
+          {
+            "object": "right",
+            "state": "straight"
+          },
+          {
+            "object": "cup",
+            "state": "aside"
+          }
+        ]
+      },
+      "set": {
+        "map": "folded",
+        "left": "gone",
+        "right": "gone"
+      }
+    },
+    {
+      "id": "car-right",
+      "gesture": "drag",
+      "object": "car",
+      "target": "right",
+      "label": "راندن ماشین تا لبهٔ راست",
+      "feedback": "ماشین: این همه راه؟ وسطش جوش آوردم!"
+    },
+    {
+      "id": "tap-car",
+      "gesture": "tap",
+      "object": "car",
+      "label": "بوق زدن",
+      "feedback": "ماشین: بوق! راه با بوق کوتاه نمی‌شه."
+    }
+  ],
+  "win": {
+    "object": "map",
+    "state": "folded"
+  },
+  "hints": [
+    "دو سر راه رو نگاه کن. همین‌جوری تا کنی به هم می‌رسن؟",
+    "استکان رو بردار، لبهٔ راست رو بچرخون تا راهش صاف بشه، بعد تا کن."
+  ],
+  "why": "لبهٔ راست وارونه باز شده بود؛ تا صاف نمی‌شد، دو سر راه به هم نمی‌رسیدن.",
+  "joke": "راننده: کاش جاده هم تا می‌شد!",
+  "solution": [
+    "cup-aside",
+    "turn",
+    "fold"
+  ]
+}
